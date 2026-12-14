@@ -1,0 +1,29 @@
+{
+  "stage": "export",
+  "run_utc": "2026-12-13T10:31:18+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collection": "COPERNICUS/S1_GRD",
+  "filters": "IW mode, VV+VH; VV > -30 dB",
+  "period": [
+    "2019-01-01",
+    "2026-12-01"
+  ],
+  "aggregation": "calendar-month mean over all years in linear power at 10 m, reduceResolution mean to 250 m, then dB",
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ],
+    "nodata": -9999
+  },
+  "tasks": {
+    "jazan_s1_ascending_monthly_climatology_2019_2026": "HXBTIGI4SZIXUTMZL4EWRLNM"
+  },
+  "orbit": "ASCENDING"
+}

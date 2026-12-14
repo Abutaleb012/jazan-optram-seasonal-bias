@@ -1,0 +1,20 @@
+{
+ "pooled": {
+  "dry_intercept": 0.21543652253846268,
+  "dry_slope": 1.7631679649154361,
+  "wet_intercept": 0.7881569802761037,
+  "wet_slope": 4.012823939323435
+ },
+ "winter_NovFeb": {
+  "dry_intercept": 0.20041220272364813,
+  "dry_slope": 2.0244931915531987,
+  "wet_intercept": 1.0049908614158627,
+  "wet_slope": 4.1987006068229675
+ },
+ "nonwinter": {
+  "dry_intercept": 0.2238860527222808,
+  "dry_slope": 1.6592750630595465,
+  "wet_intercept": 0.7253848433494576,
+  "wet_slope": 3.45162823796272
+ }
+}

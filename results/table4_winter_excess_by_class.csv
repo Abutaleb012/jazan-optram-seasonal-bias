@@ -1,0 +1,33 @@
+domain,terrain,ndvi,n,excess_mj_median,excess_mj_q25,excess_mj_q75,excess_aug_median
+all terrain,Coastal plain,below 0.15,84291,0.055,0.021,0.094,-0.063
+all terrain,Coastal plain,0.15 to 0.30,16389,0.11,0.081,0.146,-0.005
+all terrain,Coastal plain,0.30 to 0.50,1449,0.22,0.177,0.273,0.118
+all terrain,Coastal plain,above 0.50,140,0.334,0.269,0.403,0.274
+all terrain,Inland plain,below 0.15,24663,0.084,0.052,0.123,-0.015
+all terrain,Inland plain,0.15 to 0.30,16878,0.145,0.113,0.179,0.071
+all terrain,Inland plain,0.30 to 0.50,2723,0.278,0.232,0.325,0.158
+all terrain,Inland plain,above 0.50,222,0.32,0.277,0.37,0.168
+all terrain,Foothills,below 0.15,7055,0.14,0.081,0.201,0.074
+all terrain,Foothills,0.15 to 0.30,14253,0.17,0.104,0.235,0.161
+all terrain,Foothills,0.30 to 0.50,3671,0.244,0.178,0.304,0.241
+all terrain,Foothills,above 0.50,92,0.298,0.199,0.345,0.265
+all terrain,Mountains,below 0.15,1504,0.172,0.102,0.256,0.106
+all terrain,Mountains,0.15 to 0.30,12590,0.24,0.161,0.323,0.203
+all terrain,Mountains,0.30 to 0.50,3309,0.292,0.204,0.378,0.255
+all terrain,Mountains,above 0.50,257,0.373,0.278,0.453,0.336
+low-slope,Coastal plain,below 0.15,84291,0.055,0.021,0.094,-0.063
+low-slope,Coastal plain,0.15 to 0.30,16389,0.11,0.081,0.146,-0.005
+low-slope,Coastal plain,0.30 to 0.50,1449,0.22,0.177,0.273,0.118
+low-slope,Coastal plain,above 0.50,140,0.334,0.269,0.403,0.274
+low-slope,Inland plain,below 0.15,24663,0.084,0.052,0.123,-0.015
+low-slope,Inland plain,0.15 to 0.30,16878,0.145,0.113,0.179,0.071
+low-slope,Inland plain,0.30 to 0.50,2723,0.278,0.232,0.325,0.158
+low-slope,Inland plain,above 0.50,222,0.32,0.277,0.37,0.168
+low-slope,Foothills,below 0.15,986,0.118,0.083,0.154,0.047
+low-slope,Foothills,0.15 to 0.30,1704,0.155,0.112,0.195,0.125
+low-slope,Foothills,0.30 to 0.50,100,0.226,0.186,0.256,0.218
+low-slope,Foothills,above 0.50,0,,,,
+low-slope,Mountains,below 0.15,170,0.116,0.08,0.16,0.037
+low-slope,Mountains,0.15 to 0.30,355,0.144,0.102,0.18,0.074
+low-slope,Mountains,0.30 to 0.50,7,0.256,0.231,0.268,0.191
+low-slope,Mountains,above 0.50,0,,,,

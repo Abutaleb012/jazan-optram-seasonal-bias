@@ -1,0 +1,4 @@
+S2 scenes intersecting AOI per month, 2024: {1: 87, 2: 84, 3: 87, 4: 84, 5: 78, 6: 76, 7: 95, 8: 84, 9: 84, 10: 93, 11: 88, 12: 92}
+B12 nominal scale (m): 20
+Bands: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B9', 'B11', 'B12', 'AOT', 'WVP', 'SCL', 'TCI_R', 'TCI_G', 'TCI_B', 'MSK_CLDPRB', 'MSK_SNWPRB', 'QA10', 'QA20', 'QA60', 'MSK_CLASSI_OPAQUE', 'MSK_CLASSI_CIRRUS', 'MSK_CLASSI_SNOW_ICE', 'cs_cdf']
+Provenance written to provenance_probe_20261212_104608.json

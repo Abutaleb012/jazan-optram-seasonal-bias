@@ -1,0 +1,55 @@
+{
+  "stage": "probe",
+  "run_utc": "2026-12-12T07:46:08+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collections": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "cloud_score_plus": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+    "worldcover": "ESA/WorldCover/v200",
+    "chirps": "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+    "smap": "NASA/SMAP/SPL4SMGP/008"
+  },
+  "period": [
+    "2019-01",
+    "2026-11"
+  ],
+  "cloud_mask": "Cloud Score+ cs_cdf >= 0.6",
+  "indices": "per scene: NDVI(B8,B4); STR=(1-B12)^2/(2*B12); MNDWI(B3,B11); monthly median of each",
+  "optram": "(STR-STR_dry)/(STR_wet-STR_dry), clamp 0-1, open water (MNDWI>=0) masked; one pooled trapezoid",
+  "aggregation": "computed at 20 m in EPSG:32638, reduceResolution mean to 250 m",
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ],
+    "bounds": [
+      122250,
+      1812000,
+      323250,
+      1999000
+    ],
+    "nodata": -9999
+  },
+  "chirps_resampling": "monthly sum of daily, bilinear",
+  "smap": "monthly mean of 3-hourly sm_surface, nearest",
+  "scene_counts": {
+    "1": 87,
+    "2": 84,
+    "3": 87,
+    "4": 84,
+    "5": 78,
+    "6": 76,
+    "7": 95,
+    "8": 84,
+    "9": 84,
+    "10": 93,
+    "11": 88,
+    "12": 92
+  }
+}

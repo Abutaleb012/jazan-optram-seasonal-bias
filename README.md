@@ -1,0 +1,80 @@
+# Seasonal bias in the optical trapezoid model (OPTRAM) over drylands: Jazan, Saudi Arabia
+
+Code, parameters and derived products for the paper:
+
+> Abutaleb, A. (2026). *A seasonal, vegetation-dependent bias in the optical trapezoid model over drylands: evidence from 95 months of Sentinel-2 in Jazan, Saudi Arabia.* Manuscript under review.
+
+The study builds a monthly 250 m OPTRAM relative-wetness record for 12,959 km² of Jazan Province (January 2019 to November 2026) from Sentinel-2. With one pooled trapezoid, vegetated pixels show a December to January wetness excess. Sentinel-1, SMAP L4 and ERA5-Land show that this excess is not soil water. It comes from a winter darkening of Sentinel-2 B12 that is largest over vegetation and on sun-facing slopes, and the non-linear STR transform amplifies it.
+
+OPTRAM values here are **relative, uncalibrated wetness (0 = dry edge, 1 = wet edge)**, not volumetric soil moisture.
+
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `scripts/` | Earth Engine export scripts and local analysis scripts, numbered in run order |
+| `params/` | Study-area boundary, trapezoid edges (pooled and seasonal), the 20 m edge samples, and the 720 control points |
+| `data/static/` | Elevation, slope and WorldCover cropland fraction on the 250 m grid |
+| `data/products/` | Derived 250 m products (seasonal cycle, peak month, wet months, trends, winter excess, winter caution flag) |
+| `results/` | Numerical results behind the tables (JSON and CSV), including `results/mechanism/` for Section 4.6 |
+| `provenance/` | Earth Engine provenance records: collections, filters, parameters, task IDs and run times |
+| `figures/` | Scripts that draw the paper figures |
+
+All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 804 by 748, transform `[250, 0, 122250, 0, -250, 1999000]`, nodata −9999.
+
+## Scripts
+
+| Script | Runs in | Purpose |
+| --- | --- | --- |
+| `01_gee_monthly_optram.py` | Earth Engine | Probe; draw 20 m edge samples; export monthly OPTRAM, NDVI, valid fraction, CHIRPS v3 and SMAP L4 |
+| `02_fit_optram_edges.py` | Local | Fit the pooled dry and wet edges (5th and 95th STR percentiles in 0.02 NDVI bins) |
+| `03_analyze_wetness_dynamics.py` | Local | Climatology, peak month, wet and wet-green months, retention, Sen slope with an autocorrelation-corrected Mann-Kendall test, rainfall and SMAP correlation |
+| `05_gee_s1_climatology.py` | Earth Engine | Sentinel-1 ascending VV and VH monthly climatology (one export per calendar month) |
+| `07_gee_revision_runs.py` | Earth Engine | Season-specific and non-winter-edge OPTRAM at 20 m, monthly STR, clear-scene counts, per-scene values at the 720 control points, ERA5-Land |
+| `08_revision_analyses.py` | Local | Seasonal edges, winter-excess diagnostics, correction variants, bootstrap intervals, false-discovery control, Pettitt test |
+| `09_dry_edge_anchor.py` | Local | Month-specific dry-edge variant (approximate, 250 m) |
+| `10_mechanism_checks.py` | Local | Sentinel-1, ERA5-Land and per-scene checks of the winter excess; exact correction variants; STR and NDVI split |
+
+Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
+
+## How to reproduce
+
+1. Install Python 3.10 or later and the packages in `requirements.txt`. Register a Google Cloud project for Earth Engine and run `earthengine authenticate`.
+2. Run the Earth Engine stages from the repository root, for example:
+   ```bash
+   python scripts/01_gee_monthly_optram.py probe  --project YOUR_PROJECT --aoi params/jazan_aoi.geojson
+   python scripts/01_gee_monthly_optram.py export --project YOUR_PROJECT --aoi params/jazan_aoi.geojson --edges params/optram_edges_pooled.json
+   python scripts/05_gee_s1_climatology.py export --project YOUR_PROJECT --aoi params/jazan_aoi.geojson
+   python scripts/07_gee_revision_runs.py seasonal --project YOUR_PROJECT --aoi params/jazan_aoi.geojson --edges params/optram_edges_seasonal.json
+   python scripts/07_gee_revision_runs.py scenes   --project YOUR_PROJECT --aoi params/jazan_aoi.geojson --points params/jazan_scene_points.geojson
+   python scripts/07_gee_revision_runs.py era5     --project YOUR_PROJECT --aoi params/jazan_aoi.geojson
+   ```
+   Exports go to the Google Drive folder `jazan_optram_gee`. Download them into one local folder, for example `exports/`. The exports used in the paper are archived on Zenodo (see Data availability).
+3. Run the local analyses:
+   ```bash
+   python scripts/02_fit_optram_edges.py params/jazan_optram_edge_samples_201901_202611.csv --out-dir params
+   python scripts/03_analyze_wetness_dynamics.py --in exports --out out/dynamics --mask data/static/elevation.tif --slope data/static/slope.tif --max-slope 8
+   python scripts/08_revision_analyses.py --gee exports --src data/static --samples params/jazan_optram_edge_samples_201901_202611.csv --out out/revision
+   python scripts/09_dry_edge_anchor.py exports data/static out/revision
+   python scripts/10_mechanism_checks.py --gee exports --new exports --src data/static --out out/revision/mech
+   ```
+   In the paper, the original exports and the revision exports were kept in separate folders, which is why script 10 takes `--gee` and `--new`. Both can point to the same folder.
+4. Draw the figures with the scripts in `figures/`; each states its arguments in its first lines.
+
+Earth Engine collections change over time, so a rerun can differ slightly from the archived exports. The files in `provenance/` record the collections, filters and dates used here.
+
+## Data sources
+
+Sentinel-2 L2A harmonized and Cloud Score+; Sentinel-1 GRD; SMAP L4 v008; CHIRPS v3; ERA5-Land monthly; ESA WorldCover v200; Copernicus DEM GLO-30. All were accessed through Google Earth Engine on 12 to 14 December 2026. Contains modified Copernicus Sentinel data (2019 to 2026).
+
+## Data availability
+
+The monthly 250 m OPTRAM, NDVI, valid-fraction, STR, CHIRPS, SMAP, Sentinel-1 and ERA5-Land exports used in the paper are too large for this repository and are archived on Zenodo: [DOI to be added].
+
+## Citation
+
+If you use this code or these products, please cite the paper and this repository (see `CITATION.cff`).
+
+## License
+
+Code: MIT License (see `LICENSE`). Derived data products in `data/products/` and `results/`: CC BY 4.0.

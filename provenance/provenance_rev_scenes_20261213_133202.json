@@ -1,0 +1,31 @@
+{
+  "stage": "scenes",
+  "run_utc": "2026-12-13T10:32:02+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collections": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "cloud_score_plus": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+    "era5_land": "ECMWF/ERA5_LAND/MONTHLY_AGGR"
+  },
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "tasks": {
+    "jazan_scene_points_20230101_20260101": "5XS45GNDDLTAU4OYNIS2MGPB"
+  },
+  "points": 720,
+  "period": [
+    "2023-01-01",
+    "2026-01-01"
+  ],
+  "note": "all scenes, unmasked; filter on cs_cdf offline"
+}

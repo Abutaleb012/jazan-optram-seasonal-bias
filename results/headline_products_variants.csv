@@ -1,0 +1,7 @@
+label,peak_aug,peak_decjan,peak_julsep,amplitude_median,mean_median,wet6_share,wetgreen1_share,wetgreen3_share,retention_median,winter_excess_mj_veg,winter_excess_mj_bare,smap_r_regional,smap_r_regional_excl_aug2024
+original,0.483,0.378,0.532,0.175,0.307,0.209,0.09,0.038,0.222,0.259,0.053,0.567,0.463
+Dec-Feb removed where NDVI >= 0.30,0.484,0.356,0.533,0.175,0.306,0.205,0.088,0.034,0.222,,0.053,0.568,0.463
+Dec-Feb removed everywhere,0.637,0.0,0.754,0.156,0.294,0.191,0.085,0.032,0.216,,,0.615,0.516
+pooled (approx. pipeline),0.481,0.378,0.531,0.174,0.307,0.207,0.09,0.038,0.221,0.259,0.053,0.563,0.458
+non-winter edges for all months,0.461,0.41,0.497,0.2,0.366,0.297,0.134,0.058,0.253,0.307,0.064,0.577,0.478
+season-specific edges,0.711,0.006,0.866,0.227,0.315,0.222,0.094,0.038,0.463,0.055,-0.077,0.599,0.501

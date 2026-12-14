@@ -1,0 +1,41 @@
+{
+  "stage": "probe",
+  "run_utc": "2026-12-13T10:29:49+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collection": "COPERNICUS/S1_GRD",
+  "filters": "IW mode, VV+VH; VV > -30 dB",
+  "period": [
+    "2019-01-01",
+    "2026-12-01"
+  ],
+  "aggregation": "calendar-month mean over all years in linear power at 10 m, reduceResolution mean to 250 m, then dB",
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ],
+    "nodata": -9999
+  },
+  "orbit_counts": {
+    "ASCENDING": {
+      "relative_orbits": [
+        43,
+        116
+      ],
+      "scenes": 603
+    },
+    "DESCENDING": {
+      "relative_orbits": [
+        6,
+        79
+      ],
+      "scenes": 909
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Seasonal bias in the optical trapezoid model (OPTRAM) over drylands: Jazan, Saudi Arabia (code and derived products)",
+  "upload_type": "software",
+  "description": "Google Earth Engine and Python code, trapezoid edge parameters, control points, provenance records and derived 250 m products for the study of a seasonal, vegetation-dependent bias in the optical trapezoid model (OPTRAM), using 95 monthly Sentinel-2 composites over Jazan Province, Saudi Arabia (January 2019 to November 2026). OPTRAM values are relative, uncalibrated wetness, not volumetric soil moisture.",
+  "creators": [
+    {"name": "Abutaleb, Ali", "affiliation": "College of Computer Science and Information Systems, Jazan University"}
+  ],
+  "license": "MIT",
+  "keywords": ["optical trapezoid model", "OPTRAM", "soil moisture", "Sentinel-2", "Sentinel-1", "seasonal bias", "drylands", "Saudi Arabia", "Google Earth Engine"]
+}

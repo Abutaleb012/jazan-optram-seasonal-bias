@@ -1,0 +1,55 @@
+{
+  "stage": "probe",
+  "run_utc": "2026-12-13T10:30:05+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collections": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "cloud_score_plus": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+    "era5_land": "ECMWF/ERA5_LAND/MONTHLY_AGGR"
+  },
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "units_by_year": {
+    "2019": {
+      "Sentinel-2A": 515,
+      "Sentinel-2B": 500
+    },
+    "2023": {
+      "Sentinel-2A": 505,
+      "Sentinel-2B": 531
+    },
+    "2024": {
+      "Sentinel-2A": 511,
+      "Sentinel-2B": 516,
+      "Sentinel-2C": 5
+    },
+    "2025": {
+      "Sentinel-2A": 428,
+      "Sentinel-2B": 522,
+      "Sentinel-2C": 441
+    },
+    "2026": {
+      "Sentinel-2A": 396,
+      "Sentinel-2B": 472,
+      "Sentinel-2C": 487
+    }
+  },
+  "example_scene": {
+    "MEAN_INCIDENCE_ZENITH_ANGLE_B12": 3.12361478047214,
+    "MEAN_SOLAR_AZIMUTH_ANGLE": 152.106825550863,
+    "MEAN_SOLAR_ZENITH_ANGLE": 44.4791826197827,
+    "MGRS_TILE": "37QGU",
+    "SPACECRAFT_NAME": "Sentinel-2A"
+  },
+  "era5_latest": "2026-11"
+}

@@ -1,0 +1,42 @@
+{
+  "stage": "export",
+  "run_utc": "2026-12-13T13:32:11+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collection": "COPERNICUS/S1_GRD",
+  "filters": "IW mode, VV+VH; VV > -30 dB",
+  "period": [
+    "2019-01-01",
+    "2026-12-01"
+  ],
+  "aggregation": "calendar-month mean over all years in linear power at 20 m, reduceResolution mean to 250 m, then dB; one export per month",
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ],
+    "nodata": -9999
+  },
+  "tasks": {
+    "jazan_s1_ascending_month01_2019_2026": "BMGWZMFVTOKHLJXC7VDFZ4VM",
+    "jazan_s1_ascending_month02_2019_2026": "TYEQG7FYYAMLYXV66ZFPUYR4",
+    "jazan_s1_ascending_month03_2019_2026": "S5NIBF6X76KYUJQ5SYF6S2RJ",
+    "jazan_s1_ascending_month04_2019_2026": "FWO7KQH23H4TSYXYCD37EHJT",
+    "jazan_s1_ascending_month05_2019_2026": "54RSAK3XOWH54CC2Y2664AXI",
+    "jazan_s1_ascending_month06_2019_2026": "BY4BHWOPPNSGJDV4PPLJD53X",
+    "jazan_s1_ascending_month07_2019_2026": "IHGYNZX4RI6R3ZKRRYI5FY5W",
+    "jazan_s1_ascending_month08_2019_2026": "ARZJARZFSYDMYOEINOHXCNX5",
+    "jazan_s1_ascending_month09_2019_2026": "LADF3LIN2MN6GOFM4UXWH3OE",
+    "jazan_s1_ascending_month10_2019_2026": "3I5ZW7JLKLTPU6ZROLUR6RAP",
+    "jazan_s1_ascending_month11_2019_2026": "DXXQVZOO3J4AT2FWLBS4P4XD",
+    "jazan_s1_ascending_month12_2019_2026": "WXEXXKUNVQAGDDJ7SOITW2KV"
+  },
+  "orbit": "ASCENDING",
+  "source_scale_m": 20,
+  "shardSize": 64
+}

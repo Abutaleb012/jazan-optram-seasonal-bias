@@ -1,0 +1,47 @@
+domain,terrain,ndvi,n,optram_dj_minus_mj,optram_aug_minus_mj,vv_dj_minus_mj_db,vv_aug_minus_mj_db,vh_dj_minus_mj_db,vh_aug_minus_mj_db
+low-slope,Coastal plain,bare (< 0.10),56308,0.045,,0.045,0.392,-0.104,0.179
+low-slope,Coastal plain,0.10 to 0.15,27983,0.068,0.106,0.465,1.184,0.365,0.827
+low-slope,Coastal plain,0.15 to 0.30,16389,0.11,0.116,0.286,1.071,0.082,0.758
+low-slope,Coastal plain,0.30 to 0.50,1449,0.22,0.098,0.077,0.595,-0.151,0.526
+low-slope,Coastal plain,above 0.50,140,0.334,0.075,-0.027,0.38,-0.159,0.337
+low-slope,Inland plain,bare (< 0.10),13668,0.069,,-0.089,0.162,-0.403,-0.275
+low-slope,Inland plain,0.10 to 0.15,10995,0.102,0.088,-0.009,0.575,-0.2,0.329
+low-slope,Inland plain,0.15 to 0.30,16878,0.145,0.073,0.136,0.99,0.091,0.904
+low-slope,Inland plain,0.30 to 0.50,2723,0.278,0.126,0.289,1.168,0.332,1.139
+low-slope,Inland plain,above 0.50,222,0.32,0.137,0.25,0.769,0.235,0.764
+low-slope,Foothills,bare (< 0.10),274,0.113,0.095,-0.02,-0.028,-0.251,-0.383
+low-slope,Foothills,0.10 to 0.15,712,0.118,0.064,-0.015,0.042,-0.206,-0.239
+low-slope,Foothills,0.15 to 0.30,1704,0.155,0.025,0.021,0.462,-0.107,0.314
+low-slope,Foothills,0.30 to 0.50,100,0.226,0.012,0.118,0.524,-0.006,0.403
+low-slope,Mountains,0.10 to 0.15,157,0.118,0.081,-0.05,0.254,-0.224,0.156
+low-slope,Mountains,0.15 to 0.30,355,0.144,0.061,-0.023,0.369,-0.203,0.296
+low-slope,All,bare (< 0.10),73184,0.053,,-0.022,0.286,-0.237,0.041
+low-slope,All,0.10 to 0.15,41913,0.08,0.098,0.202,0.936,0.09,0.653
+low-slope,All,0.15 to 0.30,39139,0.133,0.086,0.138,0.905,0.024,0.716
+low-slope,All,0.30 to 0.50,4844,0.255,0.107,0.194,0.874,0.151,0.827
+low-slope,All,above 0.50,369,0.325,0.111,0.119,0.537,0.12,0.568
+all terrain,Coastal plain,bare (< 0.10),56308,0.045,,0.045,0.392,-0.104,0.179
+all terrain,Coastal plain,0.10 to 0.15,27983,0.068,0.106,0.465,1.184,0.365,0.827
+all terrain,Coastal plain,0.15 to 0.30,16389,0.11,0.116,0.286,1.071,0.082,0.758
+all terrain,Coastal plain,0.30 to 0.50,1449,0.22,0.098,0.077,0.595,-0.151,0.526
+all terrain,Coastal plain,above 0.50,140,0.334,0.075,-0.027,0.38,-0.159,0.337
+all terrain,Inland plain,bare (< 0.10),13668,0.069,,-0.089,0.162,-0.403,-0.275
+all terrain,Inland plain,0.10 to 0.15,10995,0.102,0.088,-0.009,0.575,-0.2,0.329
+all terrain,Inland plain,0.15 to 0.30,16878,0.145,0.073,0.136,0.99,0.091,0.904
+all terrain,Inland plain,0.30 to 0.50,2723,0.278,0.126,0.289,1.168,0.332,1.139
+all terrain,Inland plain,above 0.50,222,0.32,0.137,0.25,0.769,0.235,0.764
+all terrain,Foothills,bare (< 0.10),1750,0.14,0.086,-0.044,-0.107,-0.267,-0.402
+all terrain,Foothills,0.10 to 0.15,5305,0.14,0.052,-0.079,-0.13,-0.308,-0.41
+all terrain,Foothills,0.15 to 0.30,14253,0.17,0.005,-0.032,0.16,-0.162,0.041
+all terrain,Foothills,0.30 to 0.50,3671,0.244,0.003,0.106,0.46,0.049,0.536
+all terrain,Foothills,above 0.50,92,0.298,0.012,0.48,0.832,0.339,0.755
+all terrain,Mountains,bare (< 0.10),63,0.117,0.066,0.02,0.031,-0.183,-0.279
+all terrain,Mountains,0.10 to 0.15,1441,0.175,0.067,-0.008,0.078,-0.19,-0.126
+all terrain,Mountains,0.15 to 0.30,12590,0.24,0.037,0.005,0.187,-0.156,0.169
+all terrain,Mountains,0.30 to 0.50,3309,0.292,0.034,0.003,0.53,-0.136,0.678
+all terrain,Mountains,above 0.50,257,0.373,0.037,0.163,0.762,-0.15,0.719
+all terrain,All,bare (< 0.10),75695,0.055,,-0.025,0.259,-0.243,0.012
+all terrain,All,0.10 to 0.15,50107,0.086,0.09,0.101,0.699,-0.04,0.436
+all terrain,All,0.15 to 0.30,68328,0.152,0.054,0.04,0.471,-0.099,0.398
+all terrain,All,0.30 to 0.50,12209,0.259,0.044,0.101,0.608,0.025,0.678
+all terrain,All,above 0.50,719,0.331,0.065,0.189,0.696,0.04,0.68

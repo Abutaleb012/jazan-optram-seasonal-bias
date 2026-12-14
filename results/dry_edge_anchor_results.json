@@ -1,0 +1,58 @@
+[
+ {
+  "label": "pooled (approx. pipeline)",
+  "peak_aug": 0.481,
+  "peak_decjan": 0.378,
+  "peak_julsep": 0.531,
+  "wet6_share": 0.207,
+  "wetgreen3_share": 0.038,
+  "retention_median": 0.221,
+  "excess_veg": 0.259,
+  "excess_bare": 0.053,
+  "excess_sparse": 0.133,
+  "smap_r": 0.563,
+  "smap_r_no_aug2024": 0.458,
+  "climatology": [
+   0.366,
+   0.328,
+   0.291,
+   0.257,
+   0.236,
+   0.277,
+   0.32,
+   0.372,
+   0.28,
+   0.278,
+   0.33,
+   0.348
+  ]
+ },
+ {
+  "label": "dry-edge anchored (month-specific dry edge)",
+  "peak_aug": 0.285,
+  "peak_decjan": 0.457,
+  "peak_julsep": 0.419,
+  "wet6_share": 0.162,
+  "wetgreen3_share": 0.032,
+  "retention_median": 0.415,
+  "excess_veg": 0.17,
+  "excess_bare": 0.099,
+  "excess_sparse": 0.102,
+  "smap_r": 0.573,
+  "smap_r_no_aug2024": 0.472,
+  "climatology": [
+   0.325,
+   0.27,
+   0.247,
+   0.193,
+   0.192,
+   0.201,
+   0.241,
+   0.304,
+   0.285,
+   0.247,
+   0.294,
+   0.292
+  ]
+ }
+]

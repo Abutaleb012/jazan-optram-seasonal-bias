@@ -1,0 +1,82 @@
+{
+  "stage": "seasonal",
+  "run_utc": "2026-12-13T10:31:54+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collections": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "cloud_score_plus": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+    "era5_land": "ECMWF/ERA5_LAND/MONTHLY_AGGR"
+  },
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "tasks": {
+    "jazan_optram_season_monthly_2019": "77KIFLIF75RLPPT5S3FEVKYT",
+    "jazan_optram_nonwinter_monthly_2019": "FONMXSHYCPUOJGCEVDXKQRY5",
+    "jazan_str_monthly_2019": "2VOMDIA364GC3E6QIBGS426T",
+    "jazan_nclear_monthly_2019": "LK7ITDQZHLNFCRV3SWDRZSFX",
+    "jazan_optram_season_monthly_2020": "C2V2X6DS76YEAXSAAFCU36IN",
+    "jazan_optram_nonwinter_monthly_2020": "RND7TUHVRBM7X3POM35ZFZEH",
+    "jazan_str_monthly_2020": "FJU25CBDCY5CVJSYBAFRYGON",
+    "jazan_nclear_monthly_2020": "72IEAWNZ3D3RYR5ZRSXA77MW",
+    "jazan_optram_season_monthly_2021": "TMOJ55HAPBFVXSAAH2E6YKTF",
+    "jazan_optram_nonwinter_monthly_2021": "SHMJUSWZ27EGQRY4DY544INI",
+    "jazan_str_monthly_2021": "EGPJ6ULDPSCZJNYAOJUVTUQ3",
+    "jazan_nclear_monthly_2021": "U5WAXFEJAVQXHL5PK3JJFITK",
+    "jazan_optram_season_monthly_2022": "PLQHBCHJB2KDEOXAUK3WHPU7",
+    "jazan_optram_nonwinter_monthly_2022": "MQY7AODQPBDPKPDPHQSXK7FZ",
+    "jazan_str_monthly_2022": "L5KDPP4PF6N6LMFGGDAEOQGO",
+    "jazan_nclear_monthly_2022": "7FJYG6UY4G2AQEZMKDOC23ZB",
+    "jazan_optram_season_monthly_2023": "DSEQHELEPMAC3QR4J3NR2EVK",
+    "jazan_optram_nonwinter_monthly_2023": "BJCXNV526SILX4SFJFDQ73DO",
+    "jazan_str_monthly_2023": "S7TYJJOFOPYI2FPHAWZ6DA75",
+    "jazan_nclear_monthly_2023": "6NIS5C3ATZYCFB56TBA7GUZS",
+    "jazan_optram_season_monthly_2024": "ADJRSWLVUTAOASAPXJHPM243",
+    "jazan_optram_nonwinter_monthly_2024": "EX6DGKMIK3DNBNSESDEGHSZP",
+    "jazan_str_monthly_2024": "FEEH2SW45L56E3EMPAS3J6OF",
+    "jazan_nclear_monthly_2024": "EGISRX2L3VHE4M4WK7VB5USR",
+    "jazan_optram_season_monthly_2025": "CZU27MY6JYWRZCW266ZS4RN4",
+    "jazan_optram_nonwinter_monthly_2025": "EFCM22BZJAOWUB7J27BEMQKQ",
+    "jazan_str_monthly_2025": "Y4HEWEW4QPSYZS5CCTQSD3FB",
+    "jazan_nclear_monthly_2025": "MVUUOUGGD3TIYSIAERVRF3T7",
+    "jazan_optram_season_monthly_2026": "BQMZ6VZOF52USRNLB6JIZPIQ",
+    "jazan_optram_nonwinter_monthly_2026": "PIGEGQTMRQB27HVSBVNXB4BN",
+    "jazan_str_monthly_2026": "K6ILNGNF52XT6QDITUBLZXTK",
+    "jazan_nclear_monthly_2026": "I6E6UNPW4IRD52XEBPSOCKCM"
+  },
+  "edges": {
+    "pooled": {
+      "dry_intercept": 0.21543652253846268,
+      "dry_slope": 1.7631679649154361,
+      "wet_intercept": 0.7881569802761037,
+      "wet_slope": 4.012823939323435
+    },
+    "winter_NovFeb": {
+      "dry_intercept": 0.20041220272364813,
+      "dry_slope": 2.0244931915531987,
+      "wet_intercept": 1.0049908614158627,
+      "wet_slope": 4.1987006068229675
+    },
+    "nonwinter": {
+      "dry_intercept": 0.2238860527222808,
+      "dry_slope": 1.6592750630595465,
+      "wet_intercept": 0.7253848433494576,
+      "wet_slope": 3.45162823796272
+    }
+  },
+  "winter_months": [
+    11,
+    12,
+    1,
+    2
+  ]
+}

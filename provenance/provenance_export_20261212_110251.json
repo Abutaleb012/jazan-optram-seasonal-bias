@@ -1,0 +1,287 @@
+{
+  "stage": "export",
+  "run_utc": "2026-12-12T08:02:51+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "collections": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "cloud_score_plus": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+    "worldcover": "ESA/WorldCover/v200",
+    "chirps": "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+    "smap": "NASA/SMAP/SPL4SMGP/008"
+  },
+  "period": [
+    "2019-01",
+    "2026-11"
+  ],
+  "cloud_mask": "Cloud Score+ cs_cdf >= 0.6",
+  "indices": "per scene: NDVI(B8,B4); STR=(1-B12)^2/(2*B12); MNDWI(B3,B11); monthly median of each",
+  "optram": "(STR-STR_dry)/(STR_wet-STR_dry), clamp 0-1, open water (MNDWI>=0) masked; one pooled trapezoid",
+  "aggregation": "computed at 20 m in EPSG:32638, reduceResolution mean to 250 m",
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ],
+    "bounds": [
+      122250,
+      1812000,
+      323250,
+      1999000
+    ],
+    "nodata": -9999
+  },
+  "chirps_resampling": "monthly sum of daily, bilinear",
+  "smap": "monthly mean of 3-hourly sm_surface, nearest",
+  "tasks": {
+    "jazan_optram_monthly_2019": "HKOWB4L5WHLDJT43P6PAR3UH",
+    "jazan_ndvi_monthly_2019": "NWTKVC53D3EBU5VTSXIWDKR2",
+    "jazan_validfrac_monthly_2019": "3HTWUGSJL46N3XQBYZI6QXSU",
+    "jazan_optram_monthly_2020": "7FTMJA3FCECXBUX6WCYT75NX",
+    "jazan_ndvi_monthly_2020": "OXOME5XGL3BRB3TRBHB4TUIL",
+    "jazan_validfrac_monthly_2020": "B6CY3VYG3VDSULLVKDODLGD4",
+    "jazan_optram_monthly_2021": "JKPUC622WGB2EYXS7ZTUBA5B",
+    "jazan_ndvi_monthly_2021": "RUY7HJ6PAMLGS7EX5MLESSMF",
+    "jazan_validfrac_monthly_2021": "FW57WUGC4QKPNLAKP27MUMET",
+    "jazan_optram_monthly_2022": "FHEMXKIZQWKSJXMWX25JVJ23",
+    "jazan_ndvi_monthly_2022": "O7RFH6PCM67FOV5A5SSRIR72",
+    "jazan_validfrac_monthly_2022": "4HFU2QSQIMUAHFXBSQR7K3R2",
+    "jazan_optram_monthly_2023": "6QPSIXTN5RTLGG5Z76MDY7HX",
+    "jazan_ndvi_monthly_2023": "6PQ7YY5QZR4AVCV63L75XNPB",
+    "jazan_validfrac_monthly_2023": "2CLWKOQCP2POQXOHHNTN6CHG",
+    "jazan_optram_monthly_2024": "C7VNKUKEPSPVADVNJ5N3SHF4",
+    "jazan_ndvi_monthly_2024": "XRSATF2AFRW4PXGS55SNYMQ6",
+    "jazan_validfrac_monthly_2024": "P46JVVE45QDTSL5TXI34LFM3",
+    "jazan_optram_monthly_2025": "6POQSBEITUH6D6M2GKGQBNOJ",
+    "jazan_ndvi_monthly_2025": "EF7IWZPV42LV36KM3EE2EG74",
+    "jazan_validfrac_monthly_2025": "GQSKSFAGJFAW7GKZ2VHNV4RV",
+    "jazan_optram_monthly_2026": "U4L4GCSOQLKP25RPIMZIM344",
+    "jazan_ndvi_monthly_2026": "ZDZYD3IT4QNXQ67K2PEQNKAZ",
+    "jazan_validfrac_monthly_2026": "XAGRO77V7F3ZO5NDZQGEUV56",
+    "jazan_chirps_mm_monthly_201901_202611": "MVQ5VOFRUMKXODI7KXTIBDXS",
+    "jazan_smap_sm_surface_monthly_201901_202611": "RJDZIZ5AQBOQGVYLXXVC5BAL"
+  },
+  "edges_used": {
+    "dry_slope": 1.7631679649154361,
+    "dry_intercept": 0.21543652253846268,
+    "wet_slope": 4.012823939323435,
+    "wet_intercept": 0.7881569802761037,
+    "p_lo": 5.0,
+    "p_hi": 95.0,
+    "ndvi_range": [
+      0.02,
+      0.8
+    ],
+    "bin_width": 0.02,
+    "n_bins": 33,
+    "n_samples": 135682,
+    "fraction_below_dry": 0.027726596011261626,
+    "fraction_above_wet": 0.058836102062174794,
+    "edges_never_cross": true,
+    "bins": [
+      [
+        0.03,
+        0.34074,
+        1.25117,
+        7472.0
+      ],
+      [
+        0.05,
+        0.33525,
+        1.02271,
+        19675.0
+      ],
+      [
+        0.07,
+        0.36009,
+        1.04344,
+        21248.0
+      ],
+      [
+        0.09,
+        0.39536,
+        1.15602,
+        16236.0
+      ],
+      [
+        0.11,
+        0.4358,
+        1.28097,
+        12331.0
+      ],
+      [
+        0.13,
+        0.47098,
+        1.34668,
+        9383.0
+      ],
+      [
+        0.15,
+        0.50529,
+        1.46165,
+        7509.0
+      ],
+      [
+        0.17,
+        0.54724,
+        1.54158,
+        6004.0
+      ],
+      [
+        0.19,
+        0.57793,
+        1.62653,
+        4898.0
+      ],
+      [
+        0.21,
+        0.60978,
+        1.67928,
+        4116.0
+      ],
+      [
+        0.23,
+        0.63812,
+        1.74682,
+        3481.0
+      ],
+      [
+        0.25,
+        0.68222,
+        1.80725,
+        2866.0
+      ],
+      [
+        0.27,
+        0.71615,
+        1.95941,
+        2634.0
+      ],
+      [
+        0.29,
+        0.74659,
+        1.98256,
+        2213.0
+      ],
+      [
+        0.31,
+        0.79109,
+        2.02515,
+        1964.0
+      ],
+      [
+        0.33,
+        0.82194,
+        2.19265,
+        1692.0
+      ],
+      [
+        0.35,
+        0.83255,
+        2.15146,
+        1468.0
+      ],
+      [
+        0.37,
+        0.87351,
+        2.26279,
+        1305.0
+      ],
+      [
+        0.39,
+        0.91116,
+        2.2801,
+        1155.0
+      ],
+      [
+        0.41,
+        0.94404,
+        2.33417,
+        985.0
+      ],
+      [
+        0.43,
+        0.98915,
+        2.44088,
+        950.0
+      ],
+      [
+        0.45,
+        1.06069,
+        2.46423,
+        769.0
+      ],
+      [
+        0.47,
+        1.06524,
+        2.66411,
+        671.0
+      ],
+      [
+        0.49,
+        1.10432,
+        2.64768,
+        688.0
+      ],
+      [
+        0.51,
+        1.08255,
+        2.89375,
+        565.0
+      ],
+      [
+        0.53,
+        1.14569,
+        2.96995,
+        495.0
+      ],
+      [
+        0.55,
+        1.18088,
+        3.05425,
+        447.0
+      ],
+      [
+        0.57,
+        1.35323,
+        3.06372,
+        400.0
+      ],
+      [
+        0.59,
+        1.3469,
+        3.27228,
+        375.0
+      ],
+      [
+        0.61,
+        1.38278,
+        3.28071,
+        298.0
+      ],
+      [
+        0.63,
+        1.38082,
+        3.3835,
+        270.0
+      ],
+      [
+        0.65,
+        1.4414,
+        3.57697,
+        233.0
+      ],
+      [
+        0.67,
+        1.50277,
+        4.19009,
+        231.0
+      ]
+    ]
+  }
+}
