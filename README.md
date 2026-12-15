@@ -8,6 +8,12 @@ The study builds a monthly 250 m OPTRAM relative-wetness record for 12,959 km² 
 
 OPTRAM values here are **relative, uncalibrated wetness (0 = dry edge, 1 = wet edge)**, not volumetric soil moisture.
 
+## Interactive map
+
+Explore the 250 m products in the browser: **https://abutaleb012.github.io/jazan-optram-seasonal-bias/**
+
+The map shows the wetness, seasonal-bias, robust and validation products with layer switching, a month slider for the climatology, and a swipe comparison of the winter excess with pooled and season-specific trapezoids. Clicking a cell shows all of its values and its 12-month wetness cycle. The page lives in `docs/`; `figures/make_web_map_data.py` rebuilds its data files from `data/products/`.
+
 ## Repository layout
 
 | Folder | Contents |
@@ -18,7 +24,8 @@ OPTRAM values here are **relative, uncalibrated wetness (0 = dry edge, 1 = wet e
 | `data/products/` | Derived 250 m products (seasonal cycle, peak month, wet months, trends, winter excess, winter caution flag) |
 | `results/` | Numerical results behind the tables (JSON and CSV), including `results/mechanism/` for Section 4.6 |
 | `provenance/` | Earth Engine provenance records: collections, filters, parameters, task IDs and run times |
-| `figures/` | Scripts that draw the paper figures |
+| `figures/` | Scripts that draw the paper figures and build the web map data |
+| `docs/` | The interactive map (GitHub Pages) |
 
 All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 804 by 748, transform `[250, 0, 122250, 0, -250, 1999000]`, nodata −9999.
 

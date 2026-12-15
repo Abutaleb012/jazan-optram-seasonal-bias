@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPTRAM seasonal bias in Jazan: interactive map</title>
+<meta name="description" content="Interactive map of the 250 m OPTRAM wetness products for Jazan, Saudi Arabia (2019 to 2026), companion to Abutaleb (2026).">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17202a; --muted: #5b6673; --faint: #8a94a0; --line: #e3e7ec; --bg: #f6f8fa;
+    --accent: #0f6b74; --accent-soft: #e3f1f2; --panel: 360px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); font-size: 14px; }
+  #app { display: flex; height: 100%; }
+  #panel { width: var(--panel); flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #fff; z-index: 2; }
+  #panel header { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+  #panel h1 { font-size: 17px; line-height: 1.3; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.01em; }
+  #panel .sub { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 0; }
+  #scroll { overflow-y: auto; flex: 1; padding: 6px 20px 20px; }
+  .group-title { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin: 16px 0 6px; }
+  .layer { display: flex; align-items: center; gap: 9px; padding: 6px 9px; margin: 0 -9px; border-radius: 6px; cursor: pointer; line-height: 1.3; }
+  .layer:hover { background: var(--bg); }
+  .layer input { accent-color: var(--accent); margin: 0; }
+  .layer.on { background: var(--accent-soft); font-weight: 600; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 16px; }
+  .card h2 { font-size: 13.5px; margin: 0 0 6px; }
+  .desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0; }
+  .ctrl { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; }
+  .ctrl input[type=checkbox] { accent-color: var(--accent); }
+  .ctrl input[type=range] { flex: 1; accent-color: var(--accent); }
+  .ctrl .val { min-width: 34px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 5px 10px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  #legend canvas { width: 100%; height: 12px; border-radius: 3px; display: block; margin-top: 8px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink); margin-top: 2px; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px 6px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .swatches span { display: flex; align-items: center; gap: 5px; }
+  .swatches i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+  .swatches.two { grid-template-columns: 1fr; }
+  .btn { width: 100%; margin-top: 16px; border: 1px solid var(--accent); color: var(--accent); background: #fff; border-radius: 8px; padding: 9px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.on { background: var(--accent); color: #fff; }
+  #panel footer { border-top: 1px solid var(--line); padding: 12px 20px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  #panel footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  #map { flex: 1; background: #dfe4ea; }
+  .leaflet-image-layer.data { image-rendering: pixelated; image-rendering: crisp-edges; }
+  #legendBox { position: absolute; left: 12px; bottom: 26px; z-index: 500; width: 300px; max-width: calc(100% - 24px); background: rgba(255,255,255,0.97); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 11px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+  #legendBox .lg-title { font-weight: 600; font-size: 13px; }
+  #legendBox .ctrl { margin-top: 8px; }
+  #readout { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(23,32,42,0.88); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12.5px; z-index: 500; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; display: none; }
+  #loading { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; font-size: 12.5px; z-index: 500; color: var(--muted); display: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  #swipe { position: absolute; top: 0; bottom: 0; width: 0; z-index: 450; display: none; }
+  #swipe .bar { position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,0.4); }
+  #swipe .knob { position: absolute; top: 50%; left: -17px; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.35); cursor: ew-resize; display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; font-size: 13px; user-select: none; touch-action: none; }
+  .swipe-label { position: absolute; top: 14px; z-index: 460; background: rgba(255,255,255,0.95); border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; display: none; pointer-events: none; }
+  #swipeL { left: 56px; } #swipeR { right: 14px; }
+  .leaflet-popup-content { margin: 12px 14px; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; min-width: 270px; }
+  .pop h3 { margin: 0 0 2px; font-size: 13.5px; }
+  .pop .coords { color: var(--muted); font-size: 11.5px; margin-bottom: 8px; }
+  .pop table { border-collapse: collapse; width: 100%; }
+  .pop td { padding: 2.5px 0; border-bottom: 1px solid #f0f2f4; vertical-align: top; }
+  .pop td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; padding-left: 10px; white-space: nowrap; }
+  .pop .gh td { color: var(--faint); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; padding-top: 8px; border-bottom: 0; text-align: left; }
+  .pop .spark-title { font-weight: 600; margin: 2px 0 2px; font-size: 12px; }
+  #toggle { display: none; }
+  @media (max-width: 760px) {
+    #app { flex-direction: column-reverse; }
+    #panel { width: 100%; height: 46%; border-right: 0; border-top: 1px solid var(--line); }
+    #panel.collapsed { height: 54px; }
+    #panel.collapsed #scroll, #panel.collapsed footer { display: none; }
+    #panel header { padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+    #panel header .sub { display: none; }
+    #toggle { display: block; margin-left: auto; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 12.5px; }
+    #scroll { padding: 4px 16px 16px; }
+    #legendBox { width: 230px; padding: 8px 10px; bottom: 20px; }
+    #legendBox .lg-title { font-size: 12px; }
+    .leaflet-popup-content { min-width: 240px; max-height: 52vh; overflow-y: auto; }
+    .swipe-label { font-size: 11px; top: 10px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header>
+      <div>
+        <h1>Seasonal bias in OPTRAM wetness, Jazan</h1>
+        <p class="sub">250 m Sentinel-2 OPTRAM products, January 2019 to November 2026. Interactive companion to Abutaleb (2026), manuscript under review.</p>
+      </div>
+      <button id="toggle" aria-label="Show or hide the panel">Layers</button>
+    </header>
+    <div id="scroll">
+      <div id="layers"></div>
+      <button class="btn" id="compareBtn">Compare pooled and season-specific winter excess</button>
+      <div class="card" id="info">
+        <h2 id="infoTitle"></h2>
+        <p class="desc" id="infoDesc"></p>
+      </div>
+      <div class="card">
+        <h2>Display</h2>
+        <div class="ctrl"><input type="checkbox" id="lowSlope" checked><label for="lowSlope">Low-slope cells only (8° or less), as in the paper</label></div>
+        <div class="ctrl"><input type="checkbox" id="showPts"><label for="showPts">720 control points</label></div>
+        <div class="ctrl"><input type="checkbox" id="showAoi" checked><label for="showAoi">Study-area outline</label></div>
+        <div class="ctrl"><span>Opacity</span><input type="range" id="opacity" min="0" max="100" value="85"><span class="val" id="opVal">85%</span></div>
+        <div class="ctrl"><span>Basemap</span><div class="seg" id="basemap"><button data-b="img" class="on">Imagery</button><button data-b="light">Light</button></div></div>
+        <p class="desc" style="margin-top:10px">Click a cell for all values and its 12-month wetness cycle.</p>
+      </div>
+      <div class="card">
+        <h2>About the finding</h2>
+        <p class="desc">With one pooled trapezoid, vegetated cells look wetter in December and January than in May and June. Sentinel-1, SMAP L4 and ERA5-Land show no matching rise in soil water. The excess comes from a winter darkening of Sentinel-2 band 12, largest over vegetation and on sun-facing slopes, which the non-linear STR transform amplifies. Values are relative wetness (0 = dry edge, 1 = wet edge), not volumetric soil moisture.</p>
+      </div>
+    </div>
+    <footer>
+      Code and data: <a href="https://github.com/Abutaleb012/jazan-optram-seasonal-bias">github.com/Abutaleb012/jazan-optram-seasonal-bias</a><br>
+      Ali Abutaleb, PhD, Jazan University. Contains modified Copernicus Sentinel data (2019 to 2026), CHIRPS, SMAP L4 and Copernicus DEM.
+    </footer>
+  </aside>
+  <div id="map" style="position:relative">
+    <div id="readout"></div>
+    <div id="legendBox">
+      <div class="lg-title" id="lgTitle"></div>
+      <div id="legend"></div>
+      <div class="ctrl" id="monthCtrl" style="display:none"><span>Month</span><input type="range" id="month" min="1" max="12" value="1"><span class="val" id="monthVal">Jan</span></div>
+      <div class="ctrl" id="sigCtrl" style="display:none"><input type="checkbox" id="sigOnly"><label for="sigOnly">Only cells significant after FDR control</label></div>
+    </div>
+    <div id="loading">Loading layer…</div>
+    <div id="swipe"><div class="bar"></div><div class="knob" title="Drag to compare">⇆</div></div>
+    <div class="swipe-label" id="swipeL">Pooled trapezoid</div>
+    <div class="swipe-label" id="swipeR">Season-specific edges</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH_COLORS = ["#2c6fb5","#4b9bcc","#6fbf8f","#a6d36a","#e7cf4f","#fdae61","#f46d43","#d73027","#a50026","#8c510a","#6a3d9a","#3b4ba8"];
+const STRATA = { bare_flat: ["Bare flat", "#e0b04a"], sparse_flat: ["Sparse flat", "#c9d36a"], veg_flat: ["Vegetated flat", "#2e9e4f"],
+                 cropland: ["Cropland", "#7a3fb8"], south_slope: ["South slope", "#e2523a"], north_slope: ["North slope", "#3a7fe2"] };
+const END_LABELS = {
+  winter_excess_pooled: ["Drier in winter", "Wetter in winter"],
+  winter_excess_seasonal: ["Drier in winter", "Wetter in winter"],
+  trend: ["Drying", "Wetting"], rain_r: ["Negative", "Positive"],
+  optram_mean: ["Dry", "Wet"], climatology: ["Dry", "Wet"], dry_season_baseline: ["Dry", "Wet"]
+};
+const LOW_SLOPE_DEG = 8;
+
+let META, map, overlay, overlayB, current, month = 1, swipeX = null, compare = false;
+const cache = new Map();
+
+function $(id) { return document.getElementById(id); }
+function showLoading(on) { $("loading").style.display = on ? "block" : "none"; }
+
+// Decode one value PNG: red and green hold a 16-bit code, 0 = nodata.
+function loadData(enc) {
+  if (cache.has(enc.file)) return cache.get(enc.file);
+  const p = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const px = ctx.getImageData(0, 0, img.width, img.height).data;
+      const out = new Float32Array(img.width * img.height);
+      for (let i = 0, j = 0; i < out.length; i++, j += 4) {
+        const code = (px[j] << 8) | px[j + 1];
+        out[i] = code === 0 ? NaN : enc.lo + (code - 1) * enc.step;
+      }
+      resolve(out);
+    };
+    img.onerror = reject;
+    img.src = "data/" + enc.file;
+  });
+  cache.set(enc.file, p);
+  return p;
+}
+
+function encFor(layer, m) { return layer.bands ? layer.bands[(m || month) - 1] : layer; }
+function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+
+async function renderLayer(layer) {
+  const W = META.width, H = META.height;
+  const needs = [loadData(encFor(layer))];
+  const useSlope = $("lowSlope").checked;
+  const useSig = layer.id === "trend" && $("sigOnly").checked;
+  needs.push(useSlope ? loadData(META.layers.find(l => l.id === "slope")) : null);
+  needs.push(useSig ? loadData(META.hidden.trend_sig) : null);
+  const [d, slope, sig] = await Promise.all(needs);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const im = ctx.createImageData(W, H), px = im.data;
+  const lut = META.colormaps[layer.cmap];
+  const [r0, r1] = layer.range;
+  const mcol = MONTH_COLORS.map(hex);
+  for (let i = 0, j = 0; i < d.length; i++, j += 4) {
+    const v = d[i];
+    if (Number.isNaN(v) || (slope && !(slope[i] <= LOW_SLOPE_DEG)) || (sig && !(sig[i] >= 0.5))) { px[j + 3] = 0; continue; }
+    let rgb;
+    if (layer.kind === "month") rgb = mcol[Math.round(v) - 1];
+    else if (layer.kind === "flag") rgb = v >= 0.5 ? [232, 119, 34] : [205, 211, 218];
+    else {
+      let t = (v - r0) / (r1 - r0); t = t < 0 ? 0 : t > 1 ? 1 : t;
+      rgb = lut[Math.round(t * 255)];
+    }
+    if (!rgb) { px[j + 3] = 0; continue; }
+    px[j] = rgb[0]; px[j + 1] = rgb[1]; px[j + 2] = rgb[2]; px[j + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+  return new Promise(res => c.toBlob(b => res(URL.createObjectURL(b)), "image/png"));
+}
+
+function setUrl(ov, url) {
+  const old = ov._url;
+  ov.setUrl(url);
+  if (old && old.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(old), 2000);
+}
+
+let renderSeq = 0;
+async function redraw() {
+  const seq = ++renderSeq;
+  showLoading(true);
+  try {
+    if (compare) {
+      const A = META.layers.find(l => l.id === "winter_excess_pooled"), B = META.layers.find(l => l.id === "winter_excess_seasonal");
+      const [ua, ub] = await Promise.all([renderLayer(A), renderLayer(B)]);
+      if (seq !== renderSeq) return;
+      setUrl(overlay, ua); setUrl(overlayB, ub);
+      if (!map.hasLayer(overlayB)) overlayB.addTo(map);
+    } else {
+      const u = await renderLayer(current);
+      if (seq !== renderSeq) return;
+      setUrl(overlay, u);
+      if (map.hasLayer(overlayB)) map.removeLayer(overlayB);
+    }
+  } finally { if (seq === renderSeq) showLoading(false); }
+}
+
+function buildLayerList() {
+  const box = $("layers"); let group = null;
+  META.layers.forEach(l => {
+    if (l.group !== group) {
+      group = l.group;
+      const g = document.createElement("div"); g.className = "group-title"; g.textContent = group; box.appendChild(g);
+    }
+    const row = document.createElement("label"); row.className = "layer"; row.dataset.id = l.id;
+    row.innerHTML = `<input type="radio" name="layer" value="${l.id}"><span>${l.title}</span>`;
+    row.querySelector("input").addEventListener("change", () => selectLayer(l.id));
+    box.appendChild(row);
+  });
+}
+
+function fmt(v, dec) {
+  if (v === null || Number.isNaN(v)) return "no data";
+  const s = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? (0).toFixed(dec) : v.toFixed(dec);
+  return s.replace("-", "−");
+}
+
+function drawLegend(layer) {
+  const box = $("legend"); box.innerHTML = "";
+  if (layer.kind === "month") {
+    const g = document.createElement("div"); g.className = "swatches";
+    MONTHS.forEach((m, i) => { g.innerHTML += `<span><i style="background:${MONTH_COLORS[i]}"></i>${m}</span>`; });
+    box.appendChild(g); return;
+  }
+  if (layer.kind === "flag") {
+    box.innerHTML = `<div class="swatches two"><span><i style="background:#e87722"></i>Record-mean NDVI of 0.30 or more: read winter values with caution</span><span><i style="background:#cdd3da"></i>NDVI below 0.30</span></div>`;
+    return;
+  }
+  const c = document.createElement("canvas"); c.width = 256; c.height = 1;
+  const ctx = c.getContext("2d"), lut = META.colormaps[layer.cmap];
+  lut.forEach((rgb, i) => { ctx.fillStyle = `rgb(${rgb})`; ctx.fillRect(i, 0, 1, 1); });
+  box.appendChild(c);
+  const [a, b] = layer.range, dec = layer.decimals >= 3 ? 2 : layer.decimals;
+  const tk = [a, (a + b) / 2, b].map((v, i) => (i === 2 ? "≥ " : i === 0 && a !== 0 ? "≤ " : "") + fmt(v, layer.id === "trend" ? 3 : dec));
+  const t = document.createElement("div"); t.className = "ticks";
+  t.innerHTML = `<span>${tk[0]}</span><span>${tk[1]}</span><span>${tk[2]} ${layer.units ? "<span style='color:var(--faint)'>" + layer.units + "</span>" : ""}</span>`;
+  box.appendChild(t);
+  if (END_LABELS[layer.id]) {
+    const e = document.createElement("div"); e.className = "ends";
+    e.innerHTML = `<span>${END_LABELS[layer.id][0]}</span><span>${END_LABELS[layer.id][1]}</span>`;
+    box.appendChild(e);
+  }
+}
+
+function selectLayer(id) {
+  if (compare) toggleCompare(false);
+  current = META.layers.find(l => l.id === id);
+  document.querySelectorAll(".layer").forEach(r => {
+    const on = r.dataset.id === id; r.classList.toggle("on", on); r.querySelector("input").checked = on;
+  });
+  $("infoTitle").textContent = current.title;
+  $("lgTitle").textContent = current.title + (current.id === "climatology" ? ": " + MONTHS[month - 1] : "");
+  $("infoDesc").textContent = current.desc;
+  $("monthCtrl").style.display = current.id === "climatology" ? "flex" : "none";
+  $("sigCtrl").style.display = current.id === "trend" ? "flex" : "none";
+  drawLegend(current);
+  redraw();
+}
+
+function toggleCompare(on) {
+  compare = on;
+  $("compareBtn").classList.toggle("on", on);
+  $("compareBtn").textContent = on ? "Exit comparison" : "Compare pooled and season-specific winter excess";
+  ["swipe", "swipeL", "swipeR"].forEach(i => $(i).style.display = on ? "block" : "none");
+  if (on) {
+    const L = META.layers.find(l => l.id === "winter_excess_pooled");
+    $("infoTitle").textContent = "Winter excess: pooled vs season-specific";
+    $("lgTitle").textContent = "Winter excess (Dec–Jan minus May–Jun)";
+    $("infoDesc").textContent = "December to January minus May to June wetness. Left of the divider: one pooled trapezoid. Right: separate winter and non-winter trapezoids. Drag the divider across the vegetated coastal plain to see how much of the winter excess the season-specific edges remove.";
+    $("monthCtrl").style.display = "none"; $("sigCtrl").style.display = "none";
+    drawLegend(L);
+    document.querySelectorAll(".layer").forEach(r => { r.classList.remove("on"); r.querySelector("input").checked = false; });
+    if (swipeX === null) swipeX = map.getSize().x / 2;
+    placeSwipe(); redraw(); clipLoop();
+  } else {
+    overlayB.getElement() && (overlayB.getElement().style.clipPath = "");
+  }
+}
+
+function placeSwipe() { $("swipe").style.left = swipeX + "px"; }
+function clipLoop() {
+  if (!compare) return;
+  const el = overlayB.getElement();
+  if (el) {
+    const mapRect = map.getContainer().getBoundingClientRect(), r = el.getBoundingClientRect();
+    const cut = Math.max(0, (mapRect.left + swipeX - r.left) / r.width * 100);
+    el.style.clipPath = `inset(0 0 0 ${cut}%)`;
+  }
+  requestAnimationFrame(clipLoop);
+}
+
+function cellAt(latlng) {
+  const p = L.CRS.EPSG3857.project(latlng), b = META.merc_bounds;
+  const col = Math.floor((p.x - b[0]) / META.pixel_m), row = Math.floor((b[3] - p.y) / META.pixel_m);
+  if (col < 0 || row < 0 || col >= META.width || row >= META.height) return -1;
+  return row * META.width + col;
+}
+
+function sparkline(vals) {
+  const w = 260, h = 78, l = 26, r = 6, t = 6, bt = 18, iw = w - l - r, ih = h - t - bt;
+  const ok = vals.filter(v => !Number.isNaN(v));
+  let y0 = Math.floor(Math.min(...ok) * 10) / 10, y1 = Math.ceil(Math.max(...ok) * 10) / 10;
+  if (y1 - y0 < 0.2) { const m = (y0 + y1) / 2; y0 = Math.max(0, Math.round((m - 0.1) * 10) / 10); y1 = y0 + 0.2; }
+  const x = i => l + (i + 0.5) * iw / 12, y = v => t + ih - (v - y0) / (y1 - y0) * ih;
+  const band = (i0, n, col) => `<rect x="${l + i0 * iw / 12}" y="${t}" width="${n * iw / 12}" height="${ih}" fill="${col}"/>`;
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">`;
+  s += band(0, 1, "#e8f0fa") + band(11, 1, "#e8f0fa") + band(4, 2, "#fdf0e4");
+  [y0, (y0 + y1) / 2, y1].forEach(v => { s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ec"/><text x="${l - 4}" y="${y(v) + 3.5}" font-size="9" text-anchor="end" fill="#8a94a0">${+v.toFixed(2)}</text>`; });
+  const pts = vals.map((v, i) => Number.isNaN(v) ? null : [x(i), y(v)]);
+  let d = "", pen = false;
+  pts.forEach(p => { if (!p) { pen = false; return; } d += (pen ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); pen = true; });
+  s += `<path d="${d}" fill="none" stroke="#0f6b74" stroke-width="1.8"/>`;
+  pts.forEach(p => { if (p) s += `<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="#0f6b74"/>`; });
+  MONTHS.forEach((m, i) => { s += `<text x="${x(i)}" y="${h - 5}" font-size="9" text-anchor="middle" fill="#8a94a0">${m[0]}</text>`; });
+  return s + "</svg><div style='font-size:10.5px;color:#8a94a0;margin-top:2px'><span style='color:#3b6fb0'>■</span> Dec–Jan &nbsp; <span style='color:#d9822b'>■</span> May–Jun</div>";
+}
+
+async function popupAt(latlng) {
+  const i = cellAt(latlng);
+  if (i < 0) return;
+  const pop = L.popup({ maxWidth: 320 }).setLatLng(latlng).setContent("<div class='pop'>Reading values…</div>").openOn(map);
+  const layers = META.layers.filter(l => !l.bands);
+  const clim = META.layers.find(l => l.bands);
+  const [vals, cv, sig, lag, nv] = await Promise.all([
+    Promise.all(layers.map(l => loadData(l))),
+    Promise.all(clim.bands.map(b => loadData(b))),
+    loadData(META.hidden.trend_sig), loadData(META.hidden.rain_lag), loadData(META.hidden.n_valid)
+  ]);
+  const v = {}; layers.forEach((l, k) => v[l.id] = vals[k][i]);
+  const monthly = cv.map(a => a[i]);
+  const slope = v.slope;
+  let html = `<div class="pop"><h3>${Number.isNaN(v.optram_mean) ? "Outside the wetness analysis" : "Cell values"}</h3>`;
+  html += `<div class="coords">${latlng.lat.toFixed(4)}° N, ${latlng.lng.toFixed(4)}° E · ${fmt(v.elevation, 0)} m · slope ${fmt(slope, 1)}°${slope <= LOW_SLOPE_DEG ? " (low-slope)" : ""}</div>`;
+  if (monthly.some(x => !Number.isNaN(x))) html += `<div class="spark-title">Monthly wetness cycle (pooled trapezoid)</div>` + sparkline(monthly);
+  html += "<table>";
+  let group = null;
+  layers.forEach(l => {
+    if (l.group === "Terrain") return;
+    if (l.group !== group) { group = l.group; html += `<tr class="gh"><td colspan="2">${group}</td></tr>`; }
+    let s;
+    const x = v[l.id];
+    if (Number.isNaN(x)) s = "<span style='color:#8a94a0'>no data</span>";
+    else if (l.kind === "month") s = MONTHS[Math.round(x) - 1];
+    else if (l.kind === "flag") s = x >= 0.5 ? "Yes" : "No";
+    else {
+      s = fmt(x, l.decimals);
+      if (l.id.startsWith("winter_excess") && x > 0) s = "+" + s;
+      if (l.id === "trend") s = (x > 0 ? "+" : "") + s + "/yr" + (sig[i] >= 0.5 ? " ✓" : "");
+      if (l.id === "rain_r" && !Number.isNaN(lag[i])) s += ` (lag ${Math.round(lag[i])})`;
+      if (l.units === "months") s += " mo";
+    }
+    html += `<tr><td>${l.title}</td><td>${s}</td></tr>`;
+  });
+  html += "</table>";
+  if (!Number.isNaN(nv[i])) html += `<div class="coords" style="margin:8px 0 0">${Math.round(nv[i])} of 95 months valid · ✓ = significant after FDR control</div>`;
+  pop.setContent(html + "</div>");
+}
+
+let hoverPending = null, popupOpen = false;
+function hover(e) {
+  if (popupOpen) return;
+  if (hoverPending) { hoverPending = e; return; }
+  hoverPending = e;
+  requestAnimationFrame(async () => {
+    const ev = hoverPending; hoverPending = null;
+    const layer = compare ? null : current;
+    const ro = $("readout");
+    if (!layer) {
+      const i = cellAt(ev.latlng);
+      if (i < 0) { ro.style.display = "none"; return; }
+      const [a, b] = await Promise.all([loadData(META.layers.find(l => l.id === "winter_excess_pooled")), loadData(META.layers.find(l => l.id === "winter_excess_seasonal"))]);
+      const fa = Number.isNaN(a[i]) ? "no data" : (a[i] > 0 ? "+" : "") + fmt(a[i], 3), fb = Number.isNaN(b[i]) ? "no data" : (b[i] > 0 ? "+" : "") + fmt(b[i], 3);
+      ro.textContent = `Pooled ${fa}   ·   Season-specific ${fb}`; ro.style.display = "block"; return;
+    }
+    const i = cellAt(ev.latlng);
+    if (i < 0) { ro.style.display = "none"; return; }
+    const d = await loadData(encFor(layer));
+    const x = d[i];
+    let s = Number.isNaN(x) ? "no data" : layer.kind === "month" ? MONTHS[Math.round(x) - 1] : layer.kind === "flag" ? (x >= 0.5 ? "caution" : "no caution") : (x > 0 && (layer.id.startsWith("winter_excess") || layer.id === "trend") ? "+" : "") + fmt(x, layer.decimals) + (layer.units && layer.kind === "continuous" ? " " + layer.units : "");
+    ro.textContent = `${layer.title}${layer.bands ? " (" + MONTHS[month - 1] + ")" : ""}: ${s}`;
+    ro.style.display = "block";
+  });
+}
+
+async function init() {
+  META = await (await fetch("data/meta.json")).json();
+  const bounds = L.latLngBounds(META.latlng_bounds);
+  map = L.map("map", { zoomControl: true, preferCanvas: true, minZoom: 7, maxZoom: 15, maxBounds: bounds.pad(0.6) }).fitBounds(bounds);
+  map.createPane("labels"); map.getPane("labels").style.zIndex = 420; map.getPane("labels").style.pointerEvents = "none";
+  map.createPane("vec"); map.getPane("vec").style.zIndex = 430;
+  const base = {
+    img: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" }),
+    light: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd", attribution: "© OpenStreetMap contributors © CARTO" })
+  };
+  const labels = {
+    img: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { pane: "labels", maxZoom: 18 }),
+    light: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", { pane: "labels", subdomains: "abcd", maxZoom: 18 })
+  };
+  let bm = "img"; base.img.addTo(map); labels.img.addTo(map);
+  document.querySelectorAll("#basemap button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.b === bm) return;
+    map.removeLayer(base[bm]); map.removeLayer(labels[bm]);
+    bm = b.dataset.b; base[bm].addTo(map); labels[bm].addTo(map);
+    document.querySelectorAll("#basemap button").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  const blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  overlay = L.imageOverlay(blank, bounds, { opacity: 0.85, className: "data", interactive: false }).addTo(map);
+  overlayB = L.imageOverlay(blank, bounds, { opacity: 0.85, className: "data", interactive: false });
+  map.attributionControl.addAttribution("OPTRAM products: Abutaleb (2026), Copernicus Sentinel data");
+
+  const aoi = L.geoJSON(META.aoi, { pane: "vec", interactive: false, style: { color: "#ffffff", weight: 1.6, opacity: 0.9, fill: false, dashArray: "4 3" } }).addTo(map);
+  const pts = L.layerGroup(META.points.map(([la, ln, st]) => L.circleMarker([la, ln], { pane: "vec", radius: 3.5, weight: 1, color: "#fff", fillColor: STRATA[st][1], fillOpacity: 1 }).bindTooltip(STRATA[st][0])));
+  $("showAoi").addEventListener("change", e => e.target.checked ? aoi.addTo(map) : map.removeLayer(aoi));
+  $("showPts").addEventListener("change", e => e.target.checked ? pts.addTo(map) : map.removeLayer(pts));
+  $("opacity").addEventListener("input", e => { const o = e.target.value / 100; overlay.setOpacity(o); overlayB.setOpacity(o); $("opVal").textContent = e.target.value + "%"; });
+  $("lowSlope").addEventListener("change", redraw);
+  $("sigOnly").addEventListener("change", redraw);
+  $("month").addEventListener("input", e => {
+    month = +e.target.value; $("monthVal").textContent = MONTHS[month - 1];
+    $("lgTitle").textContent = current.title + ": " + MONTHS[month - 1]; redraw();
+  });
+  $("compareBtn").addEventListener("click", () => compare ? selectLayer("winter_excess_pooled") : toggleCompare(true));
+  $("toggle").addEventListener("click", () => { $("panel").classList.toggle("collapsed"); setTimeout(() => map.invalidateSize(), 50); });
+
+  // swipe divider
+  const knob = document.querySelector("#swipe .knob");
+  knob.addEventListener("pointerdown", e => {
+    e.preventDefault(); knob.setPointerCapture(e.pointerId); map.dragging.disable();
+    const mv = ev => { const r = map.getContainer().getBoundingClientRect(); swipeX = Math.min(r.width - 10, Math.max(10, ev.clientX - r.left)); placeSwipe(); };
+    const up = () => { knob.removeEventListener("pointermove", mv); knob.removeEventListener("pointerup", up); map.dragging.enable(); };
+    knob.addEventListener("pointermove", mv); knob.addEventListener("pointerup", up);
+  });
+
+  map.on("click", e => popupAt(e.latlng));
+  map.on("popupopen", () => { popupOpen = true; $("readout").style.display = "none"; });
+  map.on("popupclose", () => { popupOpen = false; });
+  if (window.innerWidth <= 760) { $("panel").classList.add("collapsed"); setTimeout(() => map.invalidateSize(), 50); }
+  map.on("mousemove", hover);
+  map.on("mouseout", () => $("readout").style.display = "none");
+
+  buildLayerList();
+  selectLayer("winter_excess_pooled");
+  // warm the cache for popups after the first layer is shown
+  setTimeout(() => { META.layers.forEach(l => (l.bands || [l]).forEach(e => loadData(e))); Object.values(META.hidden).forEach(loadData); }, 1500);
+}
+init();
+</script>
+</body>
+</html>
