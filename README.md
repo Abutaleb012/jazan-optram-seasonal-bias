@@ -41,6 +41,8 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `08_revision_analyses.py` | Local | Seasonal edges, winter-excess diagnostics, correction variants, bootstrap intervals, false-discovery control, Pettitt test |
 | `09_dry_edge_anchor.py` | Local | Month-specific dry-edge variant (approximate, 250 m) |
 | `10_mechanism_checks.py` | Local | Sentinel-1, ERA5-Land and per-scene checks of the winter excess; exact correction variants; STR and NDVI split |
+| `11_gee_lst_dew.py` | Earth Engine | Landsat 8/9 and MODIS surface temperature minus ERA5-Land air temperature at overpass, with downward solar radiation; ERA5-Land dew frequency |
+| `12_lst_dew_analysis.py` | Local | Thermal check of the winter excess: an energy-scaled thermal trapezoid fitted in May–June, compared with OPTRAM by NDVI class; dew frequency |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
 
