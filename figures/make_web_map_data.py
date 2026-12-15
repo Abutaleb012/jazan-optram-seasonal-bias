@@ -142,6 +142,18 @@ def main():
         meta["hidden"][lid] = {**encode(warp(path, band), f"{lid}.png"), "kind": kind}
     for c in sorted(cmaps):
         meta["colormaps"][c] = lut(c)
+    # regional monthly series for the season ribbon (native grid, low-slope cells)
+    with rasterio.open(STAT / "slope.tif") as s_, rasterio.open(PROD / "ndvi_record_mean.tif") as n_, \
+            rasterio.open(PROD / "climatology_12months.tif") as c_:
+        slope_, ndvi_, clim_ = s_.read(1), n_.read(1), c_.read().astype("float64")
+        clim_[clim_ == c_.nodata] = np.nan
+    low = (slope_ >= 0) & (slope_ <= 8)
+    veg = low & (ndvi_ >= 0.30) & (ndvi_ != -9999)
+    meta["series"] = {
+        "all_low_slope": [round(float(np.nanmedian(b[low])), 4) for b in clim_],
+        "ndvi_ge_030": [round(float(np.nanmedian(b[veg])), 4) for b in clim_],
+        "n_all": int(np.isfinite(clim_[0][low]).sum()), "n_veg": int(np.isfinite(clim_[0][veg]).sum()),
+    }
     with open(ROOT / "params" / "jazan_aoi.geojson") as f:
         meta["aoi"] = json.load(f)
     with open(ROOT / "params" / "jazan_scene_points.geojson") as f:

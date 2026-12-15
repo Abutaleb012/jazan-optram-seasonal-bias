@@ -12,7 +12,7 @@ OPTRAM values here are **relative, uncalibrated wetness (0 = dry edge, 1 = wet e
 
 Explore the 250 m products in the browser: **https://abutaleb012.github.io/jazan-optram-seasonal-bias/**
 
-The map shows the wetness, seasonal-bias, robust and validation products with layer switching, a month slider for the climatology, and a swipe comparison of the winter excess with pooled and season-specific trapezoids. Clicking a cell shows all of its values and its 12-month wetness cycle. The page lives in `docs/`; `figures/make_web_map_data.py` rebuilds its data files from `data/products/`.
+A seven-step guided tour walks through the paper's argument: the seasonal cycle, where the winter excess sits, why it is not soil water, the season-specific correction, and the results that hold up. The full layer list covers the wetness, seasonal-bias, robust, validation and terrain products, with a playable month ribbon for the climatology and a swipe comparison of the winter excess with pooled and season-specific trapezoids. Clicking a cell shows all of its values and its 12-month wetness cycle. The page lives in `docs/`; `figures/make_web_map_data.py` rebuilds its data files from `data/products/`.
 
 ## Repository layout
 
