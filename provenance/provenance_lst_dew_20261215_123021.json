@@ -1,0 +1,47 @@
+{
+  "stage": "dew",
+  "run_utc": "2026-12-15T09:30:21+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "period": [
+    "2019-01",
+    "2026-11"
+  ],
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "tasks": {
+    "jazan_era5_dew_monthly_2019": "M7D4XZ4YSGPCZJAK67JOOVNZ",
+    "jazan_era5_dew_monthly_2020": "FBSW4VFBQMDNYKDHAKUEF52O",
+    "jazan_era5_dew_monthly_2021": "4455NTJKFCPWXVRZJLLU62DP",
+    "jazan_era5_dew_monthly_2022": "TTDKKXLPJKU3BPRJJGBHJXHN",
+    "jazan_era5_dew_monthly_2023": "TTDU5STZSAH5MSOHELYRTQJ6",
+    "jazan_era5_dew_monthly_2024": "HR6ZJLP6U6SNELO7MV2S4NTH",
+    "jazan_era5_dew_monthly_2025": "PZ3KPNUZRUDHL3EYYH2P67JX",
+    "jazan_era5_dew_monthly_2026": "KS42FBBV4QNAYUONU7NLLWMZ"
+  },
+  "collections": [
+    "ECMWF/ERA5_LAND/HOURLY"
+  ],
+  "params": {
+    "predawn_utc_hours": [
+      23,
+      2
+    ],
+    "overpass_utc_hours": [
+      7,
+      7
+    ],
+    "dewpd": "fraction of pre-dawn hours with skin temperature <= 2 m dew point",
+    "gappd": "mean pre-dawn (dew point minus skin temperature), K",
+    "dewov": "same fraction at the Sentinel-2 overpass hour"
+  }
+}

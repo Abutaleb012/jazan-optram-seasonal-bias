@@ -1,0 +1,44 @@
+{
+  "stage": "modis",
+  "run_utc": "2026-12-15T09:30:12+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "period": [
+    "2019-01",
+    "2026-11"
+  ],
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "tasks": {
+    "jazan_modis_aqua_lst_monthly_2019": "MEP2KGXMYGAF2KNBTJWN44QC",
+    "jazan_modis_aqua_lst_monthly_2020": "CIZKEQGPFZS6JQ2L7B3JLOCP",
+    "jazan_modis_aqua_lst_monthly_2021": "Q5IMEZDVHDUWQIXYDWT2JPTK",
+    "jazan_modis_aqua_lst_monthly_2022": "RCHXMIB7MGMZDX4N7Y2JGW2Y",
+    "jazan_modis_aqua_lst_monthly_2023": "CUGX6JMQJG2Q4MEPQ4267GHS",
+    "jazan_modis_aqua_lst_monthly_2024": "4SFUXMKVXSJWOZTHJ326P3PZ",
+    "jazan_modis_aqua_lst_monthly_2025": "6CJ7D4FIPVSSTXUOTK5KB7EX",
+    "jazan_modis_aqua_lst_monthly_2026": "JVI2J7CQYPBKZGRBLVR6O7XN"
+  },
+  "collections": [
+    "MODIS/061/MYD11A2",
+    "ECMWF/ERA5_LAND/HOURLY"
+  ],
+  "params": {
+    "qc": "mandatory QA good, or other quality with LST error <= 2 K",
+    "air_hours_utc": [
+      10,
+      11
+    ],
+    "composite": "monthly median of 8-day dT and LST",
+    "to_grid": "nearest neighbour from 1 km"
+  }
+}

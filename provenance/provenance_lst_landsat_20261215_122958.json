@@ -1,0 +1,48 @@
+{
+  "stage": "landsat",
+  "run_utc": "2026-12-15T09:29:58+00:00",
+  "earthengine_api_version": "1.7.56",
+  "project": "urban-heat-island-jazan",
+  "period": [
+    "2019-01",
+    "2026-11"
+  ],
+  "grid": {
+    "crs": "EPSG:32638",
+    "crsTransform": [
+      250,
+      0,
+      122250,
+      0,
+      -250,
+      1999000
+    ]
+  },
+  "tasks": {
+    "jazan_landsat_lst_monthly_2019": "PP2WP63APLJMQBX4DJ2YNR4X",
+    "jazan_landsat_lst_monthly_2020": "BLCLX7S5S4RFAVUOB5YKAVDE",
+    "jazan_landsat_lst_monthly_2021": "4DAXWIMLTXAE65SYX7ITI7FF",
+    "jazan_landsat_lst_monthly_2022": "H2YT2ZMSMOO4B5XLB5IJ3YZ5",
+    "jazan_landsat_lst_monthly_2023": "JGF7KJKKTN5LN5RZOFIQNXPK",
+    "jazan_landsat_lst_monthly_2024": "ZVQPJN5HTNBDOYMO4W663F6G",
+    "jazan_landsat_lst_monthly_2025": "HVGMBIAYTY6UU6T6EE7TCW7U",
+    "jazan_landsat_lst_monthly_2026": "TUOY7M6KNBYQOIX2G76HHK6W"
+  },
+  "collections": [
+    "LANDSAT/LC08/C02/T1_L2",
+    "LANDSAT/LC09/C02/T1_L2",
+    "ECMWF/ERA5_LAND/HOURLY"
+  ],
+  "params": {
+    "qa_pixel_clear_bits": "0-4 and 7 all zero",
+    "st_qa_max_k": 3.0,
+    "st_scale_offset": [
+      0.00341802,
+      149.0
+    ],
+    "air_temperature": "ERA5-Land temperature_2m, nearest hour, bilinear, coastal gaps filled from neighbours",
+    "solar_radiation": "ERA5-Land surface_solar_radiation_downwards_hourly / 3600, nearest hour",
+    "composite": "monthly median of per-scene dT and LST",
+    "to_grid": "mean of 30 m pixels, kept if valid fraction >= 0.5"
+  }
+}

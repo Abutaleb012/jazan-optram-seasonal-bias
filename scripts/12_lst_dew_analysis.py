@@ -27,6 +27,17 @@ Decision rules, fixed before the results were seen:
       should correlate positively (WT) with SMAP L4 surface soil moisture anomalies. If they do not,
       a null winter result carries little weight.
 
+Post hoc cooling index (added after the results above were seen, and reported as such). The
+energy-scaled trapezoid saturated at 0 or 1 for many classes and failed check S, so a simpler
+measure without fitted edges is also reported: for each month the median dT of bare low-slope cells
+(NDVI below 0.10) is the same-scene energy reference, and
+
+    cooling index  CI = 1 - dT / dT_bare,   0 = as warm as bare ground, 1 = at air temperature.
+
+Its Dec-Jan and August changes from May-June are compared by NDVI class, year by year, and its
+year-to-year August response is correlated with that of SMAP L4 (sensitivity). CI is not corrected
+for the winter rise in NDVI, so any winter increase is an upper bound on cooling from water.
+
 Dew. ERA5-Land hourly: fraction of pre-dawn hours (02-05 local) with skin temperature at or below
 the 2 m dew point, and the same fraction at the Sentinel-2 overpass hour (~10:00 local).
 
@@ -237,8 +248,44 @@ def analyse_thermal(prefix, label):
     return R
 
 
+def cooling_index(prefix, label):
+    D = read_vars(prefix, ("dT",))
+    if D is None: return None
+    dT = D["dT"]; yrs = np.array([y for y, _ in months])
+    bare = low & (Nm < 0.10)
+    bmed = np.array([np.nanmedian(dT[k][bare]) for k in range(T)])
+    CI = 1 - dT / bmed[:, None]
+    def g(series, y, m):
+        k = (yrs == y) & (mon == m)
+        return float(series[k][0]) if k.any() else np.nan
+    def per_year(series):
+        out = []
+        for y in range(2019, 2026):
+            mj = np.nanmean([g(series, y, 5), g(series, y, 6)])
+            out.append(dict(year=y, dj_minus_mj=r3(np.nanmean([g(series, y, 12), g(series, y + 1, 1)]) - mj), aug_minus_mj=r3(g(series, y, 8) - mj)))
+        return out
+    sm_reg = np.array([np.nanmedian(Sx[k][low]) for k in range(T)])
+    op_reg = np.array([np.nanmedian(X[k][low]) for k in range(T)])
+    R = {"bare_reference_dT_K": [r3(v) for v in bmed], "smap_per_year": per_year(sm_reg), "optram_per_year_low_slope": per_year(op_reg), "classes": {}}
+    for lo_, hi_, lab in NCL[1:]:
+        m = low & (Nm >= lo_) & (Nm < hi_)
+        ser = np.array([np.nanmedian(CI[k][m]) for k in range(T)])
+        clim = np.array([np.nanmean(ser[mon == mm]) for mm in range(1, 13)])
+        dj, mj, au = np.mean(clim[[11, 0]]), np.mean(clim[[4, 5]]), clim[7]
+        py = per_year(ser)
+        aug_ci = np.array([d["aug_minus_mj"] for d in py], float); aug_sm = np.array([d["aug_minus_mj"] for d in R["smap_per_year"]], float)
+        ok = np.isfinite(aug_ci) & np.isfinite(aug_sm)
+        R["classes"][lab] = dict(n=int(m.sum()), cycle=[r3(v) for v in clim], dj_minus_mj=r3(dj - mj), aug_minus_mj=r3(au - mj),
+                                 winter_over_aug=r3((dj - mj) / (au - mj)) if au - mj > 0.02 else None,
+                                 winters_positive=int(sum(1 for d in py if d["dj_minus_mj"] is not None and d["dj_minus_mj"] > 0)),
+                                 per_year=py, r_aug_response_vs_smap_across_years=r3(pearsonr(aug_ci[ok], aug_sm[ok])[0]) if ok.sum() >= 5 else None)
+    return R
+
+
 RES["optram_vegetated_reference"] = dict(n=int(VEG.sum()), optram_dj_minus_mj=r3(np.nanmedian(ex_w[VEG])), optram_aug_minus_mj=r3(np.nanmedian(ex_a[VEG])))
 RES["landsat"] = analyse_thermal("jazan_landsat_lst_monthly", "landsat")
+RES["cooling_index_post_hoc"] = {lab: cooling_index(pre, lab) for pre, lab in
+                                  [("jazan_landsat_lst_monthly", "landsat"), ("jazan_modis_aqua_lst_monthly", "modis_aqua"), ("jazan_modis_terra_lst_monthly", "modis_terra")]}
 for sensor in ("aqua", "terra"):
     r_ = analyse_thermal(f"jazan_modis_{sensor}_lst_monthly", f"modis_{sensor}")
     if r_: RES[f"modis_{sensor}"] = r_
@@ -259,7 +306,7 @@ if Dw:
                                for per, ks in [("Dec-Jan", [11, 0]), ("May-Jun", [4, 5]), ("Aug", [7])]}
     RES["dew"] = R
 
-json.dump(RES, open(OUT / "lst_dew_results.json", "w"), indent=1, default=float)
+json.dump(RES, open(OUT / "lst_dew_results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 print(json.dumps({k: RES[k] for k in RES if k in ("optram_vegetated_reference",)}, indent=1))
 for k in ("landsat", "modis_aqua", "modis_terra"):
     if RES.get(k):
@@ -270,6 +317,11 @@ for k in ("landsat", "modis_aqua", "modis_terra"):
         print("  R1 supports water:", R["R1_supports_water"], " R2:", R["R2_supports_water"], " S thermal sees moisture:", R["S_thermal_sees_moisture"],
               " anomaly r:", R["regional_anomaly_r"])
         print(pd.DataFrame(R["by_ndvi_low_slope"])[["ndvi", "n", "optram_dj_minus_mj", "wt_dj_minus_mj", "wt_aug_minus_mj", "dT_dj_minus_mj_K", "dT_rel_bare_dj_minus_mj_K"]].to_string(index=False))
+for lab, R in RES["cooling_index_post_hoc"].items():
+    if not R: continue
+    print(f"\ncooling index (post hoc), {lab}")
+    for c, v in R["classes"].items():
+        print(f"  {c:14s} n={v['n']:6d} DJ-MJ={v['dj_minus_mj']:+.3f} Aug-MJ={v['aug_minus_mj']:+.3f} winter/Aug={v['winter_over_aug']} winters>0: {v['winters_positive']}/7  r(Aug response, SMAP) across years={v['r_aug_response_vs_smap_across_years']}")
 if RES.get("dew"):
     print("\ndew summary (low-slope):", RES["dew"]["summary_low_slope"])
 print("Results written to", OUT)

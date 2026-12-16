@@ -1,0 +1,1960 @@
+{
+ "decision_rules": {
+  "R1": "vegetated WT change >= 0.5 x OPTRAM change",
+  "R2": "WT winter change >= 0.5 x WT August change",
+  "S": "regional WT anomalies correlate positively with SMAP anomalies"
+ },
+ "optram_vegetated_reference": {
+  "n": 5214,
+  "optram_dj_minus_mj": 0.259,
+  "optram_aug_minus_mj": 0.107
+ },
+ "landsat": {
+  "files_prefix": "jazan_landsat_lst_monthly",
+  "valid_cell_months_low_slope": 12140429,
+  "valid_fraction_by_calendar_month_low_slope": {
+   "1": 0.682,
+   "2": 0.77,
+   "3": 0.739,
+   "4": 0.899,
+   "5": 0.924,
+   "6": 0.894,
+   "7": 0.865,
+   "8": 0.497,
+   "9": 0.911,
+   "10": 0.911,
+   "11": 0.687,
+   "12": 0.825
+  },
+  "energy_scale_k": {
+   "solar_radiation": [
+    0.775,
+    0.872,
+    0.978,
+    1.045,
+    1.036,
+    0.964,
+    0.944,
+    0.97,
+    0.962,
+    0.966,
+    0.892,
+    0.815
+   ],
+   "bare_dT": [
+    0.713,
+    0.837,
+    0.98,
+    1.042,
+    1.055,
+    0.945,
+    0.74,
+    0.74,
+    0.896,
+    0.898,
+    0.774,
+    0.701
+   ],
+   "solar_radiation_W_m2_by_month": [
+    653.255,
+    735.071,
+    824.734,
+    881.209,
+    873.699,
+    812.81,
+    795.715,
+    818.281,
+    810.981,
+    814.927,
+    752.396,
+    686.905
+   ],
+   "bare_dT_K_by_month": [
+    12.644,
+    14.85,
+    17.381,
+    18.49,
+    18.712,
+    16.772,
+    13.13,
+    13.12,
+    15.903,
+    15.935,
+    13.726,
+    12.429
+   ]
+  },
+  "thermal_edges_may_june": {
+   "dry_intercept": 18.78377757171426,
+   "dry_slope": -11.7194585893326,
+   "wet_intercept": 10.354309550329198,
+   "wet_slope": -3.2019292478596344,
+   "n_bins": 27,
+   "ndvi_range": [
+    -0.04,
+    0.48
+   ]
+  },
+  "by_ndvi_low_slope": [
+   {
+    "sensor": "landsat",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "bare (< 0.10)",
+    "n": 68217,
+    "optram_dj_minus_mj": 0.051,
+    "optram_aug_minus_mj": 0.123,
+    "wt_dj_minus_mj": 0.157,
+    "wt_aug_minus_mj": 0.441,
+    "dT_dj_minus_mj_K": -5.215,
+    "dT_aug_minus_mj_K": -4.357,
+    "dT_rel_bare_dj_minus_mj_K": -0.007,
+    "dT_rel_bare_aug_minus_mj_K": 0.264,
+    "wt_bare_dj_minus_mj": 0.0,
+    "wt_bare_aug_minus_mj": 0.0,
+    "wt_rad_edges_98_2_dj_minus_mj": 0.145,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.367,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.141,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.228
+   },
+   {
+    "sensor": "landsat",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.10 to 0.15",
+    "n": 41629,
+    "optram_dj_minus_mj": 0.08,
+    "optram_aug_minus_mj": 0.098,
+    "wt_dj_minus_mj": 0.16,
+    "wt_aug_minus_mj": 0.593,
+    "dT_dj_minus_mj_K": -5.436,
+    "dT_aug_minus_mj_K": -5.675,
+    "dT_rel_bare_dj_minus_mj_K": -0.231,
+    "dT_rel_bare_aug_minus_mj_K": -1.053,
+    "wt_bare_dj_minus_mj": 0.0,
+    "wt_bare_aug_minus_mj": 0.104,
+    "wt_rad_edges_98_2_dj_minus_mj": 0.154,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.501,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.107,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.299
+   },
+   {
+    "sensor": "landsat",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.15 to 0.30",
+    "n": 39062,
+    "optram_dj_minus_mj": 0.133,
+    "optram_aug_minus_mj": 0.086,
+    "wt_dj_minus_mj": 0.23,
+    "wt_aug_minus_mj": 0.636,
+    "dT_dj_minus_mj_K": -5.183,
+    "dT_aug_minus_mj_K": -5.986,
+    "dT_rel_bare_dj_minus_mj_K": 0.022,
+    "dT_rel_bare_aug_minus_mj_K": -1.364,
+    "wt_bare_dj_minus_mj": 0.015,
+    "wt_bare_aug_minus_mj": 0.285,
+    "wt_rad_edges_98_2_dj_minus_mj": 0.208,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.574,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.116,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.265
+   },
+   {
+    "sensor": "landsat",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.30 to 0.50",
+    "n": 4843,
+    "optram_dj_minus_mj": 0.255,
+    "optram_aug_minus_mj": 0.107,
+    "wt_dj_minus_mj": 0.236,
+    "wt_aug_minus_mj": 0.393,
+    "dT_dj_minus_mj_K": -4.288,
+    "dT_aug_minus_mj_K": -5.792,
+    "dT_rel_bare_dj_minus_mj_K": 0.918,
+    "dT_rel_bare_aug_minus_mj_K": -1.171,
+    "wt_bare_dj_minus_mj": 0.08,
+    "wt_bare_aug_minus_mj": 0.302,
+    "wt_rad_edges_98_2_dj_minus_mj": 0.243,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.417,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.022,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.008
+   },
+   {
+    "sensor": "landsat",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "above 0.50",
+    "n": 369,
+    "optram_dj_minus_mj": 0.325,
+    "optram_aug_minus_mj": 0.111,
+    "wt_dj_minus_mj": 0.0,
+    "wt_aug_minus_mj": 0.0,
+    "dT_dj_minus_mj_K": -3.002,
+    "dT_aug_minus_mj_K": -3.973,
+    "dT_rel_bare_dj_minus_mj_K": 2.204,
+    "dT_rel_bare_aug_minus_mj_K": 0.649,
+    "wt_bare_dj_minus_mj": 0.0,
+    "wt_bare_aug_minus_mj": 0.0,
+    "wt_rad_edges_98_2_dj_minus_mj": 0.0,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.0,
+    "wt_monthly_edges_reference_only_dj_minus_mj": -0.056,
+    "wt_monthly_edges_reference_only_aug_minus_mj": -0.344
+   }
+  ],
+  "vegetated": {
+   "n": 5212,
+   "optram_dj_minus_mj": 0.259,
+   "rad": {
+    "wt_dj_minus_mj": 0.223,
+    "wt_aug_minus_mj": 0.371,
+    "wt_over_optram": 0.862,
+    "R1_supports_water": true,
+    "R2_supports_water": true
+   },
+   "bare": {
+    "wt_dj_minus_mj": 0.071,
+    "wt_aug_minus_mj": 0.284,
+    "wt_over_optram": 0.274,
+    "R1_supports_water": false,
+    "R2_supports_water": false
+   },
+   "rad_edges_98_2": {
+    "wt_dj_minus_mj": 0.232,
+    "wt_aug_minus_mj": 0.397,
+    "wt_over_optram": 0.895,
+    "R1_supports_water": true,
+    "R2_supports_water": true
+   },
+   "monthly_edges_reference_only": {
+    "wt_dj_minus_mj": 0.013,
+    "wt_aug_minus_mj": 0.0,
+    "wt_over_optram": 0.05,
+    "R1_supports_water": false,
+    "R2_supports_water": null
+   }
+  },
+  "R1_supports_water": true,
+  "R2_supports_water": true,
+  "cell_corr_vegetated": {
+   "n": 5212,
+   "r_optram_excess_vs_wt_excess": -0.051,
+   "r_optram_excess_vs_dT_change": 0.042
+  },
+  "regional_anomaly_r": {
+   "WT_vs_SMAP": [
+    -0.145,
+    95
+   ],
+   "WT_vs_SMAP_without_DecFeb": [
+    -0.131,
+    72
+   ],
+   "dT_vs_SMAP": [
+    0.112,
+    95
+   ],
+   "WT_vs_OPTRAM": [
+    -0.013,
+    95
+   ],
+   "WT_vs_OPTRAM_without_DecFeb": [
+    -0.024,
+    72
+   ]
+  },
+  "S_thermal_sees_moisture": false,
+  "cycle_wt_by_ndvi": {
+   "bare (< 0.10)": [
+    0.204,
+    0.112,
+    0.029,
+    0.041,
+    0.001,
+    0.089,
+    0.534,
+    0.58,
+    0.173,
+    0.171,
+    0.318,
+    0.325
+   ],
+   "0.10 to 0.15": [
+    0.164,
+    0.04,
+    0.0,
+    0.041,
+    0.0,
+    0.019,
+    0.708,
+    0.742,
+    0.322,
+    0.303,
+    0.459,
+    0.283
+   ],
+   "0.15 to 0.30": [
+    0.402,
+    0.285,
+    0.097,
+    0.254,
+    0.1,
+    0.27,
+    0.908,
+    1.0,
+    0.831,
+    0.722,
+    0.797,
+    0.554
+   ],
+   "0.30 to 0.50": [
+    0.797,
+    0.717,
+    0.394,
+    0.55,
+    0.465,
+    0.706,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "above 0.50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "cycle_dT_by_ndvi_K": {
+   "bare (< 0.10)": [
+    12.644,
+    14.85,
+    17.381,
+    18.49,
+    18.712,
+    16.772,
+    13.13,
+    13.12,
+    15.903,
+    15.935,
+    13.726,
+    12.429
+   ],
+   "0.10 to 0.15": [
+    12.436,
+    14.889,
+    17.965,
+    18.106,
+    19.129,
+    16.948,
+    11.69,
+    11.545,
+    14.168,
+    14.303,
+    12.18,
+    12.195
+   ],
+   "0.15 to 0.30": [
+    10.594,
+    12.792,
+    15.901,
+    15.832,
+    16.793,
+    14.467,
+    10.009,
+    9.189,
+    10.1,
+    10.842,
+    9.601,
+    10.117
+   ],
+   "0.30 to 0.50": [
+    7.983,
+    9.597,
+    13.037,
+    13.003,
+    13.039,
+    10.758,
+    8.16,
+    6.076,
+    6.338,
+    7.198,
+    6.501,
+    7.132
+   ],
+   "above 0.50": [
+    4.891,
+    6.438,
+    8.155,
+    8.273,
+    8.805,
+    6.954,
+    4.816,
+    3.874,
+    4.299,
+    4.757,
+    3.799,
+    4.493
+   ]
+  },
+  "cycle_optram_by_ndvi": {
+   "bare (< 0.10)": [
+    0.399,
+    0.353,
+    0.327,
+    0.298,
+    0.294,
+    0.328,
+    0.354,
+    0.448,
+    0.32,
+    0.304,
+    0.359,
+    0.366
+   ],
+   "0.10 to 0.15": [
+    0.294,
+    0.269,
+    0.235,
+    0.205,
+    0.182,
+    0.222,
+    0.269,
+    0.315,
+    0.215,
+    0.21,
+    0.254,
+    0.276
+   ],
+   "0.15 to 0.30": [
+    0.367,
+    0.334,
+    0.283,
+    0.24,
+    0.201,
+    0.25,
+    0.314,
+    0.329,
+    0.274,
+    0.285,
+    0.338,
+    0.366
+   ],
+   "0.30 to 0.50": [
+    0.588,
+    0.525,
+    0.448,
+    0.37,
+    0.29,
+    0.357,
+    0.409,
+    0.433,
+    0.471,
+    0.513,
+    0.581,
+    0.608
+   ],
+   "above 0.50": [
+    0.815,
+    0.736,
+    0.622,
+    0.511,
+    0.434,
+    0.505,
+    0.472,
+    0.603,
+    0.683,
+    0.764,
+    0.814,
+    0.845
+   ]
+  }
+ },
+ "cooling_index_post_hoc": {
+  "landsat": {
+   "bare_reference_dT_K": [
+    9.275,
+    13.404,
+    22.204,
+    19.064,
+    20.455,
+    17.658,
+    -7.447,
+    12.909,
+    15.349,
+    15.271,
+    14.328,
+    14.045,
+    13.145,
+    12.266,
+    17.108,
+    14.871,
+    19.51,
+    9.783,
+    14.745,
+    17.087,
+    16.787,
+    17.227,
+    14.874,
+    13.339,
+    11.424,
+    15.604,
+    17.042,
+    22.004,
+    19.119,
+    20.713,
+    17.124,
+    13.229,
+    13.715,
+    16.103,
+    13.157,
+    12.572,
+    16.357,
+    16.096,
+    16.581,
+    17.801,
+    17.075,
+    16.764,
+    13.191,
+    11.258,
+    16.039,
+    15.776,
+    16.109,
+    11.286,
+    9.058,
+    15.269,
+    14.482,
+    15.495,
+    19.983,
+    15.479,
+    18.266,
+    13.432,
+    12.449,
+    17.064,
+    9.6,
+    13.159,
+    14.342,
+    15.683,
+    18.424,
+    18.453,
+    18.193,
+    14.871,
+    13.353,
+    13.904,
+    14.629,
+    14.795,
+    15.236,
+    11.138,
+    13.047,
+    17.047,
+    15.788,
+    19.444,
+    15.304,
+    14.382,
+    12.051,
+    18.411,
+    16.691,
+    14.698,
+    11.747,
+    12.688,
+    12.091,
+    13.892,
+    18.29,
+    18.797,
+    19.686,
+    20.044,
+    17.278,
+    14.561,
+    19.203,
+    14.59,
+    13.637
+   ],
+   "smap_per_year": [
+    {
+     "year": 2019,
+     "dj_minus_mj": 0.008,
+     "aug_minus_mj": 0.034
+    },
+    {
+     "year": 2020,
+     "dj_minus_mj": 0.009,
+     "aug_minus_mj": 0.091
+    },
+    {
+     "year": 2021,
+     "dj_minus_mj": 0.013,
+     "aug_minus_mj": 0.076
+    },
+    {
+     "year": 2022,
+     "dj_minus_mj": 0.013,
+     "aug_minus_mj": 0.103
+    },
+    {
+     "year": 2023,
+     "dj_minus_mj": -0.002,
+     "aug_minus_mj": 0.003
+    },
+    {
+     "year": 2024,
+     "dj_minus_mj": 0.017,
+     "aug_minus_mj": 0.116
+    },
+    {
+     "year": 2025,
+     "dj_minus_mj": 0.01,
+     "aug_minus_mj": 0.064
+    }
+   ],
+   "optram_per_year_low_slope": [
+    {
+     "year": 2019,
+     "dj_minus_mj": 0.12,
+     "aug_minus_mj": 0.081
+    },
+    {
+     "year": 2020,
+     "dj_minus_mj": 0.06,
+     "aug_minus_mj": 0.11
+    },
+    {
+     "year": 2021,
+     "dj_minus_mj": 0.086,
+     "aug_minus_mj": 0.08
+    },
+    {
+     "year": 2022,
+     "dj_minus_mj": 0.147,
+     "aug_minus_mj": 0.16
+    },
+    {
+     "year": 2023,
+     "dj_minus_mj": 0.095,
+     "aug_minus_mj": 0.055
+    },
+    {
+     "year": 2024,
+     "dj_minus_mj": 0.141,
+     "aug_minus_mj": 0.367
+    },
+    {
+     "year": 2025,
+     "dj_minus_mj": 0.089,
+     "aug_minus_mj": 0.088
+    }
+   ],
+   "classes": {
+    "0.10 to 0.15": {
+     "n": 41921,
+     "cycle": [
+      0.045,
+      0.015,
+      -0.069,
+      0.029,
+      -0.012,
+      -0.074,
+      0.035,
+      0.104,
+      0.099,
+      0.097,
+      0.09,
+      0.024
+     ],
+     "dj_minus_mj": 0.078,
+     "aug_minus_mj": 0.147,
+     "winter_over_aug": 0.529,
+     "winters_positive": 5,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": 0.097,
+       "aug_minus_mj": 0.034
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": 0.296,
+       "aug_minus_mj": 0.083
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": 0.076,
+       "aug_minus_mj": 0.539
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": -0.128,
+       "aug_minus_mj": 0.314
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.045,
+       "aug_minus_mj": 0.058
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": 0.123,
+       "aug_minus_mj": -0.083
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": 0.02,
+       "aug_minus_mj": 0.181
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.117
+    },
+    "0.15 to 0.30": {
+     "n": 39147,
+     "cycle": [
+      0.208,
+      0.15,
+      0.064,
+      0.154,
+      0.109,
+      0.092,
+      0.172,
+      0.283,
+      0.335,
+      0.316,
+      0.284,
+      0.187
+     ],
+     "dj_minus_mj": 0.097,
+     "aug_minus_mj": 0.182,
+     "winter_over_aug": 0.532,
+     "winters_positive": 5,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": 0.085,
+       "aug_minus_mj": 0.1
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": 0.201,
+       "aug_minus_mj": 0.296
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": 0.033,
+       "aug_minus_mj": 0.423
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": -0.012,
+       "aug_minus_mj": 0.431
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.092,
+       "aug_minus_mj": -0.043
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": 0.169,
+       "aug_minus_mj": -0.118
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": 0.07,
+       "aug_minus_mj": 0.205
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.313
+    },
+    "0.30 to 0.50": {
+     "n": 4845,
+     "cycle": [
+      0.397,
+      0.356,
+      0.231,
+      0.316,
+      0.298,
+      0.328,
+      0.321,
+      0.574,
+      0.594,
+      0.545,
+      0.52,
+      0.432
+     ],
+     "dj_minus_mj": 0.101,
+     "aug_minus_mj": 0.261,
+     "winter_over_aug": 0.388,
+     "winters_positive": 6,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": 0.156,
+       "aug_minus_mj": 0.245
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": 0.106,
+       "aug_minus_mj": 0.538
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": 0.067,
+       "aug_minus_mj": 0.437
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.091,
+       "aug_minus_mj": 0.533
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.076,
+       "aug_minus_mj": -0.057
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": 0.199,
+       "aug_minus_mj": 0.234
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": 0.032,
+       "aug_minus_mj": 0.029
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.672
+    },
+    "above 0.50": {
+     "n": 369,
+     "cycle": [
+      0.624,
+      0.573,
+      0.507,
+      0.569,
+      0.552,
+      0.584,
+      0.523,
+      0.731,
+      0.742,
+      0.71,
+      0.702,
+      0.646
+     ],
+     "dj_minus_mj": 0.067,
+     "aug_minus_mj": 0.163,
+     "winter_over_aug": 0.414,
+     "winters_positive": 5,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": 0.125,
+       "aug_minus_mj": 0.225
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": 0.051,
+       "aug_minus_mj": 0.241
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": 0.066,
+       "aug_minus_mj": 0.255
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.082,
+       "aug_minus_mj": 0.399
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.039,
+       "aug_minus_mj": 0.002
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": 0.088,
+       "aug_minus_mj": 0.09
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": -0.045,
+       "aug_minus_mj": 0.01
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.463
+    }
+   }
+  },
+  "modis_aqua": {
+   "bare_reference_dT_K": [
+    12.058,
+    15.19,
+    16.346,
+    16.232,
+    18.353,
+    10.262,
+    6.657,
+    11.387,
+    14.811,
+    15.921,
+    14.7,
+    14.027,
+    17.006,
+    14.629,
+    15.75,
+    18.63,
+    17.772,
+    12.717,
+    10.233,
+    12.53,
+    13.749,
+    16.044,
+    14.384,
+    13.362,
+    14.052,
+    16.819,
+    16.447,
+    18.545,
+    17.187,
+    11.681,
+    9.293,
+    13.622,
+    14.998,
+    14.929,
+    15.791,
+    15.943,
+    16.726,
+    15.371,
+    15.41,
+    17.348,
+    11.726,
+    11.18,
+    10.011,
+    10.062,
+    12.571,
+    15.456,
+    14.044,
+    14.893,
+    14.056,
+    16.102,
+    17.361,
+    16.935,
+    17.561,
+    12.003,
+    5.851,
+    11.444,
+    13.039,
+    13.536,
+    12.283,
+    14.293,
+    14.234,
+    15.487,
+    17.673,
+    17.095,
+    14.726,
+    12.61,
+    6.088,
+    8.164,
+    10.557,
+    12.074,
+    12.922,
+    12.837,
+    12.846,
+    14.315,
+    16.428,
+    15.51,
+    11.672,
+    11.735,
+    5.826,
+    9.018,
+    10.377,
+    11.821,
+    11.728,
+    11.839,
+    10.359,
+    13.623,
+    14.681,
+    14.474,
+    11.139,
+    10.767,
+    6.585,
+    8.013,
+    8.092,
+    7.649,
+    8.286
+   ],
+   "smap_per_year": [
+    {
+     "year": 2019,
+     "dj_minus_mj": 0.008,
+     "aug_minus_mj": 0.034
+    },
+    {
+     "year": 2020,
+     "dj_minus_mj": 0.009,
+     "aug_minus_mj": 0.091
+    },
+    {
+     "year": 2021,
+     "dj_minus_mj": 0.013,
+     "aug_minus_mj": 0.076
+    },
+    {
+     "year": 2022,
+     "dj_minus_mj": 0.013,
+     "aug_minus_mj": 0.103
+    },
+    {
+     "year": 2023,
+     "dj_minus_mj": -0.002,
+     "aug_minus_mj": 0.003
+    },
+    {
+     "year": 2024,
+     "dj_minus_mj": 0.017,
+     "aug_minus_mj": 0.116
+    },
+    {
+     "year": 2025,
+     "dj_minus_mj": 0.01,
+     "aug_minus_mj": 0.064
+    }
+   ],
+   "optram_per_year_low_slope": [
+    {
+     "year": 2019,
+     "dj_minus_mj": 0.12,
+     "aug_minus_mj": 0.081
+    },
+    {
+     "year": 2020,
+     "dj_minus_mj": 0.06,
+     "aug_minus_mj": 0.11
+    },
+    {
+     "year": 2021,
+     "dj_minus_mj": 0.086,
+     "aug_minus_mj": 0.08
+    },
+    {
+     "year": 2022,
+     "dj_minus_mj": 0.147,
+     "aug_minus_mj": 0.16
+    },
+    {
+     "year": 2023,
+     "dj_minus_mj": 0.095,
+     "aug_minus_mj": 0.055
+    },
+    {
+     "year": 2024,
+     "dj_minus_mj": 0.141,
+     "aug_minus_mj": 0.367
+    },
+    {
+     "year": 2025,
+     "dj_minus_mj": 0.089,
+     "aug_minus_mj": 0.088
+    }
+   ],
+   "classes": {
+    "0.10 to 0.15": {
+     "n": 41921,
+     "cycle": [
+      -0.007,
+      0.017,
+      0.032,
+      0.041,
+      0.028,
+      0.038,
+      -0.115,
+      0.062,
+      0.103,
+      0.062,
+      0.026,
+      -0.014
+     ],
+     "dj_minus_mj": -0.044,
+     "aug_minus_mj": 0.029,
+     "winter_over_aug": -1.505,
+     "winters_positive": 1,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": -0.034,
+       "aug_minus_mj": 0.035
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": -0.07,
+       "aug_minus_mj": -0.011
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": 0.0,
+       "aug_minus_mj": 0.133
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.002,
+       "aug_minus_mj": 0.15
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.124,
+       "aug_minus_mj": -0.106
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": -0.017,
+       "aug_minus_mj": 0.028
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": -0.029,
+       "aug_minus_mj": 0.039
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.607
+    },
+    "0.15 to 0.30": {
+     "n": 39147,
+     "cycle": [
+      0.086,
+      0.11,
+      0.121,
+      0.153,
+      0.15,
+      0.221,
+      0.128,
+      0.349,
+      0.359,
+      0.207,
+      0.14,
+      0.093
+     ],
+     "dj_minus_mj": -0.096,
+     "aug_minus_mj": 0.163,
+     "winter_over_aug": -0.589,
+     "winters_positive": 1,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": -0.075,
+       "aug_minus_mj": 0.171
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": -0.097,
+       "aug_minus_mj": 0.069
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": -0.038,
+       "aug_minus_mj": 0.229
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.034,
+       "aug_minus_mj": 0.386
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.253,
+       "aug_minus_mj": -0.135
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": -0.108,
+       "aug_minus_mj": 0.129
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": -0.094,
+       "aug_minus_mj": 0.242
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.602
+    },
+    "0.30 to 0.50": {
+     "n": 4845,
+     "cycle": [
+      0.173,
+      0.185,
+      0.19,
+      0.22,
+      0.258,
+      0.317,
+      0.301,
+      0.499,
+      0.483,
+      0.313,
+      0.254,
+      0.21
+     ],
+     "dj_minus_mj": -0.096,
+     "aug_minus_mj": 0.212,
+     "winter_over_aug": -0.453,
+     "winters_positive": 1,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": -0.027,
+       "aug_minus_mj": 0.212
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": -0.125,
+       "aug_minus_mj": 0.061
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": -0.003,
+       "aug_minus_mj": 0.266
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.162,
+       "aug_minus_mj": 0.519
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.279,
+       "aug_minus_mj": -0.173
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": -0.094,
+       "aug_minus_mj": 0.157
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": -0.19,
+       "aug_minus_mj": 0.311
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.581
+    },
+    "above 0.50": {
+     "n": 369,
+     "cycle": [
+      0.262,
+      0.285,
+      0.292,
+      0.312,
+      0.356,
+      0.434,
+      0.503,
+      0.569,
+      0.528,
+      0.398,
+      0.337,
+      0.282
+     ],
+     "dj_minus_mj": -0.123,
+     "aug_minus_mj": 0.174,
+     "winter_over_aug": -0.704,
+     "winters_positive": 1,
+     "per_year": [
+      {
+       "year": 2019,
+       "dj_minus_mj": -0.068,
+       "aug_minus_mj": 0.173
+      },
+      {
+       "year": 2020,
+       "dj_minus_mj": -0.097,
+       "aug_minus_mj": 0.09
+      },
+      {
+       "year": 2021,
+       "dj_minus_mj": -0.052,
+       "aug_minus_mj": 0.219
+      },
+      {
+       "year": 2022,
+       "dj_minus_mj": 0.023,
+       "aug_minus_mj": 0.384
+      },
+      {
+       "year": 2023,
+       "dj_minus_mj": -0.242,
+       "aug_minus_mj": -0.081
+      },
+      {
+       "year": 2024,
+       "dj_minus_mj": -0.099,
+       "aug_minus_mj": 0.124
+      },
+      {
+       "year": 2025,
+       "dj_minus_mj": -0.2,
+       "aug_minus_mj": 0.204
+      }
+     ],
+     "r_aug_response_vs_smap_across_years": 0.593
+    }
+   }
+  },
+  "modis_terra": null
+ },
+ "modis_aqua": {
+  "files_prefix": "jazan_modis_aqua_lst_monthly",
+  "valid_cell_months_low_slope": 14986932,
+  "valid_fraction_by_calendar_month_low_slope": {
+   "1": 0.988,
+   "2": 0.988,
+   "3": 0.988,
+   "4": 0.988,
+   "5": 0.988,
+   "6": 0.988,
+   "7": 0.987,
+   "8": 0.984,
+   "9": 0.988,
+   "10": 0.988,
+   "11": 0.988,
+   "12": 0.988
+  },
+  "energy_scale_k": {
+   "solar_radiation": [
+    0.863,
+    0.964,
+    1.023,
+    1.041,
+    1.029,
+    0.971,
+    0.92,
+    0.898,
+    0.926,
+    0.94,
+    0.874,
+    0.835
+   ],
+   "bare_dT": [
+    1.037,
+    1.133,
+    1.216,
+    1.259,
+    1.123,
+    0.877,
+    0.574,
+    0.802,
+    0.922,
+    0.998,
+    0.966,
+    1.031
+   ],
+   "solar_radiation_W_m2_by_month": [
+    735.989,
+    822.381,
+    872.62,
+    888.337,
+    877.832,
+    828.804,
+    785.158,
+    765.984,
+    790.211,
+    802.128,
+    746.027,
+    712.207
+   ],
+   "bare_dT_K_by_month": [
+    14.026,
+    15.325,
+    16.45,
+    17.038,
+    15.197,
+    11.86,
+    7.77,
+    10.855,
+    12.471,
+    13.497,
+    13.069,
+    13.951
+   ]
+  },
+  "thermal_edges_may_june": {
+   "dry_intercept": 14.218303891571253,
+   "dry_slope": -4.332994046519821,
+   "wet_intercept": 3.615804516473436,
+   "wet_slope": 11.063782319481112,
+   "n_bins": 27,
+   "ndvi_range": [
+    -0.04,
+    0.48
+   ]
+  },
+  "by_ndvi_low_slope": [
+   {
+    "sensor": "modis_aqua",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "bare (< 0.10)",
+    "n": 71496,
+    "optram_dj_minus_mj": 0.053,
+    "optram_aug_minus_mj": 0.123,
+    "wt_dj_minus_mj": -0.079,
+    "wt_aug_minus_mj": 0.042,
+    "dT_dj_minus_mj_K": 0.773,
+    "dT_aug_minus_mj_K": -2.477,
+    "dT_rel_bare_dj_minus_mj_K": 0.313,
+    "dT_rel_bare_aug_minus_mj_K": 0.197,
+    "wt_bare_dj_minus_mj": -0.001,
+    "wt_bare_aug_minus_mj": 0.0,
+    "wt_rad_edges_98_2_dj_minus_mj": -0.098,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.055,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.019,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.04
+   },
+   {
+    "sensor": "modis_aqua",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.10 to 0.15",
+    "n": 41880,
+    "optram_dj_minus_mj": 0.08,
+    "optram_aug_minus_mj": 0.098,
+    "wt_dj_minus_mj": -0.124,
+    "wt_aug_minus_mj": 0.138,
+    "dT_dj_minus_mj_K": 1.078,
+    "dT_aug_minus_mj_K": -3.006,
+    "dT_rel_bare_dj_minus_mj_K": 0.618,
+    "dT_rel_bare_aug_minus_mj_K": -0.333,
+    "wt_bare_dj_minus_mj": -0.04,
+    "wt_bare_aug_minus_mj": 0.012,
+    "wt_rad_edges_98_2_dj_minus_mj": -0.149,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.132,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.0,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.068
+   },
+   {
+    "sensor": "modis_aqua",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.15 to 0.30",
+    "n": 39110,
+    "optram_dj_minus_mj": 0.133,
+    "optram_aug_minus_mj": 0.086,
+    "wt_dj_minus_mj": -0.327,
+    "wt_aug_minus_mj": 0.363,
+    "dT_dj_minus_mj_K": 1.74,
+    "dT_aug_minus_mj_K": -3.683,
+    "dT_rel_bare_dj_minus_mj_K": 1.28,
+    "dT_rel_bare_aug_minus_mj_K": -1.009,
+    "wt_bare_dj_minus_mj": -0.169,
+    "wt_bare_aug_minus_mj": 0.257,
+    "wt_rad_edges_98_2_dj_minus_mj": -0.317,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.318,
+    "wt_monthly_edges_reference_only_dj_minus_mj": -0.01,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.146
+   },
+   {
+    "sensor": "modis_aqua",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "0.30 to 0.50",
+    "n": 4843,
+    "optram_dj_minus_mj": 0.255,
+    "optram_aug_minus_mj": 0.107,
+    "wt_dj_minus_mj": -0.498,
+    "wt_aug_minus_mj": 0.331,
+    "dT_dj_minus_mj_K": 1.91,
+    "dT_aug_minus_mj_K": -4.061,
+    "dT_rel_bare_dj_minus_mj_K": 1.45,
+    "dT_rel_bare_aug_minus_mj_K": -1.388,
+    "wt_bare_dj_minus_mj": -0.215,
+    "wt_bare_aug_minus_mj": 0.273,
+    "wt_rad_edges_98_2_dj_minus_mj": -0.434,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.323,
+    "wt_monthly_edges_reference_only_dj_minus_mj": -0.01,
+    "wt_monthly_edges_reference_only_aug_minus_mj": 0.027
+   },
+   {
+    "sensor": "modis_aqua",
+    "domain": "low-slope",
+    "terrain": "All",
+    "ndvi": "above 0.50",
+    "n": 351,
+    "optram_dj_minus_mj": 0.325,
+    "optram_aug_minus_mj": 0.112,
+    "wt_dj_minus_mj": -0.64,
+    "wt_aug_minus_mj": 0.012,
+    "dT_dj_minus_mj_K": 2.08,
+    "dT_aug_minus_mj_K": -3.334,
+    "dT_rel_bare_dj_minus_mj_K": 1.62,
+    "dT_rel_bare_aug_minus_mj_K": -0.66,
+    "wt_bare_dj_minus_mj": 0.0,
+    "wt_bare_aug_minus_mj": 0.0,
+    "wt_rad_edges_98_2_dj_minus_mj": -0.459,
+    "wt_rad_edges_98_2_aug_minus_mj": 0.006,
+    "wt_monthly_edges_reference_only_dj_minus_mj": 0.0,
+    "wt_monthly_edges_reference_only_aug_minus_mj": -0.244
+   }
+  ],
+  "vegetated": {
+   "n": 5194,
+   "optram_dj_minus_mj": 0.259,
+   "rad": {
+    "wt_dj_minus_mj": -0.502,
+    "wt_aug_minus_mj": 0.318,
+    "wt_over_optram": -1.939,
+    "R1_supports_water": false,
+    "R2_supports_water": false
+   },
+   "bare": {
+    "wt_dj_minus_mj": -0.21,
+    "wt_aug_minus_mj": 0.256,
+    "wt_over_optram": -0.809,
+    "R1_supports_water": false,
+    "R2_supports_water": false
+   },
+   "rad_edges_98_2": {
+    "wt_dj_minus_mj": -0.435,
+    "wt_aug_minus_mj": 0.31,
+    "wt_over_optram": -1.677,
+    "R1_supports_water": false,
+    "R2_supports_water": false
+   },
+   "monthly_edges_reference_only": {
+    "wt_dj_minus_mj": -0.009,
+    "wt_aug_minus_mj": 0.006,
+    "wt_over_optram": -0.033,
+    "R1_supports_water": false,
+    "R2_supports_water": null
+   }
+  },
+  "R1_supports_water": false,
+  "R2_supports_water": false,
+  "cell_corr_vegetated": {
+   "n": 5194,
+   "r_optram_excess_vs_wt_excess": -0.2,
+   "r_optram_excess_vs_dT_change": 0.066
+  },
+  "regional_anomaly_r": {
+   "WT_vs_SMAP": [
+    0.03,
+    95
+   ],
+   "WT_vs_SMAP_without_DecFeb": [
+    0.044,
+    72
+   ],
+   "dT_vs_SMAP": [
+    -0.188,
+    95
+   ],
+   "WT_vs_OPTRAM": [
+    0.237,
+    95
+   ],
+   "WT_vs_OPTRAM_without_DecFeb": [
+    0.24,
+    72
+   ]
+  },
+  "S_thermal_sees_moisture": true,
+  "cycle_wt_by_ndvi": {
+   "bare (< 0.10)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.181,
+    0.566,
+    0.192,
+    0.043,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "0.10 to 0.15": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.249,
+    0.52,
+    0.3,
+    0.192,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "0.15 to 0.30": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.156,
+    0.518,
+    0.758,
+    0.78,
+    0.715,
+    0.23,
+    0.016,
+    0.0
+   ],
+   "0.30 to 0.50": [
+    0.0,
+    0.009,
+    0.036,
+    0.082,
+    0.375,
+    0.809,
+    1.0,
+    1.0,
+    1.0,
+    0.617,
+    0.316,
+    0.0
+   ],
+   "above 0.50": [
+    0.0,
+    0.323,
+    0.276,
+    0.343,
+    0.983,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0
+   ]
+  },
+  "cycle_dT_by_ndvi_K": {
+   "bare (< 0.10)": [
+    14.026,
+    15.325,
+    16.45,
+    17.038,
+    15.197,
+    11.86,
+    7.77,
+    10.855,
+    12.471,
+    13.497,
+    13.069,
+    13.951
+   ],
+   "0.10 to 0.15": [
+    14.042,
+    14.993,
+    15.745,
+    16.129,
+    14.546,
+    11.199,
+    8.269,
+    9.936,
+    11.088,
+    12.639,
+    12.7,
+    14.109
+   ],
+   "0.15 to 0.30": [
+    12.726,
+    13.528,
+    14.272,
+    14.363,
+    12.629,
+    9.016,
+    6.545,
+    6.873,
+    7.908,
+    10.857,
+    11.281,
+    12.605
+   ],
+   "0.30 to 0.50": [
+    11.371,
+    12.398,
+    13.175,
+    13.117,
+    10.955,
+    7.785,
+    5.144,
+    5.541,
+    6.379,
+    9.45,
+    9.715,
+    10.901
+   ],
+   "above 0.50": [
+    10.271,
+    10.734,
+    11.502,
+    11.504,
+    9.547,
+    6.414,
+    3.817,
+    4.342,
+    6.0,
+    8.18,
+    8.693,
+    9.856
+   ]
+  },
+  "cycle_optram_by_ndvi": {
+   "bare (< 0.10)": [
+    0.399,
+    0.353,
+    0.327,
+    0.298,
+    0.294,
+    0.328,
+    0.354,
+    0.448,
+    0.32,
+    0.304,
+    0.359,
+    0.366
+   ],
+   "0.10 to 0.15": [
+    0.294,
+    0.269,
+    0.235,
+    0.205,
+    0.182,
+    0.222,
+    0.269,
+    0.315,
+    0.215,
+    0.21,
+    0.254,
+    0.276
+   ],
+   "0.15 to 0.30": [
+    0.367,
+    0.334,
+    0.283,
+    0.24,
+    0.201,
+    0.25,
+    0.314,
+    0.329,
+    0.274,
+    0.285,
+    0.338,
+    0.366
+   ],
+   "0.30 to 0.50": [
+    0.588,
+    0.525,
+    0.448,
+    0.37,
+    0.29,
+    0.357,
+    0.409,
+    0.433,
+    0.471,
+    0.513,
+    0.581,
+    0.608
+   ],
+   "above 0.50": [
+    0.815,
+    0.736,
+    0.622,
+    0.511,
+    0.434,
+    0.505,
+    0.472,
+    0.603,
+    0.683,
+    0.764,
+    0.814,
+    0.845
+   ]
+  }
+ },
+ "dew": {
+  "dewpd_low_slope_by_month": [
+   0.255,
+   0.157,
+   0.061,
+   0.02,
+   0.009,
+   0.004,
+   0.002,
+   0.004,
+   0.005,
+   0.002,
+   0.022,
+   0.131
+  ],
+  "dewpd_coastal_plain_by_month": [
+   0.268,
+   0.16,
+   0.048,
+   0.014,
+   0.007,
+   0.003,
+   0.002,
+   0.002,
+   0.004,
+   0.002,
+   0.021,
+   0.131
+  ],
+  "dewpd_vegetated_by_month": [
+   0.257,
+   0.196,
+   0.136,
+   0.051,
+   0.019,
+   0.014,
+   0.013,
+   0.017,
+   0.021,
+   0.004,
+   0.023,
+   0.129
+  ],
+  "gappd_low_slope_by_month": [
+   -1.515,
+   -1.992,
+   -2.907,
+   -3.772,
+   -5.149,
+   -5.911,
+   -5.946,
+   -3.427,
+   -4.605,
+   -4.939,
+   -3.297,
+   -2.232
+  ],
+  "gappd_coastal_plain_by_month": [
+   -1.385,
+   -1.849,
+   -2.751,
+   -3.653,
+   -4.911,
+   -5.592,
+   -5.944,
+   -3.404,
+   -4.319,
+   -4.573,
+   -3.199,
+   -2.16
+  ],
+  "gappd_vegetated_by_month": [
+   -2.238,
+   -2.581,
+   -3.218,
+   -3.873,
+   -5.471,
+   -6.295,
+   -5.142,
+   -3.298,
+   -5.288,
+   -6.205,
+   -4.687,
+   -3.213
+  ],
+  "dewov_low_slope_by_month": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dewov_coastal_plain_by_month": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dewov_vegetated_by_month": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "summary_low_slope": {
+   "Dec-Jan": {
+    "predawn_dew_fraction": 0.193,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -1.873
+   },
+   "May-Jun": {
+    "predawn_dew_fraction": 0.006,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -5.53
+   },
+   "Aug": {
+    "predawn_dew_fraction": 0.004,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -3.427
+   }
+  },
+  "summary_coastal_plain": {
+   "Dec-Jan": {
+    "predawn_dew_fraction": 0.2,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -1.772
+   },
+   "May-Jun": {
+    "predawn_dew_fraction": 0.005,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -5.252
+   },
+   "Aug": {
+    "predawn_dew_fraction": 0.002,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -3.404
+   }
+  },
+  "summary_vegetated": {
+   "Dec-Jan": {
+    "predawn_dew_fraction": 0.193,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -2.726
+   },
+   "May-Jun": {
+    "predawn_dew_fraction": 0.017,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -5.883
+   },
+   "Aug": {
+    "predawn_dew_fraction": 0.017,
+    "overpass_dew_fraction": 0.0,
+    "predawn_dewpoint_excess_K": -3.298
+   }
+  }
+ }
+}
