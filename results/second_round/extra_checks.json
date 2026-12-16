@@ -1,0 +1,285 @@
+{
+ "X1_tilt_by_winter": {
+  "Nov 2019 - Feb 2020": {
+   "n_winter": 5740,
+   "n_other": 11459,
+   "winter_minus_other_at040": 0.092,
+   "winter_minus_other_at005": 0.044,
+   "winter_max_ndvi_bin": 0.41
+  },
+  "Nov 2020 - Feb 2021": {
+   "n_winter": 5765,
+   "n_other": 11519,
+   "winter_minus_other_at040": 0.152,
+   "winter_minus_other_at005": 0.01,
+   "winter_max_ndvi_bin": 0.35
+  },
+  "Nov 2021 - Feb 2022": {
+   "n_winter": 5746,
+   "n_other": 11452,
+   "winter_minus_other_at040": 0.065,
+   "winter_minus_other_at005": -0.045,
+   "winter_max_ndvi_bin": 0.35
+  },
+  "Nov 2022 - Feb 2023": {
+   "n_winter": 5719,
+   "n_other": 11401,
+   "winter_minus_other_at040": 0.13,
+   "winter_minus_other_at005": -0.01,
+   "winter_max_ndvi_bin": 0.37
+  },
+  "Nov 2023 - Feb 2024": {
+   "n_winter": 5686,
+   "n_other": 10991,
+   "winter_minus_other_at040": 0.048,
+   "winter_minus_other_at005": -0.002,
+   "winter_max_ndvi_bin": 0.39
+  },
+  "Nov 2024 - Feb 2025": {
+   "n_winter": 5788,
+   "n_other": 11567,
+   "winter_minus_other_at040": 0.06,
+   "winter_minus_other_at005": -0.026,
+   "winter_max_ndvi_bin": 0.49
+  },
+  "Nov 2025 - Feb 2026": {
+   "n_winter": 5784,
+   "n_other": 11519,
+   "winter_minus_other_at040": 0.194,
+   "winter_minus_other_at005": 0.061,
+   "winter_max_ndvi_bin": 0.35
+  }
+ },
+ "X2_standardised_changes": {
+  "optram_vegetated": {
+   "dj_minus_mj_z": 4.061,
+   "aug_minus_mj_z": 1.715,
+   "anomaly_sd": 0.071,
+   "dj_minus_mj": 0.287,
+   "aug_minus_mj": 0.121
+  },
+  "optram_bare": {
+   "dj_minus_mj_z": 1.752,
+   "aug_minus_mj_z": 3.537,
+   "anomaly_sd": 0.04,
+   "dj_minus_mj": 0.07,
+   "aug_minus_mj": 0.14
+  },
+  "optram_all_low_slope": {
+   "dj_minus_mj_z": 2.294,
+   "aug_minus_mj_z": 2.861,
+   "anomaly_sd": 0.044,
+   "dj_minus_mj": 0.1,
+   "aug_minus_mj": 0.124
+  },
+  "smap": {
+   "dj_minus_mj_z": 0.703,
+   "aug_minus_mj_z": 5.008,
+   "anomaly_sd": 0.012,
+   "dj_minus_mj": 0.009,
+   "aug_minus_mj": 0.061
+  },
+  "era5": {
+   "dj_minus_mj_z": 0.358,
+   "aug_minus_mj_z": 2.661,
+   "anomaly_sd": 0.024,
+   "dj_minus_mj": 0.009,
+   "aug_minus_mj": 0.064
+  },
+  "chirps_mm": {
+   "dj_minus_mj_z": 0.019,
+   "aug_minus_mj_z": 3.438,
+   "anomaly_sd": 19.757,
+   "dj_minus_mj": 0.378,
+   "aug_minus_mj": 67.92
+  }
+ },
+ "X3_rain_response": {
+  "optram_vegetated": {
+   "Jul-Sep": {
+    "n": 24,
+    "r": 0.205,
+    "slope_per_10mm": 0.005
+   },
+   "Nov-Feb": {
+    "n": 30,
+    "r": 0.151,
+    "slope_per_10mm": 0.017
+   }
+  },
+  "optram_bare": {
+   "Jul-Sep": {
+    "n": 24,
+    "r": 0.656,
+    "slope_per_10mm": 0.009
+   },
+   "Nov-Feb": {
+    "n": 30,
+    "r": 0.176,
+    "slope_per_10mm": 0.01
+   }
+  },
+  "optram_all_low_slope": {
+   "Jul-Sep": {
+    "n": 24,
+    "r": 0.615,
+    "slope_per_10mm": 0.01
+   },
+   "Nov-Feb": {
+    "n": 30,
+    "r": 0.083,
+    "slope_per_10mm": 0.005
+   }
+  },
+  "smap": {
+   "Jul-Sep": {
+    "n": 24,
+    "r": 0.589,
+    "slope_per_10mm": 0.003
+   },
+   "Nov-Feb": {
+    "n": 30,
+    "r": 0.68,
+    "slope_per_10mm": 0.008
+   }
+  },
+  "era5": {
+   "Jul-Sep": {
+    "n": 24,
+    "r": 0.671,
+    "slope_per_10mm": 0.008
+   },
+   "Nov-Feb": {
+    "n": 30,
+    "r": 0.455,
+    "slope_per_10mm": 0.006
+   }
+  },
+  "by_winter": [
+   {
+    "winter": "2019/2020",
+    "rain_dj_mm": 12.039,
+    "excess_veg": 0.218,
+    "smap_dj_minus_mj": 0.008
+   },
+   {
+    "winter": "2020/2021",
+    "rain_dj_mm": 21.356,
+    "excess_veg": 0.288,
+    "smap_dj_minus_mj": 0.013
+   },
+   {
+    "winter": "2021/2022",
+    "rain_dj_mm": 28.07,
+    "excess_veg": 0.269,
+    "smap_dj_minus_mj": 0.018
+   },
+   {
+    "winter": "2022/2023",
+    "rain_dj_mm": 18.947,
+    "excess_veg": 0.303,
+    "smap_dj_minus_mj": -0.002
+   },
+   {
+    "winter": "2023/2024",
+    "rain_dj_mm": 14.941,
+    "excess_veg": 0.333,
+    "smap_dj_minus_mj": 0.014
+   },
+   {
+    "winter": "2024/2025",
+    "rain_dj_mm": 15.814,
+    "excess_veg": 0.278,
+    "smap_dj_minus_mj": 0.019
+   },
+   {
+    "winter": "2025/2026",
+    "rain_dj_mm": 11.248,
+    "excess_veg": 0.345,
+    "smap_dj_minus_mj": -0.004
+   }
+  ],
+  "r_excess_vs_dj_rain": -0.168
+ },
+ "X4_trends": {
+  "optram_vegetated, all months": {
+   "sen_slope_per_year": 0.015,
+   "kendall_p": 0.0,
+   "n": 95
+  },
+  "optram_vegetated, without Dec-Feb": {
+   "sen_slope_per_year": 0.012,
+   "kendall_p": 0.002,
+   "n": 72
+  },
+  "optram_bare, all months": {
+   "sen_slope_per_year": 0.008,
+   "kendall_p": 0.0,
+   "n": 95
+  },
+  "optram_bare, without Dec-Feb": {
+   "sen_slope_per_year": 0.008,
+   "kendall_p": 0.0,
+   "n": 72
+  },
+  "optram_all_low_slope, all months": {
+   "sen_slope_per_year": 0.009,
+   "kendall_p": 0.0,
+   "n": 95
+  },
+  "optram_all_low_slope, without Dec-Feb": {
+   "sen_slope_per_year": 0.009,
+   "kendall_p": 0.0,
+   "n": 72
+  },
+  "smap, all months": {
+   "sen_slope_per_year": 0.0,
+   "kendall_p": 0.27,
+   "n": 95
+  },
+  "smap, without Dec-Feb": {
+   "sen_slope_per_year": 0.001,
+   "kendall_p": 0.276,
+   "n": 72
+  }
+ },
+ "X5_split_unclipped": {
+  "< 0.10": {
+   "n": 73184,
+   "w_change": 0.076,
+   "from_str": 0.161,
+   "from_ndvi": -0.077
+  },
+  "0.10-0.15": {
+   "n": 41913,
+   "w_change": 0.09,
+   "from_str": 0.24,
+   "from_ndvi": -0.141
+  },
+  "0.15-0.30": {
+   "n": 39139,
+   "w_change": 0.157,
+   "from_str": 0.342,
+   "from_ndvi": -0.188
+  },
+  "0.30-0.50": {
+   "n": 4844,
+   "w_change": 0.308,
+   "from_str": 0.532,
+   "from_ndvi": -0.211
+  },
+  "> 0.50": {
+   "n": 369,
+   "w_change": 0.503,
+   "from_str": 0.645,
+   "from_ndvi": -0.137
+  }
+ },
+ "X6_decfeb_removed_r_change": {
+  "diff": 0.048,
+  "ci95": [
+   0.013,
+   0.102
+  ]
+ }
+}

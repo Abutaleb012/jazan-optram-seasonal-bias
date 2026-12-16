@@ -1,0 +1,686 @@
+{
+ "U1_edges_year_bootstrap": {
+  "pooled_dry_i": {
+   "estimate": 0.215,
+   "ci95": [
+    0.19,
+    0.256
+   ]
+  },
+  "pooled_dry_s": {
+   "estimate": 1.763,
+   "ci95": [
+    1.684,
+    1.859
+   ]
+  },
+  "pooled_wet_i": {
+   "estimate": 0.788,
+   "ci95": [
+    0.736,
+    0.868
+   ]
+  },
+  "pooled_wet_s": {
+   "estimate": 4.013,
+   "ci95": [
+    3.802,
+    4.075
+   ]
+  },
+  "winter_dry_s": {
+   "estimate": 2.024,
+   "ci95": [
+    1.874,
+    2.154
+   ]
+  },
+  "nonwinter_dry_s": {
+   "estimate": 1.659,
+   "ci95": [
+    1.605,
+    1.779
+   ]
+  },
+  "winter_dry_at005": {
+   "estimate": 0.302,
+   "ci95": [
+    0.262,
+    0.354
+   ]
+  },
+  "nonwinter_dry_at005": {
+   "estimate": 0.307,
+   "ci95": [
+    0.28,
+    0.335
+   ]
+  },
+  "winter_dry_at040": {
+   "estimate": 1.01,
+   "ci95": [
+    0.982,
+    1.041
+   ]
+  },
+  "nonwinter_dry_at040": {
+   "estimate": 0.888,
+   "ci95": [
+    0.857,
+    0.935
+   ]
+  },
+  "winter_minus_nonwinter_dry_at040": {
+   "estimate": 0.123,
+   "ci95": [
+    0.07,
+    0.159
+   ]
+  },
+  "winter_minus_nonwinter_dry_at005": {
+   "estimate": -0.005,
+   "ci95": [
+    -0.052,
+    0.054
+   ]
+  },
+  "by_month": {
+   "1": {
+    "dry_at005": 0.314,
+    "dry_at005_ci": [
+     0.271,
+     0.343
+    ],
+    "dry_at040": 1.055,
+    "dry_at040_ci": [
+     1.02,
+     1.082
+    ],
+    "dry_slope": 2.117,
+    "dry_slope_ci": [
+     1.968,
+     2.315
+    ]
+   },
+   "2": {
+    "dry_at005": 0.335,
+    "dry_at005_ci": [
+     0.282,
+     0.353
+    ],
+    "dry_at040": 1.048,
+    "dry_at040_ci": [
+     0.993,
+     1.064
+    ],
+    "dry_slope": 2.038,
+    "dry_slope_ci": [
+     1.912,
+     2.129
+    ]
+   },
+   "3": {
+    "dry_at005": 0.335,
+    "dry_at005_ci": [
+     0.31,
+     0.355
+    ],
+    "dry_at040": 0.98,
+    "dry_at040_ci": [
+     0.93,
+     1.034
+    ],
+    "dry_slope": 1.843,
+    "dry_slope_ci": [
+     1.685,
+     2.016
+    ]
+   },
+   "4": {
+    "dry_at005": 0.36,
+    "dry_at005_ci": [
+     0.32,
+     0.391
+    ],
+    "dry_at040": 0.933,
+    "dry_at040_ci": [
+     0.879,
+     0.978
+    ],
+    "dry_slope": 1.636,
+    "dry_slope_ci": [
+     1.424,
+     1.806
+    ]
+   },
+   "5": {
+    "dry_at005": 0.354,
+    "dry_at005_ci": [
+     0.303,
+     0.36
+    ],
+    "dry_at040": 0.852,
+    "dry_at040_ci": [
+     0.786,
+     0.88
+    ],
+    "dry_slope": 1.421,
+    "dry_slope_ci": [
+     1.308,
+     1.565
+    ]
+   },
+   "6": {
+    "dry_at005": 0.371,
+    "dry_at005_ci": [
+     0.322,
+     0.397
+    ],
+    "dry_at040": 0.92,
+    "dry_at040_ci": [
+     0.86,
+     0.991
+    ],
+    "dry_slope": 1.57,
+    "dry_slope_ci": [
+     1.452,
+     1.764
+    ]
+   },
+   "7": {
+    "dry_at005": 0.372,
+    "dry_at005_ci": [
+     0.357,
+     0.434
+    ],
+    "dry_at040": 0.871,
+    "dry_at040_ci": [
+     0.851,
+     1.038
+    ],
+    "dry_slope": 1.426,
+    "dry_slope_ci": [
+     1.328,
+     1.862
+    ]
+   },
+   "8": {
+    "dry_at005": 0.37,
+    "dry_at005_ci": [
+     0.308,
+     0.41
+    ],
+    "dry_at040": 0.928,
+    "dry_at040_ci": [
+     0.861,
+     1.035
+    ],
+    "dry_slope": 1.596,
+    "dry_slope_ci": [
+     1.429,
+     1.926
+    ]
+   },
+   "9": {
+    "dry_at005": 0.296,
+    "dry_at005_ci": [
+     0.238,
+     0.343
+    ],
+    "dry_at040": 0.927,
+    "dry_at040_ci": [
+     0.878,
+     0.973
+    ],
+    "dry_slope": 1.803,
+    "dry_slope_ci": [
+     1.623,
+     2.017
+    ]
+   },
+   "10": {
+    "dry_at005": 0.321,
+    "dry_at005_ci": [
+     0.276,
+     0.343
+    ],
+    "dry_at040": 0.977,
+    "dry_at040_ci": [
+     0.925,
+     1.009
+    ],
+    "dry_slope": 1.875,
+    "dry_slope_ci": [
+     1.702,
+     2.038
+    ]
+   },
+   "11": {
+    "dry_at005": 0.317,
+    "dry_at005_ci": [
+     0.256,
+     0.366
+    ],
+    "dry_at040": 1.006,
+    "dry_at040_ci": [
+     0.955,
+     1.036
+    ],
+    "dry_slope": 1.969,
+    "dry_slope_ci": [
+     1.763,
+     2.183
+    ]
+   },
+   "12": {
+    "dry_at005": 0.326,
+    "dry_at005_ci": [
+     0.281,
+     0.356
+    ],
+    "dry_at040": 1.048,
+    "dry_at040_ci": [
+     0.987,
+     1.058
+    ],
+    "dry_slope": 2.061,
+    "dry_slope_ci": [
+     1.887,
+     2.164
+    ]
+   }
+  },
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "U2_winter_excess_by_year": {
+  "vegetated_ge030": {
+   "by_winter": {
+    "Dec 2019 - Jan 2020": 0.195,
+    "Dec 2020 - Jan 2021": 0.271,
+    "Dec 2021 - Jan 2022": 0.237,
+    "Dec 2022 - Jan 2023": 0.275,
+    "Dec 2023 - Jan 2024": 0.299,
+    "Dec 2024 - Jan 2025": 0.258,
+    "Dec 2025 - Jan 2026": 0.313
+   },
+   "mean": 0.264,
+   "ci95_year_bootstrap": [
+    0.238,
+    0.289
+   ],
+   "positive_winters": 7,
+   "winters": 7,
+   "sign_test_p": 0.008,
+   "mean_without_2024": 0.258,
+   "winters_without_2024": 5
+  },
+  "bare_lt010": {
+   "by_winter": {
+    "Dec 2019 - Jan 2020": -0.023,
+    "Dec 2020 - Jan 2021": 0.047,
+    "Dec 2021 - Jan 2022": 0.076,
+    "Dec 2022 - Jan 2023": 0.063,
+    "Dec 2023 - Jan 2024": 0.054,
+    "Dec 2024 - Jan 2025": 0.043,
+    "Dec 2025 - Jan 2026": 0.075
+   },
+   "mean": 0.048,
+   "ci95_year_bootstrap": [
+    0.022,
+    0.066
+   ],
+   "positive_winters": 6,
+   "winters": 7,
+   "sign_test_p": 0.062,
+   "mean_without_2024": 0.047,
+   "winters_without_2024": 5
+  }
+ },
+ "U3_winter_august_ratios": {
+  "optram": {
+   "< 0.10": {
+    "estimate": 0.43,
+    "ci95": [
+     0.274,
+     0.67
+    ]
+   },
+   "0.10-0.15": {
+    "estimate": 0.816,
+    "ci95": [
+     0.56,
+     1.642
+    ]
+   },
+   "0.15-0.30": {
+    "estimate": 1.551,
+    "ci95": [
+     1.021,
+     2.9
+    ]
+   },
+   "0.30-0.50": {
+    "estimate": 2.383,
+    "ci95": [
+     1.441,
+     7.047
+    ]
+   },
+   "> 0.50": {
+    "estimate": 2.919,
+    "ci95": [
+     1.813,
+     11.892
+    ]
+   }
+  },
+  "smap": {
+   "estimate": 0.14,
+   "ci95": [
+    0.068,
+    0.194
+   ]
+  },
+  "era5": {
+   "estimate": 0.134,
+   "ci95": [
+    0.047,
+    0.291
+   ]
+  },
+  "s1_vv": {
+   "< 0.10": {
+    "estimate": -0.076,
+    "ci95": [
+     -0.197,
+     0.018
+    ],
+    "blocks": 552
+   },
+   "0.10-0.15": {
+    "estimate": 0.216,
+    "ci95": [
+     0.17,
+     0.26
+    ],
+    "blocks": 517
+   },
+   "0.15-0.30": {
+    "estimate": 0.153,
+    "ci95": [
+     0.128,
+     0.179
+    ],
+    "blocks": 502
+   },
+   "0.30-0.50": {
+    "estimate": 0.222,
+    "ci95": [
+     0.164,
+     0.278
+    ],
+    "blocks": 265
+   },
+   "> 0.50": {
+    "estimate": 0.221,
+    "ci95": [
+     0.043,
+     0.385
+    ],
+    "blocks": 57
+   }
+  }
+ },
+ "U4_smap_r_differences": {
+  "pooled_approx_pipeline": {
+   "r": 0.563,
+   "r_original": 0.567,
+   "diff": -0.005,
+   "diff_ci95": [
+    -0.01,
+    0.0
+   ]
+  },
+  "non-winter_edges_for_all_months": {
+   "r": 0.577,
+   "r_original": 0.567,
+   "diff": 0.009,
+   "diff_ci95": [
+    -0.002,
+    0.03
+   ]
+  },
+  "season-specific_edges": {
+   "r": 0.599,
+   "r_original": 0.567,
+   "diff": 0.031,
+   "diff_ci95": [
+    -0.003,
+    0.067
+   ]
+  }
+ },
+ "E1_edge_form_scene_points": {
+  "bare_flat": {
+   "W_lin": {
+    "excess": 0.016,
+    "ci95": [
+     0.001,
+     0.042
+    ]
+   },
+   "W_quad": {
+    "excess": 0.045,
+    "ci95": [
+     0.03,
+     0.062
+    ]
+   },
+   "W_np": {
+    "excess": 0.043,
+    "ci95": [
+     0.027,
+     0.065
+    ]
+   },
+   "W_strat": {
+    "excess": 0.05,
+    "ci95": [
+     0.033,
+     0.061
+    ]
+   }
+  },
+  "cropland": {
+   "W_lin": {
+    "excess": 0.058,
+    "ci95": [
+     0.04,
+     0.084
+    ]
+   },
+   "W_quad": {
+    "excess": 0.081,
+    "ci95": [
+     0.064,
+     0.1
+    ]
+   },
+   "W_np": {
+    "excess": 0.059,
+    "ci95": [
+     0.047,
+     0.088
+    ]
+   },
+   "W_strat": {
+    "excess": 0.09,
+    "ci95": [
+     0.072,
+     0.121
+    ]
+   }
+  },
+  "north_slope": {
+   "W_lin": {
+    "excess": 0.123,
+    "ci95": [
+     0.065,
+     0.162
+    ]
+   },
+   "W_quad": {
+    "excess": 0.144,
+    "ci95": [
+     0.075,
+     0.189
+    ]
+   },
+   "W_np": {
+    "excess": 0.123,
+    "ci95": [
+     0.067,
+     0.17
+    ]
+   },
+   "W_strat": {
+    "excess": 0.128,
+    "ci95": [
+     0.087,
+     0.154
+    ]
+   }
+  },
+  "south_slope": {
+   "W_lin": {
+    "excess": 0.265,
+    "ci95": [
+     0.232,
+     0.295
+    ]
+   },
+   "W_quad": {
+    "excess": 0.289,
+    "ci95": [
+     0.263,
+     0.326
+    ]
+   },
+   "W_np": {
+    "excess": 0.27,
+    "ci95": [
+     0.24,
+     0.309
+    ]
+   },
+   "W_strat": {
+    "excess": 0.276,
+    "ci95": [
+     0.246,
+     0.299
+    ]
+   }
+  },
+  "sparse_flat": {
+   "W_lin": {
+    "excess": 0.102,
+    "ci95": [
+     0.095,
+     0.123
+    ]
+   },
+   "W_quad": {
+    "excess": 0.134,
+    "ci95": [
+     0.111,
+     0.146
+    ]
+   },
+   "W_np": {
+    "excess": 0.109,
+    "ci95": [
+     0.091,
+     0.137
+    ]
+   },
+   "W_strat": {
+    "excess": 0.134,
+    "ci95": [
+     0.12,
+     0.161
+    ]
+   }
+  },
+  "veg_flat": {
+   "W_lin": {
+    "excess": 0.319,
+    "ci95": [
+     0.291,
+     0.349
+    ]
+   },
+   "W_quad": {
+    "excess": 0.322,
+    "ci95": [
+     0.287,
+     0.346
+    ]
+   },
+   "W_np": {
+    "excess": 0.33,
+    "ci95": [
+     0.293,
+     0.353
+    ]
+   },
+   "W_strat": {
+    "excess": 0.26,
+    "ci95": [
+     0.185,
+     0.304
+    ]
+   }
+  },
+  "quadratic_coefficients": {
+   "dry": [
+    0.603,
+    1.4,
+    0.28
+   ],
+   "wet": [
+    2.718,
+    2.218,
+    1.036
+   ]
+  }
+ },
+ "E2_composition_ndvi_ge030": {
+  "Dec-Jan": {
+   "cellmonths": 171769,
+   "cropland_share": 0.403,
+   "median_elevation": 154.583,
+   "median_record_ndvi": 0.272
+  },
+  "May-Jun": {
+   "cellmonths": 68017,
+   "cropland_share": 0.382,
+   "median_elevation": 158.929,
+   "median_record_ndvi": 0.333
+  },
+  "Aug": {
+   "cellmonths": 90945,
+   "cropland_share": 0.321,
+   "median_elevation": 202.598,
+   "median_record_ndvi": 0.26
+  }
+ }
+}
