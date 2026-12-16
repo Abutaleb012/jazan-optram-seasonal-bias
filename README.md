@@ -47,6 +47,7 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `14_uncertainty_and_edges.py` | Local | Year-bootstrap intervals for edges and the monthly dry edge; winter excess winter by winter; intervals for the winter/August ratios; paired bootstrap of SMAP correlation differences; quadratic, non-parametric and stratum-specific edges; composition check |
 | `15_gee_second_round.py` | Earth Engine | Sun-normalized monthly OPTRAM, the month-specific dry edge at 20 m, and Level-1C against Level-2A B12 |
 | `16_extra_checks.py` | Local | Tilt per winter, standardized seasonal changes, rain response, trends by cover with and without Dec-Feb, unclipped STR/NDVI split. Results of 13, 14 and 16 in `results/second_round/` |
+| `17_round3_checks.py` | Local | Third review round: season-specific edges within strata, results by year at the fixed points, equal-sun pairs by year, B12 propagation through Eq. (1), monthly regression with Newey-West errors, drift of the excess, monthly wet edge, cropland effects, SMAP blocks by vegetation, trend intervals, Table 8 intervals. Results in `results/round3/` |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
 
