@@ -7,6 +7,10 @@ Stages:
            coefficients (Roy et al. 2016, 2017). Same grid, months, mask and pooled edges as script 01.
   monthdry variant 5 (month-specific dry edge, pooled wet-minus-dry range) computed exactly at 20 m
            before averaging to 250 m, replacing the approximate 250 m recomputation.
+  points2  the 720 fixed points, every 2023-2025 scene: B4, B8, B8A, B11, B12 surface reflectance, B12 top-of-
+           atmosphere reflectance from the matching Level-1C scene, and the solar and B12 view zenith and azimuth
+           angles. Used for the canopy-water index (NDMI, B8A and B11), the L1C/L2A comparison by stratum and month,
+           and a local BRDF fit.
   toa      B12 top-of-atmosphere (L1C) and surface reflectance (L2A) medians for Dec-Jan, Mar,
            May-Jun and Sep, 2023-2025, on the 250 m grid: is the winter darkening present before
            atmospheric correction?
@@ -18,6 +22,7 @@ Usage (from the optram_monthly folder, venv active):
   python 15_gee_second_round.py sunnorm  --project urban-heat-island-jazan
   python 15_gee_second_round.py monthdry --project urban-heat-island-jazan
   python 15_gee_second_round.py toa      --project urban-heat-island-jazan
+  python 15_gee_second_round.py points2  --project urban-heat-island-jazan
 Each stage writes a provenance JSON. Exports go to the Drive folder jazan_optram_gee.
 """
 import argparse, datetime as dt, importlib.util, json, math
@@ -94,7 +99,9 @@ def stage_probe(args, aoi):
            "l1c_scenes_jan2024_first_half": l1.size().getInfo(),
            "sza_property_example": s2.first().get("MEAN_SOLAR_ZENITH_ANGLE").getInfo(),
            "cfactor_B12_sza44_to_30_server": ee.Number(brdf_nadir("B12", SZA_REF)).divide(brdf_nadir("B12", ee.Number(44))).getInfo(),
-           "cfactor_B12_sza44_to_30_client": brdf_nadir("B12", SZA_REF) / brdf_nadir("B12", 44.0)}
+           "cfactor_B12_sza44_to_30_client": brdf_nadir("B12", SZA_REF) / brdf_nadir("B12", 44.0),
+           "l2a_bands_after_l1c_link": s2.linkCollection(l1.map(lambda i: i.select(["B12"], ["B12_toa"]).copyProperties(i, ["system:index"])),
+                                                         ["B12_toa"]).first().bandNames().getInfo()}
     print(json.dumps(out, indent=1))
     return out
 
@@ -149,19 +156,52 @@ def stage_toa(args, aoi):
     return {"tasks": {name: S01.export_image(img, name, args.drive_folder)}, "l1c": L1C_ID, "l2a": S01.S2_ID}
 
 
+def stage_points2(args, aoi):
+    gj = json.loads(Path(args.points).read_text())
+    pts = ee.FeatureCollection([ee.Feature(ee.Geometry.Point(f["geometry"]["coordinates"]), f["properties"]) for f in gj["features"]])
+    toa = (ee.ImageCollection(L1C_ID).filterBounds(aoi).filterDate(args.scenes_start, args.scenes_end)
+           .map(lambda i: i.select(["B12"], ["B12_toa"]).copyProperties(i, ["system:index"])))
+    base = (S01.s2_collection(aoi).filterDate(args.scenes_start, args.scenes_end)
+            .linkCollection(toa, ["B12_toa"]))       # matched on system:index (same granule)
+
+    def per_scene(img):
+        r = img.select(["B4", "B8", "B8A", "B11", "B12"]).divide(10000)
+        t = ee.Image(ee.Algorithms.If(img.bandNames().contains("B12_toa"),
+                                      img.select("B12_toa").divide(10000), ee.Image.constant(-1).rename("B12_toa")))
+        im = r.addBands(t).addBands(img.select("cs_cdf"))
+        fc = im.sampleRegions(collection=pts, scale=20, tileScale=4, geometries=False)
+        props = {"date": img.date().format("YYYY-MM-dd"), "unit": img.get("SPACECRAFT_NAME"),
+                 "sza": img.get("MEAN_SOLAR_ZENITH_ANGLE"), "saa": img.get("MEAN_SOLAR_AZIMUTH_ANGLE"),
+                 "vza12": img.get("MEAN_INCIDENCE_ZENITH_ANGLE_B12"), "vaa12": img.get("MEAN_INCIDENCE_AZIMUTH_ANGLE_B12"),
+                 "tile": img.get("MGRS_TILE")}
+        return fc.map(lambda f: f.set(props))
+
+    table = base.map(per_scene).flatten()
+    name = f"jazan_scene_points2_{args.scenes_start}_{args.scenes_end}".replace("-", "")
+    sel = ["pid", "stratum", "ndvi_mean", "date", "unit", "sza", "saa", "vza12", "vaa12", "tile",
+           "B4", "B8", "B8A", "B11", "B12", "B12_toa", "cs_cdf"]
+    task = ee.batch.Export.table.toDrive(collection=table, description=name, folder=args.drive_folder,
+                                         fileNamePrefix=name, fileFormat="CSV", selectors=sel)
+    task.start(); print("Started", name, task.id)
+    return {"tasks": {name: task.id}, "points": len(gj["features"]), "period": [args.scenes_start, args.scenes_end],
+            "l1c": L1C_ID, "join": "linkCollection on system:index", "note": "B12_toa = -1 where no L1C granule matched"}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("stage", choices=["probe", "sunnorm", "monthdry", "toa"])
+    p.add_argument("stage", choices=["probe", "sunnorm", "monthdry", "toa", "points2"])
     p.add_argument("--project", required=True)
     p.add_argument("--aoi", default="jazan_aoi.geojson")
     p.add_argument("--start", default="2019-01"); p.add_argument("--end", default="2026-11")
     p.add_argument("--edges", default="optram_edges_pooled.json")
     p.add_argument("--month-edges", default="optram_edges_by_month.json")
     p.add_argument("--drive-folder", default="jazan_optram_gee")
+    p.add_argument("--points", default="jazan_scene_points.geojson")
+    p.add_argument("--scenes-start", default="2023-01-01"); p.add_argument("--scenes-end", default="2026-01-01")
     a = p.parse_args()
     ee.Initialize(project=a.project)
     aoi = S01.load_aoi(a.aoi)
-    run = {"probe": stage_probe, "sunnorm": stage_sunnorm, "monthdry": stage_monthdry, "toa": stage_toa}[a.stage](a, aoi)
+    run = {"probe": stage_probe, "sunnorm": stage_sunnorm, "monthdry": stage_monthdry, "toa": stage_toa, "points2": stage_points2}[a.stage](a, aoi)
     prov = {"script": Path(__file__).name, "stage": a.stage, "run_utc": dt.datetime.utcnow().isoformat(timespec="seconds"),
             "ee_version": ee.__version__, "project": a.project, "period": [a.start, a.end],
             "collections": {"sentinel2_l2a": S01.S2_ID, "sentinel2_l1c": L1C_ID, "cloud_score_plus": S01.CSP_ID},
