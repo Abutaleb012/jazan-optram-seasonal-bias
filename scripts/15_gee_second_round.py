@@ -107,17 +107,22 @@ def stage_probe(args, aoi):
 
 
 def stage_sunnorm(args, aoi):
+    """One export per block of --chunk months (default 3): whole-year stacks ran out of memory."""
     e = json.loads(Path(args.edges).read_text())["pooled"]
     base = S01.s2_collection(aoi); months = S01.month_list(args.start, args.end); tasks = {}
+    if args.only:
+        keep = set(args.only.split(","))
     for y in sorted({y for y, _ in months}):
-        ym = [(yy, mm) for yy, mm in months if yy == y]; names = [f"m{yy}_{mm:02d}" for yy, mm in ym]
-        comps = [monthly(base, sunnorm_indices, yy, mm) for yy, mm in ym]
-        opt = [S01.optram_from(c, e) for c in comps]
-        for prod, imgs in {"optram_sunnorm": [S01.to_grid(o) for o in opt],
-                           "ndvi_sunnorm": [S01.to_grid(c.select("ndvi")) for c in comps]}.items():
-            name = f"jazan_{prod}_monthly_{y}"
+        ym = [(yy, mm) for yy, mm in months if yy == y]
+        for k in range(0, len(ym), args.chunk):
+            part = ym[k:k + args.chunk]
+            name = f"jazan_optram_sunnorm_{y}_m{part[0][1]:02d}-{part[-1][1]:02d}"
+            if args.only and name not in keep:
+                continue
+            names = [f"m{yy}_{mm:02d}" for yy, mm in part]
+            imgs = [S01.to_grid(S01.optram_from(monthly(base, sunnorm_indices, yy, mm), e)) for yy, mm in part]
             tasks[name] = S01.export_image(S01.stack(imgs, names), name, args.drive_folder); print("Started", name, tasks[name])
-    return {"tasks": tasks, "sza_ref": SZA_REF, "brdf_coefficients": COEF, "edges_used": e}
+    return {"tasks": tasks, "sza_ref": SZA_REF, "brdf_coefficients": COEF, "edges_used": e, "months_per_task": args.chunk}
 
 
 def stage_monthdry(args, aoi):
@@ -197,12 +202,14 @@ def main():
     p.add_argument("--month-edges", default="optram_edges_by_month.json")
     p.add_argument("--drive-folder", default="jazan_optram_gee")
     p.add_argument("--points", default="jazan_scene_points.geojson")
+    p.add_argument("--chunk", type=int, default=3, help="sunnorm: months per export task")
+    p.add_argument("--only", default="", help="sunnorm: comma-separated task names to (re)start")
     p.add_argument("--scenes-start", default="2023-01-01"); p.add_argument("--scenes-end", default="2026-01-01")
     a = p.parse_args()
     ee.Initialize(project=a.project)
     aoi = S01.load_aoi(a.aoi)
     run = {"probe": stage_probe, "sunnorm": stage_sunnorm, "monthdry": stage_monthdry, "toa": stage_toa, "points2": stage_points2}[a.stage](a, aoi)
-    prov = {"script": Path(__file__).name, "stage": a.stage, "run_utc": dt.datetime.utcnow().isoformat(timespec="seconds"),
+    prov = {"script": Path(__file__).name, "stage": a.stage, "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "ee_version": ee.__version__, "project": a.project, "period": [a.start, a.end],
             "collections": {"sentinel2_l2a": S01.S2_ID, "sentinel2_l1c": L1C_ID, "cloud_score_plus": S01.CSP_ID},
             "mask": {"band": S01.CS_BAND, "threshold": S01.CS_THRESHOLD},
