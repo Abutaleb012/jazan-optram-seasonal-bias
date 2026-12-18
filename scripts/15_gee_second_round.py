@@ -113,7 +113,7 @@ def stage_sunnorm(args, aoi):
     if args.only:
         keep = set(args.only.split(","))
     for y in sorted({y for y, _ in months}):
-        ym = [(yy, mm) for yy, mm in months if yy == y]
+        ym = [(yy, mm) for yy, mm in months if yy == y and (not args.months or mm in args.months)]
         for k in range(0, len(ym), args.chunk):
             part = ym[k:k + args.chunk]
             name = f"jazan_optram_sunnorm_{y}_m{part[0][1]:02d}-{part[-1][1]:02d}"
@@ -122,7 +122,7 @@ def stage_sunnorm(args, aoi):
             names = [f"m{yy}_{mm:02d}" for yy, mm in part]
             imgs = [S01.to_grid(S01.optram_from(monthly(base, sunnorm_indices, yy, mm), e)) for yy, mm in part]
             tasks[name] = S01.export_image(S01.stack(imgs, names), name, args.drive_folder); print("Started", name, tasks[name])
-    return {"tasks": tasks, "sza_ref": SZA_REF, "brdf_coefficients": COEF, "edges_used": e, "months_per_task": args.chunk}
+    return {"tasks": tasks, "sza_ref": SZA_REF, "brdf_coefficients": COEF, "edges_used": e, "months_per_task": args.chunk, "months": args.months}
 
 
 def stage_monthdry(args, aoi):
@@ -204,6 +204,8 @@ def main():
     p.add_argument("--points", default="jazan_scene_points.geojson")
     p.add_argument("--chunk", type=int, default=3, help="sunnorm: months per export task")
     p.add_argument("--only", default="", help="sunnorm: comma-separated task names to (re)start")
+    p.add_argument("--months", type=lambda v: [int(x) for x in v.split(",")], default=None,
+                   help="sunnorm: calendar months to export, e.g. 1,5,6,8,12")
     p.add_argument("--scenes-start", default="2023-01-01"); p.add_argument("--scenes-end", default="2026-01-01")
     a = p.parse_args()
     ee.Initialize(project=a.project)
