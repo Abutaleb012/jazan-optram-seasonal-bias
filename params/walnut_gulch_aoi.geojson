@@ -1,0 +1,38 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Walnut Gulch / upper San Pedro test area"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -110.62,
+       31.5
+      ],
+      [
+       -109.85,
+       31.5
+      ],
+      [
+       -109.85,
+       31.95
+      ],
+      [
+       -110.62,
+       31.95
+      ],
+      [
+       -110.62,
+       31.5
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

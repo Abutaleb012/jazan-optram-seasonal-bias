@@ -49,6 +49,7 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `16_extra_checks.py` | Local | Tilt per winter, standardized seasonal changes, rain response, trends by cover with and without Dec-Feb, unclipped STR/NDVI split. Results of 13, 14 and 16 in `results/second_round/` |
 | `17_round3_checks.py` | Local | Third review round: season-specific edges within strata, results by year at the fixed points, equal-sun pairs by year, B12 propagation through Eq. (1), monthly regression with Newey-West errors, drift of the excess, monthly wet edge, cropland effects, SMAP blocks by vegetation, trend intervals, Table 8 intervals. Results in `results/round3/` |
 | `scripts/18_round3_exports.py` | Round-3 exports: Level-1C vs Level-2A B12, canopy-water (NDMI) test, local BRDF fit per stratum, Sentinel-1 descending vs ascending → `results/round3/round3_exports.json` |
+| `scripts/19_gee_walnut_gulch.py` | Second test area (Walnut Gulch / upper San Pedro, Arizona): edge samples, monthly NDVI/STR stacks, CHIRPS/SMAP, fixed points and the two ground stations (SCAN 2026, USCRN 53132) |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
 

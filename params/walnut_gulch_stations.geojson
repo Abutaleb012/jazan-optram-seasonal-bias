@@ -1,0 +1,37 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "sid": "scan2026",
+    "name": "SCAN 2026 Walnut Gulch #1",
+    "buffer_m": 60,
+    "coord_precision": "5 decimals (NRCS AWDB)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.05185,
+     31.74368
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sid": "crn53132",
+    "name": "USCRN 53132 Elgin 5 S",
+    "buffer_m": 500,
+    "coord_precision": "2 decimals (NCEI stations.tsv), about 1 km"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -110.5,
+     31.59
+    ]
+   }
+  }
+ ]
+}
