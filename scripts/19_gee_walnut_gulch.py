@@ -9,6 +9,7 @@ Stages (run probe first; then sample, stack, clim and pickpoints together; then 
   sample      NDVI/STR samples from every monthly composite (CSV) for edge fitting
   stack       monthly NDVI, STR and valid-fraction stacks on a 100 m grid, one image per product and year
   clim        monthly CHIRPS v3 and SMAP L4 on the same grid
+  static      elevation, slope and WorldCover fractions on the same grid
   pickpoints  120 fixed points in each of four record-median NDVI classes on slopes of 8 deg or less,
               exported to an Earth Engine asset (and to Drive as a record)
   points      every Sentinel-2 scene 2019-2026 at the fixed points (20 m pixel) and at the two stations
@@ -32,7 +33,7 @@ spec = importlib.util.spec_from_file_location("s01", HERE / "01_gee_monthly_optr
 S01 = importlib.util.module_from_spec(spec); spec.loader.exec_module(S01)
 
 L1C_ID = "COPERNICUS/S2_HARMONIZED"
-DEM_ID = "COPERNICUS/DEM/GLO30"
+DEM_ID = "COPERNICUS/DEM/GLO30"            # superseded by GLO30_2024_1; kept for the points already picked
 # 100 m grid in WGS 84 / UTM zone 12N covering -110.62 to -109.85 E, 31.50 to 31.95 N (734 x 505 cells)
 GRID_CRS = "EPSG:32612"
 GRID_TRANSFORM = [100, 0, 535900, 0, -100, 3535500]
@@ -108,6 +109,19 @@ def stage_clim(args, aoi):
     return {"tasks": tasks}
 
 
+def stage_static(args, aoi):
+    dem = ee.ImageCollection(DEM_ID).select("DEM").mosaic().setDefaultProjection("EPSG:4326", None, 30)
+    slope = ee.Terrain.slope(dem)
+    wc = ee.ImageCollection(S01.WC_ID).first().select("Map")
+    img = (dem.rename("elevation").addBands(slope.rename("slope"))
+           .addBands(wc.eq(40).rename("cropland_frac")).addBands(wc.eq(10).rename("tree_frac"))
+           .addBands(wc.eq(50).Or(wc.eq(80)).rename("built_water_frac")))
+    img = img.setDefaultProjection(crs="EPSG:4326", scale=30).reduceResolution(reducer=ee.Reducer.mean(), maxPixels=1024)
+    name = "wg_static"
+    tid = S01.export_image(img, name, args.drive_folder); print("Started", name, tid)
+    return {"tasks": {name: tid}, "bands": ["elevation", "slope", "cropland_frac", "tree_frac", "built_water_frac"]}
+
+
 def stage_pickpoints(args, aoi):
     base = S01.s2_collection(aoi).filterDate("2019-01-01", "2026-12-01").map(S01.s2_scene_indices)
     ndvi = base.select("ndvi").median()
@@ -162,7 +176,7 @@ def stage_points(args, aoi):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("stage", choices=["probe", "sample", "stack", "clim", "pickpoints", "points"])
+    p.add_argument("stage", choices=["probe", "sample", "stack", "clim", "static", "pickpoints", "points"])
     p.add_argument("--project", required=True)
     p.add_argument("--aoi", default="walnut_gulch_aoi.geojson")
     p.add_argument("--stations", default="walnut_gulch_stations.geojson")
@@ -174,7 +188,7 @@ def main():
     args = p.parse_args()
     ee.Initialize(project=args.project)
     aoi = S01.load_aoi(args.aoi)
-    run = {"probe": stage_probe, "sample": stage_sample, "stack": stage_stack, "clim": stage_clim,
+    run = {"probe": stage_probe, "sample": stage_sample, "stack": stage_stack, "clim": stage_clim, "static": stage_static,
            "pickpoints": stage_pickpoints, "points": stage_points}[args.stage](args, aoi)
     prov = {"stage": args.stage, "site": "Walnut Gulch / upper San Pedro, Arizona",
             "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
