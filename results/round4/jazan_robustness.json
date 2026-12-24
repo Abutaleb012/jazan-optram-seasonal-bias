@@ -1,0 +1,251 @@
+{
+ "A_out_of_sample_points": {
+  "pooled": {
+   "bare_flat": 0.016,
+   "cropland": 0.058,
+   "sparse_flat": 0.102,
+   "north_slope": 0.123,
+   "south_slope": 0.265,
+   "veg_flat": 0.319
+  },
+  "season_within_strata_in_sample": {
+   "bare_flat": -0.025,
+   "cropland": 0.004,
+   "sparse_flat": 0.032,
+   "north_slope": -0.114,
+   "south_slope": 0.014,
+   "veg_flat": -0.052
+  },
+  "season_within_strata_leave_one_year_out": {
+   "bare_flat": -0.047,
+   "cropland": -0.068,
+   "sparse_flat": -0.003,
+   "north_slope": -0.099,
+   "south_slope": 0.001,
+   "veg_flat": -0.052
+  },
+  "season_within_strata_spatial_holdout_median": {
+   "bare_flat": -0.011,
+   "cropland": -0.021,
+   "sparse_flat": -0.009,
+   "north_slope": -0.081,
+   "south_slope": 0.017,
+   "veg_flat": -0.044
+  },
+  "season_within_strata_spatial_holdout_range": {
+   "bare_flat": [
+    -0.126,
+    0.066
+   ],
+   "cropland": [
+    -0.129,
+    0.048
+   ],
+   "sparse_flat": [
+    -0.069,
+    0.073
+   ],
+   "north_slope": [
+    -0.182,
+    -0.023
+   ],
+   "south_slope": [
+    -0.05,
+    0.116
+   ],
+   "veg_flat": [
+    -0.111,
+    0.043
+   ]
+  }
+ },
+ "B_regional_baselines": {
+  "per_composite_valid": "95 of 95",
+  "class_edges": {
+   "0": {
+    "dry": [
+     0.271,
+     1.632
+    ],
+    "wet": [
+     0.924,
+     1.865
+    ]
+   },
+   "1": {
+    "dry": [
+     0.21,
+     1.972
+    ],
+    "wet": [
+     0.673,
+     3.234
+    ]
+   },
+   "2": {
+    "dry": [
+     0.138,
+     2.275
+    ],
+    "wet": [
+     0.682,
+     3.577
+    ]
+   },
+   "3": {
+    "dry": [
+     -0.031,
+     2.887
+    ],
+    "wet": [
+     -0.004,
+     5.559
+    ]
+   }
+  },
+  "exponential_edges": {
+   "dry": [
+    0.383,
+    2.219
+   ],
+   "wet": [
+    1.16,
+    1.818
+   ]
+  },
+  "pooled_exact_20m": {
+   "excess_veg": 0.259,
+   "excess_bare": 0.053,
+   "r_smap": 0.567,
+   "delta_r": 0.0,
+   "delta_r_ci": [
+    0.0,
+    0.0
+   ],
+   "peak_aug": 0.483
+  },
+  "pooled_linear_250m": {
+   "excess_veg": 0.297,
+   "excess_bare": 0.062,
+   "r_smap": 0.561,
+   "delta_r": -0.006,
+   "delta_r_ci": [
+    -0.024,
+    0.006
+   ],
+   "peak_aug": 0.409
+  },
+  "pooled_exponential": {
+   "excess_veg": 0.301,
+   "excess_bare": 0.087,
+   "r_smap": 0.59,
+   "delta_r": 0.022,
+   "delta_r_ci": [
+    -0.029,
+    0.107
+   ],
+   "peak_aug": 0.272
+  },
+  "per_composite_linear": {
+   "excess_veg": 0.043,
+   "excess_bare": -0.02,
+   "r_smap": 0.315,
+   "delta_r": -0.252,
+   "delta_r_ci": [
+    -0.366,
+    -0.1
+   ],
+   "peak_aug": 0.122
+  },
+  "class_specific_pooled": {
+   "excess_veg": 0.247,
+   "excess_bare": 0.096,
+   "r_smap": 0.542,
+   "delta_r": -0.025,
+   "delta_r_ci": [
+    -0.065,
+    -0.001
+   ],
+   "peak_aug": 0.354
+  }
+ },
+ "C_sensitivity": {
+  "tilt_at_040": {
+   "p5_95_w002": 0.09,
+   "p2_98": 0.087,
+   "p10_90": 0.104,
+   "w001": 0.092,
+   "w004": 0.101,
+   "winter_DJF": 0.094,
+   "winter_DJ": 0.067
+  },
+  "regional_excess": {
+   "MJ_ref_v030": {
+    "veg": 0.259,
+    "bare": 0.053
+   },
+   "AM_ref": {
+    "veg": 0.254,
+    "bare": 0.067
+   },
+   "MarOct_ref": {
+    "veg": 0.172,
+    "bare": 0.034
+   },
+   "veg_025": {
+    "veg": 0.208,
+    "bare": 0.053
+   },
+   "veg_035": {
+    "veg": 0.302,
+    "bare": 0.053
+   },
+   "validfrac_0.3": {
+    "veg": 0.259,
+    "bare": 0.053
+   },
+   "validfrac_0.7": {
+    "veg": 0.259,
+    "bare": 0.053
+   }
+  },
+  "points": {
+   "cs0.5_median": {
+    "veg_excess": 0.335,
+    "bare_excess": 0.027,
+    "veg_B12": -0.302,
+    "veg_B8": -0.12
+   },
+   "cs0.5_mean": {
+    "veg_excess": 0.326,
+    "bare_excess": 0.08,
+    "veg_B12": -0.3,
+    "veg_B8": -0.153
+   },
+   "cs0.6_median": {
+    "veg_excess": 0.319,
+    "bare_excess": 0.016,
+    "veg_B12": -0.291,
+    "veg_B8": -0.114
+   },
+   "cs0.6_mean": {
+    "veg_excess": 0.319,
+    "bare_excess": 0.047,
+    "veg_B12": -0.284,
+    "veg_B8": -0.139
+   },
+   "cs0.7_median": {
+    "veg_excess": 0.324,
+    "bare_excess": 0.004,
+    "veg_B12": -0.289,
+    "veg_B8": -0.112
+   },
+   "cs0.7_mean": {
+    "veg_excess": 0.318,
+    "bare_excess": 0.016,
+    "veg_B12": -0.28,
+    "veg_B8": -0.132
+   }
+  }
+ }
+}

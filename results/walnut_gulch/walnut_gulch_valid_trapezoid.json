@@ -1,0 +1,644 @@
+{
+ "E_edges": {
+  "L0": {
+   "kind": "lin",
+   "dry": [
+    0.0515,
+    2.8897
+   ],
+   "wet": [
+    -0.4711,
+    8.5627
+   ],
+   "nmax": 0.75,
+   "nmin": 0.07,
+   "validity": {
+    "min_gap": -0.523,
+    "invalid_below": 0.092
+   }
+  },
+  "L1": {
+   "kind": "lin",
+   "dry": [
+    0.0544,
+    2.9431
+   ],
+   "wet": [
+    -0.7345,
+    9.2806
+   ],
+   "nmax": 0.7500000000000001,
+   "nmin": 0.11000000000000001,
+   "validity": {
+    "min_gap": -0.789,
+    "invalid_below": 0.124
+   }
+  },
+  "X": {
+   "kind": "exp",
+   "dry": [
+    0.4492,
+    2.4691
+   ],
+   "wet": [
+    1.0138,
+    2.6781
+   ],
+   "nmax": 0.75,
+   "validity": {
+    "min_gap": 0.565,
+    "invalid_below": null
+   }
+  },
+  "L1_winter": {
+   "kind": "lin",
+   "dry": [
+    0.1325,
+    3.7593
+   ],
+   "wet": [
+    0.2921,
+    8.804
+   ],
+   "nmax": 0.4900000000000001,
+   "nmin": 0.11000000000000001,
+   "validity": {
+    "min_gap": 0.16,
+    "invalid_below": null
+   }
+  },
+  "X_winter": {
+   "kind": "exp",
+   "dry": [
+    0.4749,
+    3.2479
+   ],
+   "wet": [
+    1.1421,
+    3.0871
+   ],
+   "nmax": 0.49,
+   "validity": {
+    "min_gap": 0.667,
+    "invalid_below": null
+   }
+  },
+  "L1_nonwinter": {
+   "kind": "lin",
+   "dry": [
+    0.0418,
+    2.82
+   ],
+   "wet": [
+    -0.0478,
+    6.4662
+   ],
+   "nmax": 0.7100000000000001,
+   "nmin": 0.11000000000000001,
+   "validity": {
+    "min_gap": -0.09,
+    "invalid_below": 0.023
+   }
+  },
+  "X_nonwinter": {
+   "kind": "exp",
+   "dry": [
+    0.4206,
+    2.5771
+   ],
+   "wet": [
+    0.8882,
+    2.5413
+   ],
+   "nmax": 0.7100000000000001,
+   "validity": {
+    "min_gap": 0.468,
+    "invalid_below": null
+   }
+  },
+  "J": {
+   "kind": "lin",
+   "dry": [
+    0.215,
+    1.763
+   ],
+   "wet": [
+    0.788,
+    4.013
+   ],
+   "validity": {
+    "min_gap": 0.573,
+    "invalid_below": null
+   }
+  }
+ },
+ "E_per_composite": {
+  "valid": 92,
+  "composites": 95,
+  "dry_slope_median": 2.986,
+  "wet_slope_median": 4.556
+ },
+ "ndvi_p99": 0.651,
+ "E_tilt_L1": {
+  "dry_at_0.1": 0.185,
+  "dry_at_0.25": 0.326,
+  "dry_at_0.4": 0.466
+ },
+ "E_tilt_X": {
+  "dry_at_0.05": 0.08,
+  "dry_at_0.25": 0.269,
+  "dry_at_0.4": 0.562
+ },
+ "S_station_skill": {
+  "scan2026": {
+   "theta_range": [
+    2.0,
+    23.2
+   ],
+   "scenes": 900,
+   "L0": {
+    "winter_residual_ci": [
+     0.07,
+     0.168
+    ],
+    "n": 882,
+    "r": -0.204,
+    "r_ci": [
+     -0.304,
+     -0.083
+    ],
+    "rmse": 15.748,
+    "ubrmse": 6.38,
+    "bias": 14.398,
+    "winter_residual": 0.115
+   },
+   "L1": {
+    "winter_residual_ci": [
+     0.052,
+     0.157
+    ],
+    "n": 641,
+    "r": -0.189,
+    "r_ci": [
+     -0.288,
+     -0.07
+    ],
+    "rmse": 15.193,
+    "ubrmse": 6.312,
+    "bias": 13.82,
+    "winter_residual": 0.098
+   },
+   "X": {
+    "winter_residual_ci": [
+     0.361,
+     0.434
+    ],
+    "n": 900,
+    "r": 0.296,
+    "r_ci": [
+     0.166,
+     0.414
+    ],
+    "rmse": 7.665,
+    "ubrmse": 6.172,
+    "bias": 4.545,
+    "winter_residual": 0.397
+   },
+   "P": {
+    "winter_residual_ci": [
+     -0.059,
+     0.078
+    ],
+    "n": 872,
+    "r": 0.052,
+    "r_ci": [
+     -0.048,
+     0.151
+    ],
+    "rmse": 9.478,
+    "ubrmse": 6.527,
+    "bias": 6.873,
+    "winter_residual": 0.014
+   },
+   "J": {
+    "winter_residual_ci": [
+     0.309,
+     0.372
+    ],
+    "n": 900,
+    "r": 0.269,
+    "r_ci": [
+     0.134,
+     0.394
+    ],
+    "rmse": 9.905,
+    "ubrmse": 5.868,
+    "bias": 7.98,
+    "winter_residual": 0.342
+   },
+   "L1_season": {
+    "winter_residual_ci": [
+     -0.201,
+     -0.083
+    ],
+    "n": 900,
+    "r": -0.138,
+    "r_ci": [
+     -0.249,
+     -0.02
+    ],
+    "rmse": 13.82,
+    "ubrmse": 7.14,
+    "bias": 11.833,
+    "winter_residual": -0.146
+   },
+   "X_season": {
+    "winter_residual_ci": [
+     -0.013,
+     0.082
+    ],
+    "n": 900,
+    "r": 0.225,
+    "r_ci": [
+     0.133,
+     0.319
+    ],
+    "rmse": 7.908,
+    "ubrmse": 6.072,
+    "bias": 5.067,
+    "winter_residual": 0.034
+   },
+   "L1_season_LOYO": {
+    "winter_residual_ci": [
+     -0.19,
+     -0.079
+    ],
+    "n": 900,
+    "r": -0.105,
+    "r_ci": [
+     -0.216,
+     0.01
+    ],
+    "rmse": 13.652,
+    "ubrmse": 7.086,
+    "bias": 11.669,
+    "winter_residual": -0.141
+   },
+   "X_season_LOYO": {
+    "winter_residual_ci": [
+     0.029,
+     0.123
+    ],
+    "n": 900,
+    "r": 0.247,
+    "r_ci": [
+     0.143,
+     0.336
+    ],
+    "rmse": 7.68,
+    "ubrmse": 5.932,
+    "bias": 4.878,
+    "winter_residual": 0.077
+   },
+   "STR_only": {
+    "r": 0.3
+   }
+  },
+  "crn53132": {
+   "theta_range": [
+    1.7,
+    17.0
+   ],
+   "scenes": 421,
+   "L0": {
+    "winter_residual_ci": [
+     0.253,
+     0.477
+    ],
+    "n": 418,
+    "r": -0.111,
+    "r_ci": [
+     -0.275,
+     0.057
+    ],
+    "rmse": 10.295,
+    "ubrmse": 6.171,
+    "bias": 8.241,
+    "winter_residual": 0.355
+   },
+   "L1": {
+    "winter_residual_ci": [
+     0.224,
+     0.48
+    ],
+    "n": 382,
+    "r": -0.181,
+    "r_ci": [
+     -0.349,
+     -0.02
+    ],
+    "rmse": 10.644,
+    "ubrmse": 6.452,
+    "bias": 8.465,
+    "winter_residual": 0.344
+   },
+   "X": {
+    "winter_residual_ci": [
+     0.409,
+     0.528
+    ],
+    "n": 421,
+    "r": 0.361,
+    "r_ci": [
+     0.184,
+     0.506
+    ],
+    "rmse": 5.466,
+    "ubrmse": 4.457,
+    "bias": 3.165,
+    "winter_residual": 0.462
+   },
+   "P": {
+    "winter_residual_ci": [
+     0.042,
+     0.168
+    ],
+    "n": 403,
+    "r": 0.118,
+    "r_ci": [
+     -0.012,
+     0.24
+    ],
+    "rmse": 6.387,
+    "ubrmse": 4.492,
+    "bias": 4.54,
+    "winter_residual": 0.105
+   },
+   "J": {
+    "winter_residual_ci": [
+     0.33,
+     0.412
+    ],
+    "n": 421,
+    "r": 0.396,
+    "r_ci": [
+     0.238,
+     0.529
+    ],
+    "rmse": 6.947,
+    "ubrmse": 4.076,
+    "bias": 5.625,
+    "winter_residual": 0.366
+   },
+   "L1_season": {
+    "winter_residual_ci": [
+     -0.066,
+     0.208
+    ],
+    "n": 421,
+    "r": -0.062,
+    "r_ci": [
+     -0.205,
+     0.098
+    ],
+    "rmse": 9.051,
+    "ubrmse": 5.786,
+    "bias": 6.96,
+    "winter_residual": 0.073
+   },
+   "X_season": {
+    "winter_residual_ci": [
+     0.045,
+     0.184
+    ],
+    "n": 421,
+    "r": 0.298,
+    "r_ci": [
+     0.117,
+     0.443
+    ],
+    "rmse": 5.631,
+    "ubrmse": 4.28,
+    "bias": 3.66,
+    "winter_residual": 0.109
+   },
+   "L1_season_LOYO": {
+    "winter_residual_ci": [
+     -0.071,
+     0.204
+    ],
+    "n": 421,
+    "r": -0.036,
+    "r_ci": [
+     -0.196,
+     0.124
+    ],
+    "rmse": 8.931,
+    "ubrmse": 5.69,
+    "bias": 6.883,
+    "winter_residual": 0.07
+   },
+   "X_season_LOYO": {
+    "winter_residual_ci": [
+     0.077,
+     0.235
+    ],
+    "n": 421,
+    "r": 0.322,
+    "r_ci": [
+     0.145,
+     0.469
+    ],
+    "rmse": 5.473,
+    "ubrmse": 4.225,
+    "bias": 3.478,
+    "winter_residual": 0.152
+   },
+   "STR_only": {
+    "r": 0.393
+   }
+  }
+ },
+ "D_median_sza_by_month": {
+  "1": 55.8,
+  "2": 48.4,
+  "3": 37.8,
+  "4": 26.4,
+  "5": 19.2,
+  "6": 17.2,
+  "7": 19.6,
+  "8": 24.6,
+  "9": 32.8,
+  "10": 42.8,
+  "11": 52.2,
+  "12": 57.1
+ },
+ "D_darkening": {
+  "equal_sun_pairs": {
+   "2_vs_10": {
+    "sza": [
+     48.4,
+     42.8
+    ],
+    "ndvi_class_0": {
+     "B4": 0.032,
+     "B8": -0.072,
+     "B12": 0.016
+    },
+    "ndvi_class_1": {
+     "B4": 0.115,
+     "B8": -0.093,
+     "B12": 0.06
+    },
+    "ndvi_class_2": {
+     "B4": 0.232,
+     "B8": -0.137,
+     "B12": 0.133
+    },
+    "ndvi_class_3": {
+     "B4": 0.592,
+     "B8": -0.263,
+     "B12": 0.406
+    }
+   },
+   "3_vs_9": {
+    "sza": [
+     37.8,
+     32.8
+    ],
+    "ndvi_class_0": {
+     "B4": 0.077,
+     "B8": -0.021,
+     "B12": 0.049
+    },
+    "ndvi_class_1": {
+     "B4": 0.204,
+     "B8": -0.075,
+     "B12": 0.115
+    },
+    "ndvi_class_2": {
+     "B4": 0.359,
+     "B8": -0.132,
+     "B12": 0.209
+    },
+    "ndvi_class_3": {
+     "B4": 0.846,
+     "B8": -0.245,
+     "B12": 0.564
+    }
+   },
+   "1_vs_11": {
+    "sza": [
+     55.8,
+     52.2
+    ],
+    "ndvi_class_0": {
+     "B4": -0.031,
+     "B8": -0.088,
+     "B12": -0.019
+    },
+    "ndvi_class_1": {
+     "B4": 0.002,
+     "B8": -0.117,
+     "B12": 0.008
+    },
+    "ndvi_class_2": {
+     "B4": 0.04,
+     "B8": -0.141,
+     "B12": 0.035
+    },
+    "ndvi_class_3": {
+     "B4": 0.17,
+     "B8": -0.213,
+     "B12": 0.203
+    }
+   }
+  },
+  "local_brdf": {
+   "sza_DJ": 56.572,
+   "sza_MJ": 17.755,
+   "sd_kv_within": 0.016,
+   "sd_kg_within": 0.088,
+   "ndvi_class_0": {
+    "B4": {
+     "fvol": 1.23,
+     "fgeo": 0.155,
+     "pred_local": -0.205,
+     "pred_global": -0.153
+    },
+    "B8": {
+     "fvol": 0.956,
+     "fgeo": 0.194,
+     "pred_local": -0.242,
+     "pred_global": -0.127
+    },
+    "B12": {
+     "fvol": 1.065,
+     "fgeo": 0.18,
+     "pred_local": -0.228,
+     "pred_global": -0.163
+    }
+   },
+   "ndvi_class_1": {
+    "B4": {
+     "fvol": 1.75,
+     "fgeo": 0.127,
+     "pred_local": -0.187,
+     "pred_global": -0.153
+    },
+    "B8": {
+     "fvol": 1.133,
+     "fgeo": 0.234,
+     "pred_local": -0.297,
+     "pred_global": -0.127
+    },
+    "B12": {
+     "fvol": 1.387,
+     "fgeo": 0.184,
+     "pred_local": -0.244,
+     "pred_global": -0.163
+    }
+   },
+   "ndvi_class_2": {
+    "B4": {
+     "fvol": 1.972,
+     "fgeo": 0.125,
+     "pred_local": -0.192,
+     "pred_global": -0.153
+    },
+    "B8": {
+     "fvol": 1.04,
+     "fgeo": 0.283,
+     "pred_local": -0.358,
+     "pred_global": -0.127
+    },
+    "B12": {
+     "fvol": 1.553,
+     "fgeo": 0.206,
+     "pred_local": -0.276,
+     "pred_global": -0.163
+    }
+   },
+   "ndvi_class_3": {
+    "B4": {
+     "fvol": 3.735,
+     "fgeo": -0.052,
+     "pred_local": -0.045,
+     "pred_global": -0.153
+    },
+    "B8": {
+     "fvol": 1.259,
+     "fgeo": 0.37,
+     "pred_local": -0.486,
+     "pred_global": -0.127
+    },
+    "B12": {
+     "fvol": 3.24,
+     "fgeo": 0.047,
+     "pred_local": -0.14,
+     "pred_global": -0.163
+    }
+   }
+  }
+ }
+}
