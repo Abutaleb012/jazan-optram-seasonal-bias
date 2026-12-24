@@ -55,6 +55,7 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `scripts/22_walnut_gulch_valid_trapezoid.py` | Walnut Gulch with valid edges: linear (invalid at low NDVI), exponential, monthly-composite and Jazan edges, validity checks, station skill (r, RMSE, ubRMSE, bias, winter residual, 30-day block bootstrap), leave-one-year-out season-specific edges, equal-sun pairs, local BRDF → `results/walnut_gulch/walnut_gulch_valid_trapezoid.json` |
 | `scripts/23_jazan_robustness.py` | Jazan out-of-sample season-specific edges at the fixed points (leave-one-year-out, spatial half split ×50), regional baselines (exponential, class-specific, monthly-composite), sensitivity analyses → `results/round4/jazan_robustness.json`, `tilt_sensitivity.json` |
 | `scripts/24_walnut_gulch_exp_monthly.py` | Walnut Gulch monthly station correlations and regional changes with the exponential edges → `results/walnut_gulch/wg_exp_monthly.json` |
+| `scripts/26_wg_support_stats.py` | Walnut Gulch support statistics: station NDVI range, edge gaps at station pixel-dates, 30-day blocks, effective sample sizes → `results/walnut_gulch/wg_support_stats.json` |
 | `scripts/25_per_scene_edges.py` | Per-scene edge baselines (single-date and ±30-day sliding window) at the fixed points and stations of both sites → `results/round4/per_scene_edges.json`. Inputs: `data/scenes/*.csv.gz` |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.

@@ -1,0 +1,50 @@
+{
+ "scan2026": {
+  "scenes": 900,
+  "ndvi_p1_p99": [
+   0.088,
+   0.287
+  ],
+  "ndvi_median": 0.142,
+  "blocks_30d": 95,
+  "X": {
+   "min_gap_station_range": 0.69,
+   "frac_gap_lt_0.3": 0.0,
+   "frac_gap_le_0": 0.0,
+   "median_gap": 0.845
+  },
+  "L0": {
+   "min_gap_station_range": -0.122,
+   "frac_gap_lt_0.3": 0.536,
+   "frac_gap_le_0": 0.02,
+   "median_gap": 0.283
+  },
+  "monthly_n": 92,
+  "monthly_neff_W_sm": 36.7,
+  "monthly_anom_neff": 65.4
+ },
+ "crn53132": {
+  "scenes": 421,
+  "ndvi_p1_p99": [
+   0.101,
+   0.537
+  ],
+  "ndvi_median": 0.178,
+  "blocks_30d": 87,
+  "X": {
+   "min_gap_station_range": 0.536,
+   "frac_gap_lt_0.3": 0.0,
+   "frac_gap_le_0": 0.0,
+   "median_gap": 0.936
+  },
+  "L0": {
+   "min_gap_station_range": -0.627,
+   "frac_gap_lt_0.3": 0.283,
+   "frac_gap_le_0": 0.007,
+   "median_gap": 0.487
+  },
+  "monthly_n": 84,
+  "monthly_neff_W_sm": 32.3,
+  "monthly_anom_neff": 50.4
+ }
+}
