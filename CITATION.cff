@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or its products, please cite it as below."
-title: "Seasonal bias in the optical trapezoid model (OPTRAM) over drylands: Jazan, Saudi Arabia (code and derived products)"
+title: "Pooled OPTRAM edges are not seasonally stable in two drylands: Jazan, Saudi Arabia, and Walnut Gulch, Arizona (code and derived products)"
 authors:
   - family-names: Abutaleb
     given-names: Ali
     affiliation: "College of Computer Science and Information Systems, Jazan University"
     email: abutaleb@jazanu.edu.sa
-version: 1.0.0
-date-released: 2026-12-14
+version: 5.0.0
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/Abutaleb012/jazan-optram-seasonal-bias"
 keywords:
@@ -16,6 +16,6 @@ keywords:
   - soil moisture
   - Sentinel-2
   - Sentinel-1
-  - seasonal bias
+  - trapezoid edges
   - drylands
   - Saudi Arabia

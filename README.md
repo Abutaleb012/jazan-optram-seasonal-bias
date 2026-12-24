@@ -2,7 +2,7 @@
 
 Code, parameters and derived products for the paper:
 
-> Abutaleb, A. (2026). *A seasonal, vegetation-dependent bias in the optical trapezoid model over drylands: evidence from 95 months of Sentinel-2 in Jazan, Saudi Arabia.* Manuscript under review.
+> Abutaleb, A. (2026). *Pooled OPTRAM edges are not seasonally stable in two drylands: Sentinel-2 evidence from Jazan, Saudi Arabia, and Walnut Gulch, Arizona.* Manuscript under review.
 
 The study builds a monthly 250 m OPTRAM relative-wetness record for 12,959 km² of Jazan Province (January 2019 to November 2026) from Sentinel-2. With one pooled trapezoid, vegetated pixels show a December to January wetness excess. Sentinel-1, SMAP L4 and ERA5-Land show that this excess is not soil water. It comes from a winter darkening of Sentinel-2 B12 that is largest over vegetation and on sun-facing slopes, and the non-linear STR transform amplifies it.
 
@@ -51,7 +51,11 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `scripts/18_round3_exports.py` | Round-3 exports: Level-1C vs Level-2A B12, canopy-water (NDMI) test, local BRDF fit per stratum, Sentinel-1 descending vs ascending → `results/round3/round3_exports.json` |
 | `scripts/19_gee_walnut_gulch.py` | Second test area (Walnut Gulch / upper San Pedro, Arizona): edge samples, monthly NDVI/STR stacks, CHIRPS/SMAP, fixed points and the two ground stations (SCAN 2026, USCRN 53132) |
 | `scripts/20_walnut_gulch_analysis.py` | Walnut Gulch diagnostics: edge tilt, regional winter/August ratios, ground-truth comparison at SCAN 2026 and USCRN 53132, fixed points |
-| `scripts/21_month_specific_dry_edge.py` | Table 8: exact 20 m month-specific dry edge (Earth Engine stage monthdry) against the pooled record |
+| `scripts/21_month_specific_dry_edge.py` | Table 10: exact 20 m month-specific dry edge (Earth Engine stage monthdry) against the pooled record |
+| `scripts/22_walnut_gulch_valid_trapezoid.py` | Walnut Gulch with valid edges: linear (invalid at low NDVI), exponential, monthly-composite and Jazan edges, validity checks, station skill (r, RMSE, ubRMSE, bias, winter residual, 30-day block bootstrap), leave-one-year-out season-specific edges, equal-sun pairs, local BRDF → `results/walnut_gulch/walnut_gulch_valid_trapezoid.json` |
+| `scripts/23_jazan_robustness.py` | Jazan out-of-sample season-specific edges at the fixed points (leave-one-year-out, spatial half split ×50), regional baselines (exponential, class-specific, monthly-composite), sensitivity analyses → `results/round4/jazan_robustness.json`, `tilt_sensitivity.json` |
+| `scripts/24_walnut_gulch_exp_monthly.py` | Walnut Gulch monthly station correlations and regional changes with the exponential edges → `results/walnut_gulch/wg_exp_monthly.json` |
+| `scripts/25_per_scene_edges.py` | Per-scene edge baselines (single-date and ±30-day sliding window) at the fixed points and stations of both sites → `results/round4/per_scene_edges.json`. Inputs: `data/scenes/*.csv.gz` |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
 
@@ -96,3 +100,11 @@ If you use this code or these products, please cite the paper and this repositor
 ## License
 
 Code: MIT License (see `LICENSE`). Derived data products in `data/products/` and `results/`: CC BY 4.0.
+
+## Environment
+
+`requirements.txt` lists minimum versions; `requirements-lock.txt` lists the exact versions used for the analyses of the revised manuscript (Python 3.13). Earth Engine scripts need `earthengine-api` and an Earth Engine project of your own.
+
+## Scene extracts
+
+`data/scenes/` holds the clear-sky fixed-point and station extracts used by scripts 22, 23 and 25 (gzip CSV): Jazan, 720 points, 2023 to 2025; Walnut Gulch, 480 points and two station buffers, 2019 to 2026 (rows without B12 removed).

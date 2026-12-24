@@ -1,0 +1,96 @@
+{
+ "walnut_gulch": {
+  "single_date": {
+   "valid_dates": 401,
+   "scan2026": {
+    "n": 363,
+    "r": -0.179,
+    "r_ci": [
+     -0.312,
+     -0.032
+    ],
+    "rmse": 9.961,
+    "ubrmse": 6.686,
+    "bias": 7.384,
+    "winter_residual": -0.123,
+    "winter_residual_ci": [
+     -0.18,
+     -0.067
+    ]
+   },
+   "crn53132": {
+    "n": 325,
+    "r": -0.327,
+    "r_ci": [
+     -0.444,
+     -0.214
+    ],
+    "rmse": 6.013,
+    "ubrmse": 5.075,
+    "bias": 3.224,
+    "winter_residual": -0.006,
+    "winter_residual_ci": [
+     -0.048,
+     0.055
+    ]
+   }
+  },
+  "window_30d": {
+   "valid_dates": 958,
+   "scan2026": {
+    "n": 890,
+    "r": -0.014,
+    "r_ci": [
+     -0.129,
+     0.086
+    ],
+    "rmse": 7.244,
+    "ubrmse": 6.444,
+    "bias": 3.308,
+    "winter_residual": -0.125,
+    "winter_residual_ci": [
+     -0.172,
+     -0.075
+    ]
+   },
+   "crn53132": {
+    "n": 417,
+    "r": -0.134,
+    "r_ci": [
+     -0.251,
+     -0.03
+    ],
+    "rmse": 5.516,
+    "ubrmse": 4.957,
+    "bias": 2.421,
+    "winter_residual": -0.061,
+    "winter_residual_ci": [
+     -0.106,
+     -0.005
+    ]
+   }
+  }
+ },
+ "jazan": {
+  "single_date": {
+   "valid_dates": 304,
+   "dates": 450,
+   "bare_flat": -0.019,
+   "cropland": 0.02,
+   "north_slope": -0.083,
+   "south_slope": 0.024,
+   "sparse_flat": 0.009,
+   "veg_flat": 0.029
+  },
+  "window_30d": {
+   "valid_dates": 450,
+   "dates": 450,
+   "bare_flat": 0.005,
+   "cropland": 0.033,
+   "north_slope": -0.116,
+   "south_slope": -0.073,
+   "sparse_flat": 0.008,
+   "veg_flat": -0.057
+  }
+ }
+}
