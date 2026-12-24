@@ -51,6 +51,7 @@ All rasters use the same grid: WGS 84 / UTM zone 38N (EPSG:32638), 250 m cells, 
 | `scripts/18_round3_exports.py` | Round-3 exports: Level-1C vs Level-2A B12, canopy-water (NDMI) test, local BRDF fit per stratum, Sentinel-1 descending vs ascending → `results/round3/round3_exports.json` |
 | `scripts/19_gee_walnut_gulch.py` | Second test area (Walnut Gulch / upper San Pedro, Arizona): edge samples, monthly NDVI/STR stacks, CHIRPS/SMAP, fixed points and the two ground stations (SCAN 2026, USCRN 53132) |
 | `scripts/20_walnut_gulch_analysis.py` | Walnut Gulch diagnostics: edge tilt, regional winter/August ratios, ground-truth comparison at SCAN 2026 and USCRN 53132, fixed points |
+| `scripts/21_month_specific_dry_edge.py` | Table 8: exact 20 m month-specific dry edge (Earth Engine stage monthdry) against the pooled record |
 
 Numbers 04 and 06 are not used: 04 was never created, and 06 was an earlier Sentinel-1 comparison replaced by script 10.
 

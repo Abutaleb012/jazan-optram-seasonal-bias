@@ -1,0 +1,25 @@
+{
+ "pooled": {
+  "excess_veg": 0.259,
+  "excess_bare": 0.053,
+  "r_smap": 0.567,
+  "peak_aug": 0.483
+ },
+ "month_specific_dry_edge": {
+  "excess_veg": 0.188,
+  "excess_bare": 0.097,
+  "r_smap": 0.578,
+  "delta_r": 0.011,
+  "delta_r_ci": [
+   -0.021,
+   0.042
+  ],
+  "peak_aug": 0.293
+ },
+ "cells": {
+  "veg": 5214,
+  "bare": 73332,
+  "low": 159739
+ },
+ "note": "exact 20 m month-specific dry edge with pooled wet edge (Earth Engine stage monthdry), aggregated to 250 m"
+}
