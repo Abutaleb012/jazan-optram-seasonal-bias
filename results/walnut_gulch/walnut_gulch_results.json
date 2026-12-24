@@ -192,5 +192,92 @@
    "W_season_winter_residual": 0.044,
    "W_season_nonwinter_residual_sd": 0.231
   }
+ },
+ "D_rows_after_dedup": 355016,
+ "D_fixed_points": {
+  "ndvi_class_0": {
+   "points": 120,
+   "B4": -0.194,
+   "B8": -0.181,
+   "B12": -0.191,
+   "B12_toa": -0.196,
+   "excess_pooled": 0.143,
+   "excess_season": -0.142,
+   "sza": [
+    56.737,
+    17.64
+   ]
+  },
+  "ndvi_class_1": {
+   "points": 120,
+   "B4": -0.216,
+   "B8": -0.221,
+   "B12": -0.225,
+   "B12_toa": -0.23,
+   "excess_pooled": 0.355,
+   "excess_season": -0.069,
+   "sza": [
+    56.718,
+    17.676
+   ]
+  },
+  "ndvi_class_2": {
+   "points": 120,
+   "B4": -0.282,
+   "B8": -0.274,
+   "B12": -0.235,
+   "B12_toa": -0.248,
+   "excess_pooled": 0.556,
+   "excess_season": 0.094,
+   "sza": [
+    56.718,
+    17.64
+   ]
+  },
+  "ndvi_class_3": {
+   "points": 120,
+   "B4": -0.164,
+   "B8": -0.392,
+   "B12": -0.069,
+   "B12_toa": -0.069,
+   "excess_pooled": 0.532,
+   "excess_season": 0.132,
+   "sza": [
+    56.718,
+    17.64
+   ]
+  }
+ },
+ "D_station_scenes": {
+  "scan2026": {
+   "scenes": 900,
+   "r_W_pooled": -0.163,
+   "r_W_season": -0.124,
+   "W_winter_residual": 0.118,
+   "W_winter_residual_ci": [
+    0.089,
+    0.142
+   ],
+   "Ws_winter_residual": -0.145,
+   "Ws_winter_residual_ci": [
+    -0.174,
+    -0.114
+   ]
+  },
+  "crn53132": {
+   "scenes": 421,
+   "r_W_pooled": -0.132,
+   "r_W_season": -0.057,
+   "W_winter_residual": 0.32,
+   "W_winter_residual_ci": [
+    0.255,
+    0.375
+   ],
+   "Ws_winter_residual": 0.065,
+   "Ws_winter_residual_ci": [
+    0.002,
+    0.131
+   ]
+  }
  }
 }

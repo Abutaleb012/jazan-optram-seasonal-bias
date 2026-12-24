@@ -153,7 +153,11 @@ print("C", json.dumps(C, indent=1))
 # ================================================================== D fixed points and per-scene station comparison
 pf = next(iter(glob.glob(str(G / "wg_scene_points_*.csv"))), None)
 if pf:
-    df = pd.read_csv(pf)
+    df = pd.read_csv(pf).dropna(subset=["B12"])
+    # a point covered by two overlapping tiles on one date appears twice: average those rows
+    num = ["sza", "saa", "vza12", "vaa12", "B4", "B8", "B8A", "B11", "B12", "B12_toa", "cs_cdf", "ndvi_med"]
+    df = df.groupby(["pid", "date"]).agg({**{c: "mean" for c in num}, "stratum": "first"}).reset_index()
+    RES["D_rows_after_dedup"] = int(len(df))
     df = df[(df.cs_cdf >= 0.60) & df.B12.between(0.01, 1) & (df.B8 > 0.01) & (df.B4 > 0.005)].copy()
     df["ndvi"] = (df.B8 - df.B4) / (df.B8 + df.B4); df["str"] = (1 - df.B12) ** 2 / (2 * df.B12)
     df["month"] = pd.to_datetime(df.date).dt.month
