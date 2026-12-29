@@ -1,5 +1,8 @@
 # Seasonal bias in the optical trapezoid model (OPTRAM) over drylands: Jazan, Saudi Arabia
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735716.svg)](https://doi.org/10.5281/zenodo.25735716)
+
+
 Code, parameters and derived products for the paper:
 
 > Abutaleb, A. (2026). *Pooled OPTRAM edges are not seasonally stable in two drylands: Sentinel-2 evidence from Jazan, Saudi Arabia, and Walnut Gulch, Arizona.* Manuscript under review.

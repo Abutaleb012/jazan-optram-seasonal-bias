@@ -7,6 +7,7 @@ authors:
     affiliation: "College of Computer Science and Information Systems, Jazan University"
     email: abutaleb@jazanu.edu.sa
 version: 5.0.0
+doi: 10.5281/zenodo.25735716
 date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/Abutaleb012/jazan-optram-seasonal-bias"
