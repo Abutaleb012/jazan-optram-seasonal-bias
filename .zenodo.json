@@ -4,7 +4,7 @@
   "version": "5.0",
   "description": "Google Earth Engine and Python code (scripts 01 to 27), trapezoid edge samples and parameters, fixed-point and station scene extracts, Walnut Gulch ground soil-moisture series (SCAN 2026, USCRN 53132), provenance records and result files for a study of the seasonal stability of pooled optical trapezoid model (OPTRAM) edges, using Sentinel-2 data from January 2019 to November 2026 over Jazan, Saudi Arabia, and Walnut Gulch, Arizona. OPTRAM values are relative, uncalibrated wetness, not volumetric soil moisture.",
   "creators": [
-    {"name": "Abutaleb, Ali", "affiliation": "College of Computer Science and Information Systems, Jazan University"}
+    {"name": "Abutaleb, Ali", "affiliation": "George Mason University"}
   ],
   "license": "MIT",
   "keywords": ["optical trapezoid model", "OPTRAM", "trapezoid edges", "soil moisture", "Sentinel-2", "Sentinel-1", "drylands", "Saudi Arabia", "Walnut Gulch", "Google Earth Engine"]
