@@ -456,6 +456,7 @@ function setUrl(ov, url) { const old = ov._url; ov.setUrl(url); if (old && old.s
 let seq = 0, loadTimer = null;
 async function redraw() {
   const my = ++seq;
+  if (lastHoverEv && $("readout").style.display === "block") hover(lastHoverEv);  // keep the hover readout in step with the layer and month
   clearTimeout(loadTimer); loadTimer = setTimeout(() => { if (my === seq) $("loading").style.display = "block"; }, 250);
   try {
     const b = L.latLngBounds(META().latlng_bounds); overlay.setBounds(b); overlayB.setBounds(b);
@@ -742,9 +743,10 @@ function stationPopup(st) {
   h += `<div class="where" style="margin:10px 0 0">Winter and August change from May–June. The overstatement is W beyond what same-day soil moisture predicts in December–January.</div></div>`;
   return h;
 }
-let hoverEv = null;
+let hoverEv = null, lastHoverEv = null;
 function hover(e) {
   if (popupOpen || narrow()) return;
+  lastHoverEv = e;
   const queued = hoverEv; hoverEv = e; if (queued) return;
   requestAnimationFrame(async () => {
     const ev = hoverEv; hoverEv = null;
