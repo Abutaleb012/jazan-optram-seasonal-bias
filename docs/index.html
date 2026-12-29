@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seasonal bias in OPTRAM wetness, Jazan: interactive atlas</title>
-<meta name="description" content="Interactive atlas of 250 m Sentinel-2 OPTRAM wetness for Jazan, Saudi Arabia, 2019 to 2026: the winter bias, the evidence that it is not soil water, and the products that hold up. Companion to Abutaleb (2026).">
+<title>Pooled OPTRAM edges in two drylands: interactive atlas</title>
+<meta name="description" content="Interactive atlas of Sentinel-2 OPTRAM wetness for Jazan, Saudi Arabia, and Walnut Gulch, Arizona, 2019 to 2026: why one pooled trapezoid overstates winter wetness in drylands. Companion to Abutaleb (2026).">
 <meta name="theme-color" content="#0f1e26">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --basalt: #0f1e26;
@@ -19,6 +19,7 @@
     --haze: #98aab0;
     --dune: #d4ad68;
     --sea: #6dcbc8;
+    --mesa: #d9825b;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
     --sheet-h: 0px;
@@ -26,6 +27,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--basalt); color: var(--sabkha); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
   button { font: inherit; color: inherit; }
+  a { color: var(--sea); }
   :focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
   #map { position: fixed; inset: 0; background: #142630; }
   .leaflet-container { font-family: var(--sans); background: #142630; }
@@ -33,13 +35,19 @@
   .glass { background: var(--basalt-glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 34px rgba(4, 12, 16, 0.42); }
 
   /* panel */
-  #panel { position: fixed; top: 16px; left: 16px; bottom: 16px; width: 384px; z-index: 900; display: flex; flex-direction: column; overflow: hidden; }
+  #panel { position: fixed; top: 16px; left: 16px; bottom: 16px; width: 396px; z-index: 900; display: flex; flex-direction: column; overflow: hidden; }
   #panel header { padding: 20px 22px 0; }
   .brand { display: flex; gap: 12px; align-items: flex-start; }
-  .brand svg { flex: none; margin-top: 4px; }
-  #panel h1 { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+  .brand svg { flex: none; margin-top: 3px; }
+  #panel h1 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.14; letter-spacing: -0.01em; margin: 0; }
   .byline { color: var(--haze); font-size: 12.5px; line-height: 1.45; margin: 8px 0 0; }
-  .tabs { display: flex; margin: 18px 0 0; border-bottom: 1px solid var(--line); }
+  .sites { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 0 0; }
+  .site { text-align: left; border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 8px 11px 9px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .site b { display: block; font-size: 13.5px; font-weight: 600; }
+  .site span { display: block; font-size: 11.5px; color: var(--haze); margin-top: 1px; }
+  .site[aria-pressed=true] { border-color: var(--dune); background: rgba(212,173,104,0.12); }
+  .site[data-site=wg][aria-pressed=true] { border-color: var(--mesa); background: rgba(217,130,91,0.13); }
+  .tabs { display: flex; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
   .tabs button { background: none; border: 0; padding: 9px 2px 10px; margin-right: 20px; color: var(--haze); font-weight: 600; font-size: 13.5px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .tabs button[aria-selected=true] { color: var(--sabkha); border-color: var(--dune); }
   #sheetToggle { display: none; }
@@ -47,17 +55,27 @@
   .pane[hidden] { display: none; }
 
   /* tour */
-  .step-count { color: var(--dune); font-size: 12.5px; font-weight: 600; }
+  .step-count { color: var(--dune); font-size: 12.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .step-count .where-tag { font-weight: 600; color: var(--basalt); background: var(--dune); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+  .step-count .where-tag.wg { background: var(--mesa); }
   #stepTitle { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.12; margin: 6px 0 12px; letter-spacing: -0.01em; }
   #stepBody { font-family: var(--serif); font-size: 16.5px; line-height: 1.6; color: #ddd6c6; }
   #stepBody p { margin: 0 0 12px; }
   #stepBody strong { color: var(--sabkha); font-weight: 600; }
   #stepBody .num { white-space: nowrap; }
+  #stepBody ol { margin: 0 0 12px; padding-left: 20px; }
+  #stepBody li { margin: 0 0 6px; }
   .hint { font-family: var(--sans); font-size: 12.5px; color: var(--haze); line-height: 1.5; border-left: 2px solid var(--sea); padding-left: 10px; margin-top: 14px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; font-family: var(--sans); }
+  .fact { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px 10px; }
+  .fact b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.1; color: var(--sabkha); }
+  .fact span { display: block; font-size: 11.5px; color: var(--haze); margin-top: 3px; line-height: 1.35; }
   .tour-nav { display: flex; align-items: center; gap: 10px; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
   .dots { display: flex; gap: 6px; flex: 1; justify-content: center; }
   .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; background: rgba(236,230,216,0.22); cursor: pointer; transition: width 0.25s; }
+  .dots button.wg { background: rgba(217,130,91,0.38); }
   .dots button[aria-current=step] { background: var(--dune); width: 22px; }
+  .dots button.wg[aria-current=step] { background: var(--mesa); }
   .navbtn { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-weight: 600; font-size: 13px; }
   .navbtn.primary { background: var(--dune); color: #1b1408; border-color: var(--dune); }
   .navbtn:disabled { opacity: 0.35; cursor: default; }
@@ -77,8 +95,22 @@
   .opt input[type=range] { flex: 1; accent-color: var(--dune); }
   .opt .val { color: var(--haze); min-width: 36px; text-align: right; }
   .layer-desc { font-family: var(--serif); font-size: 15px; line-height: 1.55; color: #d6cfbf; margin: 0 0 14px; }
+  .note { font-size: 12.5px; color: var(--haze); line-height: 1.5; margin: -2px 0 6px 24px; }
+
+  /* about */
+  #paneAbout h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.18; margin: 0 0 6px; }
+  #paneAbout .status { font-size: 12px; color: var(--haze); margin: 0 0 14px; }
+  #paneAbout p { font-family: var(--serif); font-size: 15.5px; line-height: 1.58; color: #ddd6c6; margin: 0 0 12px; }
+  #paneAbout h3 { font-size: 12.5px; font-weight: 600; color: var(--dune); margin: 18px 0 8px; }
+  #paneAbout ol { margin: 0 0 6px; padding-left: 20px; font-family: var(--serif); font-size: 15px; line-height: 1.5; color: #ddd6c6; }
+  #paneAbout li { margin-bottom: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 4px; }
+  .links a, .links button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; color: var(--sabkha); text-decoration: none; background: transparent; cursor: pointer; }
+  .links a:hover, .links button:hover { border-color: var(--sea); }
+  .cite { font-size: 12px; line-height: 1.5; color: var(--haze); border-left: 2px solid var(--line); padding-left: 10px; margin-top: 10px; }
+
   #panel footer { padding: 12px 22px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--haze); line-height: 1.5; }
-  #panel footer a { color: var(--sea); text-decoration: none; }
+  #panel footer a { text-decoration: none; }
   #panel footer a:hover { text-decoration: underline; }
 
   /* right stack */
@@ -88,7 +120,7 @@
   .seg button[aria-pressed=true] { background: var(--sabkha); color: var(--basalt); }
   #legendBox { width: 100%; padding: 13px 15px 14px; }
   #lgTitle { font-weight: 600; font-size: 13.5px; line-height: 1.3; }
-  #lgSub { color: var(--haze); font-size: 12px; margin-top: 2px; }
+  #lgSub { color: var(--haze); font-size: 12px; margin-top: 2px; line-height: 1.4; }
   #legend canvas { width: 100%; height: 10px; border-radius: 5px; display: block; margin-top: 11px; }
   .ticks, .ends { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 5px; }
   .ticks { color: var(--haze); }
@@ -96,17 +128,17 @@
   .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px 4px; margin-top: 10px; font-size: 11.5px; color: var(--haze); }
   .swatches span { display: flex; align-items: center; gap: 5px; }
   .swatches i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
-  .swatches.list { grid-template-columns: 1fr; }
+  .lg-station { display: none; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #d9d2c3; }
+  .lg-station i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--mesa); background: #fff; flex: none; }
   #sigWrap { margin-top: 10px; font-size: 12.5px; display: none; align-items: center; gap: 8px; color: #d9d2c3; }
   #sigWrap input { accent-color: var(--dune); }
-  .leaflet-top.leaflet-right { top: auto; bottom: 30px; }
   .leaflet-bar { border: 1px solid var(--line) !important; box-shadow: 0 6px 18px rgba(4,12,16,0.35) !important; border-radius: 10px !important; overflow: hidden; }
   .leaflet-bar a { background: var(--basalt-glass) !important; color: var(--sabkha) !important; border-bottom-color: var(--line) !important; }
   .leaflet-control-attribution { background: rgba(15,30,38,0.72) !important; color: var(--haze) !important; font-size: 10.5px; }
   .leaflet-control-attribution a { color: var(--sea) !important; }
 
-  /* the season ribbon */
-  #ribbonWrap { position: fixed; left: 416px; right: 72px; bottom: 26px; z-index: 800; display: flex; justify-content: center; pointer-events: none; }
+  /* season ribbon */
+  #ribbonWrap { position: fixed; left: 428px; right: 72px; bottom: 26px; z-index: 800; display: flex; justify-content: center; pointer-events: none; }
   #ribbon { pointer-events: auto; width: min(660px, 100%); padding: 12px 16px 10px; display: none; gap: 14px; align-items: stretch; }
   #ribbon.on { display: flex; }
   #play { flex: none; width: 42px; height: 42px; align-self: center; border-radius: 50%; border: 1px solid var(--dune); background: transparent; color: var(--dune); cursor: pointer; display: grid; place-items: center; }
@@ -114,14 +146,24 @@
   #ribbonSvg { width: 100%; display: block; cursor: pointer; }
   .rib-key { display: flex; gap: 14px; font-size: 11.5px; color: var(--haze); margin-top: 2px; flex-wrap: wrap; }
   .rib-key i { display: inline-block; width: 14px; height: 2.5px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .rib-key i.dash { background: repeating-linear-gradient(90deg, var(--haze) 0 4px, transparent 4px 7px) !important; }
 
-  #readout { position: fixed; top: 18px; left: calc(50% + 100px); transform: translateX(-50%); z-index: 850; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; pointer-events: none; white-space: pre; display: none; }
-  #loading { position: fixed; top: 60px; left: calc(50% + 100px); transform: translateX(-50%); z-index: 850; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; color: var(--haze); display: none; }
+  #readout { position: fixed; top: 18px; left: calc(50% + 106px); transform: translateX(-50%); z-index: 850; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; pointer-events: none; white-space: pre; display: none; }
+  #loading { position: fixed; top: 60px; left: calc(50% + 106px); transform: translateX(-50%); z-index: 850; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; color: var(--haze); display: none; }
 
   #swipe { position: fixed; top: 0; bottom: 0; width: 0; z-index: 700; display: none; }
   #swipe .bar { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--sabkha); box-shadow: 0 0 10px rgba(0,0,0,0.5); }
   #swipe .knob { position: absolute; top: 50%; left: -20px; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--sabkha); color: var(--basalt); box-shadow: 0 2px 10px rgba(0,0,0,0.45); cursor: ew-resize; display: grid; place-items: center; touch-action: none; border: 0; }
   .swipe-tag { position: fixed; bottom: 30px; z-index: 710; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: none; pointer-events: none; white-space: nowrap; }
+
+  /* map markers */
+  .site-pin { display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: auto; cursor: pointer; }
+  .site-pin i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--basalt); flex: none; box-shadow: 0 0 0 2px currentColor; background: currentColor; }
+  .site-pin span { font-family: var(--serif); font-size: 17px; color: var(--sabkha); text-shadow: 0 1px 6px rgba(0,0,0,0.85); }
+  .site-pin small { display: block; font-family: var(--sans); font-size: 11px; color: var(--haze); }
+  .station { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--mesa); box-shadow: 0 0 0 3px rgba(15,30,38,0.7), 0 4px 12px rgba(0,0,0,0.5); display: grid; place-items: center; }
+  .station::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mesa); }
+  .station-label { font-size: 12px; font-weight: 600; color: var(--sabkha); text-shadow: 0 1px 5px rgba(0,0,0,0.9); white-space: nowrap; }
 
   /* popup */
   .leaflet-popup-content-wrapper { background: var(--basalt-glass); color: var(--sabkha); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(4,12,16,0.5); }
@@ -135,10 +177,12 @@
   .pop td:last-child { text-align: right; font-weight: 600; padding-left: 12px; white-space: nowrap; }
   .pop tr.gh td { color: var(--dune); font-size: 11.5px; font-weight: 600; padding-top: 10px; border: 0; text-align: left; }
   .pop .nodata { color: var(--haze); font-weight: 400; }
+  .pop .key { display: flex; gap: 12px; font-size: 11px; color: var(--haze); margin: 2px 0 8px; flex-wrap: wrap; }
+  .pop .key i { display: inline-block; width: 12px; height: 2.5px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
   .leaflet-tooltip { background: var(--basalt); color: var(--sabkha); border: 1px solid var(--line); box-shadow: none; font-family: var(--sans); }
   .leaflet-tooltip:before { display: none; }
+  .leaflet-tooltip.plain { background: transparent; border: 0; padding: 0; }
 
-  /* one opening moment: the panel settles and the trapezoid draws itself */
   @media (prefers-reduced-motion: no-preference) {
     #panel { animation: settle 0.9s cubic-bezier(.2,.7,.2,1) both; }
     .trap-path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.6s 0.3s ease forwards; }
@@ -147,9 +191,9 @@
   }
   @media (max-width: 1180px) { #rightStack { width: 260px; } }
   @media (max-width: 820px) {
-    #panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 56vh; border-radius: 16px; }
+    #panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 58vh; border-radius: 16px; }
     #panel.collapsed { height: auto; }
-    #panel.collapsed .tabs, #panel.collapsed .pane, #panel.collapsed .tour-nav, #panel.collapsed footer, #panel.collapsed .byline { display: none !important; }
+    #panel.collapsed .tabs, #panel.collapsed .pane, #panel.collapsed .tour-nav, #panel.collapsed footer, #panel.collapsed .byline, #panel.collapsed .sites { display: none !important; }
     #panel header { padding: 14px 16px 0; }
     #panel.collapsed header { padding-bottom: 14px; }
     #panel h1 { font-size: 19px; }
@@ -168,11 +212,12 @@
     .rib-key span:last-child { display: none; }
     #ribbonSvg { height: 52px; }
     .swipe-tag { bottom: calc(var(--sheet-h) + 16px); font-size: 11.5px; }
+    #readout, #loading { left: 50%; }
   }
 </style>
 </head>
 <body>
-<div id="map" role="application" aria-label="Map of Jazan wetness products"></div>
+<div id="map" role="application" aria-label="Map of OPTRAM wetness products for Jazan and Walnut Gulch"></div>
 
 <aside id="panel" class="glass" aria-label="Atlas controls">
   <header>
@@ -180,15 +225,20 @@
       <!-- the OPTRAM trapezoid in NDVI and STR space: dry edge below, wet edge above -->
       <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
         <path class="trap-path" d="M3 30 L35 30 L35 4 L3 22 Z" fill="none" stroke="#d4ad68" stroke-width="2" stroke-linejoin="round"/>
-        <circle cx="12" cy="24" r="1.6" fill="#6dcbc8"/><circle cx="19" cy="21" r="1.6" fill="#6dcbc8"/><circle cx="26" cy="14" r="1.6" fill="#6dcbc8"/><circle cx="29" cy="24" r="1.6" fill="#6dcbc8"/>
+        <circle cx="12" cy="24" r="1.6" fill="#6dcbc8"/><circle cx="19" cy="21" r="1.6" fill="#6dcbc8"/><circle cx="26" cy="14" r="1.6" fill="#6dcbc8"/><circle cx="29" cy="24" r="1.6" fill="#d9825b"/>
       </svg>
-      <h1>Seasonal bias in OPTRAM wetness, Jazan</h1>
+      <h1>One trapezoid, two drylands, a wetness that peaks in winter</h1>
       <button id="sheetToggle" aria-expanded="true">Hide</button>
     </div>
-    <p class="byline">95 months of Sentinel-2 at 250 m, January 2019 to November 2026. An interactive companion to Abutaleb (2026), under review.</p>
+    <p class="byline">Sentinel-2 OPTRAM wetness, January 2019 to November 2026. Interactive companion to Abutaleb (2026), under review.</p>
+    <div class="sites" role="group" aria-label="Study site">
+      <button class="site" data-site="jazan" aria-pressed="true"><b>Jazan, Saudi Arabia</b><span>17° N, 250 m, no ground data</span></button>
+      <button class="site" data-site="wg" aria-pressed="false"><b>Walnut Gulch, Arizona</b><span>32° N, 100 m, two soil stations</span></button>
+    </div>
     <div class="tabs" role="tablist">
       <button role="tab" id="tabTour" aria-selected="true" aria-controls="paneTour">Guided tour</button>
-      <button role="tab" id="tabLayers" aria-selected="false" aria-controls="paneLayers">All layers</button>
+      <button role="tab" id="tabLayers" aria-selected="false" aria-controls="paneLayers">Layers</button>
+      <button role="tab" id="tabAbout" aria-selected="false" aria-controls="paneAbout">The paper</button>
     </div>
   </header>
 
@@ -205,20 +255,47 @@
 
   <section class="pane" id="paneLayers" role="tabpanel" aria-labelledby="tabLayers" hidden>
     <p class="layer-desc" id="layerDesc"></p>
-    <button class="compare" id="compareBtn" aria-pressed="false">Compare pooled and season-specific winter excess</button>
+    <button class="compare" id="compareBtn" aria-pressed="false"></button>
     <div id="layers"></div>
     <div class="opts">
       <label class="opt"><input type="checkbox" id="lowSlope" checked>Low-slope cells only (8° or less), as in the paper</label>
-      <p class="layer-desc" style="font-size:13.5px;margin:-2px 0 6px 24px;color:var(--haze)">OPTRAM is unreliable on steep ground, where slope and sun angle change band 12. The wetness products cover low-slope cells only; NDVI and the pooled winter excess also cover the mountains.</p>
-      <label class="opt"><input type="checkbox" id="showPts">The 720 control points</label>
+      <p class="note">On steep ground, slope and sun angle change band 12 and the terrain correction is approximate, so the statistics use low-slope cells.</p>
+      <label class="opt" id="ptsWrap"><input type="checkbox" id="showPts">The 720 fixed points (Jazan)</label>
       <label class="opt"><input type="checkbox" id="showAoi" checked>Study-area outline</label>
       <label class="opt">Opacity <input type="range" id="opacity" min="0" max="100" value="88"><span class="val" id="opVal">88%</span></label>
     </div>
   </section>
 
+  <section class="pane" id="paneAbout" role="tabpanel" aria-labelledby="tabAbout" hidden>
+    <h2>Pooled OPTRAM edges are not seasonally stable in two drylands</h2>
+    <p class="status">Ali Abutaleb, PhD, Jazan University. Under review, 2026.</p>
+    <p>The optical trapezoid model (OPTRAM) turns Sentinel-2 shortwave infrared and NDVI into a relative wetness, W, between a dry and a wet edge. Many studies fit one pooled pair of edges to all dates. In Jazan and at Walnut Gulch the dry edge rose in every winter. Pooled edges then made winter look wetter than independent records or ground stations allow.</p>
+    <div class="facts">
+      <div class="fact"><b>0.12 and 0.56</b><span>Winter rise of the dry edge at NDVI 0.40, Jazan and Walnut Gulch</span></div>
+      <div class="fact"><b>0.26</b><span>Winter excess of W over vegetated low-slope land in Jazan</span></div>
+      <div class="fact"><b>≤ 0.22</b><span>Sentinel-1 winter rise as a share of its August rise in Jazan</span></div>
+      <div class="fact"><b>0.40, 0.46</b><span>Winter overstatement of W at the two Walnut Gulch stations</span></div>
+    </div>
+    <h3>Checks for dryland OPTRAM records</h3>
+    <ol>
+      <li>Plot the edges over the NDVI range you map, and confirm the wet edge stays above the dry edge.</li>
+      <li>Fit edges for the low-sun season and the rest of the year, and compare them.</li>
+      <li>Do not read the seasonal cycle of fixed-edge W as soil water without independent records.</li>
+      <li>For time series, use departures from each calendar month's mean.</li>
+      <li>Season-specific, monthly or per-scene edges remove the excess by construction, including real wetting. They are not a validated correction.</li>
+      <li>On steep terrain, compare Level-1C with Level-2A reflectance.</li>
+    </ol>
+    <h3>Code, data and citation</h3>
+    <div class="links">
+      <a href="https://doi.org/10.5281/zenodo.25735716">Zenodo, DOI 10.5281/zenodo.25735716</a>
+      <a href="https://github.com/Abutaleb012/jazan-optram-seasonal-bias">GitHub repository</a>
+      <button id="copyCite">Copy citation</button>
+    </div>
+    <div class="cite" id="citeText">Abutaleb, A. (2026). Pooled OPTRAM edges are not seasonally stable in two drylands: code and data (v5.0). Zenodo. https://doi.org/10.5281/zenodo.25735716</div>
+  </section>
+
   <footer>
-    Click any cell for its values and wetness cycle. Code and data on <a href="https://github.com/Abutaleb012/jazan-optram-seasonal-bias">GitHub</a>.<br>
-    Ali Abutaleb, PhD, Jazan University. Contains modified Copernicus Sentinel data (2019 to 2026), CHIRPS, SMAP L4 and Copernicus DEM.
+    Click a cell for its values; at Walnut Gulch, click a station. Data: Copernicus Sentinel-1 and Sentinel-2 (modified), CHIRPS, SMAP L4, ERA5-Land, Copernicus DEM, NRCS SCAN and NOAA USCRN.
   </footer>
 </aside>
 
@@ -230,6 +307,7 @@
     <div id="lgTitle"></div>
     <div id="lgSub"></div>
     <div id="legend"></div>
+    <div class="lg-station" id="lgStation"><i></i>Ground soil-moisture station (click)</div>
     <label id="sigWrap"><input type="checkbox" id="sigOnly">Only cells significant after FDR control</label>
   </div>
 </div>
@@ -241,7 +319,7 @@
     </button>
     <div style="flex:1;min-width:0">
       <svg id="ribbonSvg" viewBox="0 0 560 66" preserveAspectRatio="none" height="66" role="slider" tabindex="0" aria-label="Month" aria-valuemin="1" aria-valuemax="12"></svg>
-      <div class="rib-key"><span><i style="background:var(--sea)"></i>All low-slope cells</span><span><i style="background:var(--dune)"></i>Vegetated, NDVI 0.30 or more</span><span style="margin-left:auto">Regional median wetness</span></div>
+      <div class="rib-key" id="ribKey"></div>
     </div>
   </div>
 </div>
@@ -250,7 +328,7 @@
 <div id="loading" class="glass">Loading layer</div>
 <div id="swipe"><div class="bar"></div><button class="knob" aria-label="Move the comparison divider">
   <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M6 1 L1 6 L6 11 M12 1 L17 6 L12 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="swipe-tag glass" id="tagL">Pooled trapezoid</div>
+<div class="swipe-tag glass" id="tagL">Pooled edges</div>
 <div class="swipe-tag glass" id="tagR">Season-specific edges</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -261,54 +339,75 @@ const MONTH_NAMES = ["January","February","March","April","May","June","July","A
 const MONTH_COLORS = ["#2c6fb5","#4b9bcc","#6fbf8f","#a6d36a","#e7cf4f","#fdae61","#f46d43","#d73027","#a50026","#8c510a","#7b4bb0","#3b4ba8"];
 const STRATA = { bare_flat: ["Bare flat", "#e0b04a"], sparse_flat: ["Sparse flat", "#c9d36a"], veg_flat: ["Vegetated flat", "#38b062"],
                  cropland: ["Cropland", "#a56be0"], south_slope: ["South-facing slope", "#ec5b43"], north_slope: ["North-facing slope", "#4f93ef"] };
-const END_LABELS = {
-  winter_excess_pooled: ["Drier in winter", "Wetter in winter"], winter_excess_seasonal: ["Drier in winter", "Wetter in winter"],
-  trend: ["Drying", "Wetting"], rain_r: ["Negative", "Positive"],
-  optram_mean: ["Dry edge", "Wet edge"], climatology: ["Dry edge", "Wet edge"], dry_season_baseline: ["Dry edge", "Wet edge"]
-};
 const LOW_SLOPE_DEG = 8;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PLAIN = { center: [17.02, 42.74], zoom: 10 };
+const NOMASK = new Set(["elevation", "slope"]);
+
+/* each site: data folder, comparison pair, ribbon and layer labels */
+const SITES = {
+  jazan: { name: "Jazan", dir: "data/", color: "#d4ad68", label: [17.0, 42.4], plain: { center: [17.02, 42.74], zoom: 10 },
+    pair: ["winter_excess_pooled", "winter_excess_seasonal"], pairLabel: "Compare pooled and season-specific winter excess",
+    excess: "winter_excess_pooled", tags: ["Pooled edges", "Season-specific edges"],
+    ends: { winter_excess_pooled: ["Drier in winter", "Wetter in winter"], winter_excess_seasonal: ["Drier in winter", "Wetter in winter"], trend: ["Drying", "Wetting"], rain_r: ["Negative", "Positive"], optram_mean: ["Dry edge", "Wet edge"], climatology: ["Dry edge", "Wet edge"], dry_season_baseline: ["Dry edge", "Wet edge"] },
+    climSub: "Monthly mean W, pooled linear edges, 2019 to 2026" },
+  wg: { name: "Walnut Gulch", dir: "data/wg/", color: "#d9825b", label: [31.72, -110.2], plain: { center: [31.70, -110.18], zoom: 10.5 },
+    pair: ["winter_excess", "winter_excess_season"], pairLabel: "Compare pooled and season-specific winter excess",
+    excess: "winter_excess", tags: ["Pooled exponential edges", "Season-specific edges"],
+    ends: { winter_excess: ["Drier in winter", "Wetter in winter"], winter_excess_season: ["Drier in winter", "Wetter in winter"], august_change: ["Drier in August", "Wetter in August"], climatology: ["Dry edge", "Wet edge"] },
+    climSub: "Monthly mean W, local exponential edges, 2019 to 2026" }
+};
 
 const STEPS = [
-  { title: "A wetness map that peaks in the wrong season",
-    body: `<p>Jazan's rain comes in summer, so surface wetness should peak around <strong>August</strong>. Built from Sentinel-2 with one pooled optical trapezoid, the OPTRAM record does peak then over much of the plain.</p>
-           <p>Over vegetated land it peaks again in <strong>December and January</strong>, when little rain falls. This tour shows where that winter signal sits, why it is not soil water, and which results survive it.</p>`,
-    hint: "Use Next, or the arrow keys, to move through the steps.", layer: "winter_excess_pooled", view: "fit" },
-  { title: "The seasonal cycle",
-    body: `<p>The ribbon below plays the months. Across all low-slope cells the regional median rises with the August rains.</p>
-           <p>The gold line is the vegetated cells, with record-mean NDVI of 0.30 or more. It is highest in <strong>December</strong>, at <span class="num">0.63</span>, well above its August value of <span class="num">0.44</span>.</p>`,
+  { site: "jazan", title: "Does one trapezoid fit every season?",
+    body: `<p>OPTRAM reads surface wetness from Sentinel-2: shortwave infrared against NDVI, between a <strong>dry edge</strong> and a <strong>wet edge</strong>. Many studies fit one pooled pair of edges to every date, so the record stays comparable through time.</p>
+           <p>That only works if the edges stay put. This tour tests them in two drylands. In <strong>Jazan</strong>, on the Red Sea coast of Saudi Arabia, the rain falls in summer and winter is dry. At <strong>Walnut Gulch</strong> in Arizona, two stations measure the soil itself.</p>`,
+    hint: "Use Next, or the arrow keys. You can switch sites at any time above.", layer: "winter_excess_pooled", view: "fit" },
+  { site: "jazan", title: "A wetness that peaks in winter",
+    body: `<p>The ribbon plays the months. Across low-slope Jazan, W rises with the August rains.</p>
+           <p>Over vegetated land (NDVI of 0.30 or more, gold line) it peaks in <strong>December</strong>, at <span class="num">0.63</span>, well above its August value of <span class="num">0.44</span>, although December brings almost no rain.</p>`,
     hint: "Click a month in the ribbon to stop on it.", layer: "climatology", month: 1, play: true, view: "fit" },
-  { title: "Where the winter excess sits",
-    body: `<p>This layer is December–January wetness minus May–June wetness, with the pooled trapezoid. Blue means wetter in winter.</p>
-           <p>The excess grows with greenness: from about <span class="num">0.05</span> on bare ground (NDVI below 0.10) to <span class="num">0.33</span> where NDVI exceeds 0.50.</p>`,
-    hint: "Click a cell to see its 12-month cycle.", layer: "winter_excess_pooled", view: PLAIN },
-  { title: "It follows the vegetation",
-    body: `<p>Compare this NDVI map with the previous step: the pattern of the excess tracks the green fields and wadi vegetation.</p>
-           <p>Cells with record-mean NDVI of 0.30 or more carry a <strong>winter caution flag</strong> in the data products. Their winter values should not be read as soil wetness.</p>`,
-    layer: "ndvi_mean", view: PLAIN },
-  { title: "Not soil water",
-    body: `<p>If the winter excess were water, radar and land-surface models would see it. They don't. Over vegetated cells, Sentinel-1 VV backscatter rises about <span class="num">0.1–0.2 dB</span> in winter, against <span class="num">0.5–0.9 dB</span> in August. SMAP L4 and ERA5-Land put the winter change at about one-seventh of the August rise; OPTRAM puts it at <span class="num">1.6–2.9 times</span> the August rise.</p>
-           <p>The cause is optical. Sentinel-2 band 12 darkens in winter, by <span class="num">29%</span> over vegetated flats against <span class="num">7%</span> on bare flats, and the non-linear STR transform amplifies that darkening.</p>`,
-    layer: "winter_excess_pooled", view: PLAIN },
-  { title: "Correcting the edges",
-    body: `<p>Drag the divider. Left: one pooled trapezoid. Right: separate winter and non-winter trapezoids.</p>
-           <p>Season-specific edges shrink the excess over vegetation, to about <span class="num">0.08</span> where NDVI is 0.30 or more, but push bare ground negative and add jumps at the season boundaries. No single correction is clean, so the paper reports only the results that hold across all of them.</p>`,
-    compare: true, view: PLAIN },
-  { title: "What holds up",
-    body: `<p>Some results are robust to every correction variant. Land that is wet at least 6 months a year covers <strong>19–22%</strong> of the low-slope area, about <span class="num">1,900–2,240 km²</span>.</p>
-           <p>The August peak holds in <span class="num">48–71%</span> of low-slope cells. Open <em>All layers</em> to explore every product.</p>`,
-    layer: "wet_months", view: "fit" }
+  { site: "jazan", title: "The winter excess follows the green",
+    body: `<p>This layer is W in December–January minus W in May–June, two equally dry periods. Blue means wetter in winter.</p>
+           <p>The excess is <span class="num">0.05</span> on bare low-slope ground and <span class="num">0.26</span> over vegetated land. It was positive in all seven winters. Behind it, the <strong>dry edge rose every winter</strong>, by <span class="num">0.12</span> at NDVI 0.40.</p>`,
+    hint: "Click a cell to see its 12-month cycle.", layer: "winter_excess_pooled", view: SITES.jazan.plain },
+  { site: "jazan", title: "Independent records show no winter rise",
+    body: `<p>If the excess were water, other records would see it. Over vegetated land, Sentinel-1 radar rose in winter by <span class="num">0.15–0.22</span> of its August rise. SMAP and ERA5-Land gave about <span class="num">0.14</span>. OPTRAM gave <span class="num">1.6–2.9 times</span> its August rise.</p>
+           <p>The map shows the month of peak W. Purple and dark blue cells peak in December or January, red ones in August. These are coarse records, about 9 km for SMAP, so they cannot rule out irrigation or shallow groundwater in single fields. They show only that no matching winter signal exists in the data available.</p>`,
+    layer: "peak_month", view: "fit" },
+  { site: "jazan", title: "What changes in winter is the light",
+    body: `<p>At 720 fixed points, band 12 darkened in winter by <span class="num">29%</span> on vegetated flats and <span class="num">7%</span> on bare flats. Near-infrared fell by only <span class="num">11%</span>, as sun geometry predicts. The darkening was the same before atmospheric correction, and autumn months were darker than spring months at the same sun angle.</p>
+           <p>The pattern fits a mix of <strong>lower sun</strong> and <strong>vegetation that stays optically wet after the rains</strong>. It does not single out leaf water as the cause.</p>`,
+    hint: "Tick “The 720 fixed points” in Layers to see where they are.", layer: "ndvi_mean", view: SITES.jazan.plain },
+  { site: "jazan", title: "Refitting the edges is not a cure",
+    body: `<p>Drag the divider. Left: one pooled pair of edges. Right: separate winter and non-winter edges.</p>
+           <p>Season-specific edges shrink the vegetated excess to about <span class="num">0.08</span>, but drive bare ground negative and add jumps between seasons. They remove the seasonal difference <strong>by construction</strong>, real wetting included, so their success proves nothing about the cause.</p>`,
+    compare: true, view: SITES.jazan.plain },
+  { site: "wg", title: "Across the world, with ground truth",
+    body: `<p>Walnut Gulch lies at 32° N, where the winter sun is lower. It also rains here in winter, so the soil really is wet then. At both stations, 5 cm soil moisture rose about as much in winter as in August.</p>
+           <p>The ribbon compares the seasonal shapes: <strong>W</strong> peaks in January, while the <strong>ground</strong> has two peaks, January and August. W simply follows the sun.</p>`,
+    hint: "The lines are scaled from their lowest to their highest month, to compare shapes.", layer: "climatology", month: 1, play: true, view: "fit" },
+  { site: "wg", title: "Valid edges still overstate winter",
+    body: `<p>Here the straight edges crossed at low NDVI, so we used curved, exponential edges, which stay valid everywhere. With them, W rose in winter by <span class="num">0.38–0.55</span> but barely moved in August.</p>
+           <p>Against the stations, W agreed only weakly (<span class="num">r = 0.30</span> and <span class="num">0.36</span>), no better than shortwave infrared alone. It overstated winter wetness by <span class="num">0.40</span> and <span class="num">0.46</span>. The dry edge rose even on almost bare ground.</p>`,
+    hint: "Click a white station marker for its monthly cycle.", layer: "winter_excess", view: SITES.wg.plain, stations: true },
+  { site: "both", title: "What to take away",
+    body: `<p>In both drylands, one pooled trapezoid turned the low-sun season into apparent wetness. No alternative edge set we tested removed it without also removing real wetting.</p>
+           <ol><li>Check that the wet edge stays above the dry edge.</li><li>Compare edges fitted to the low-sun season and the rest of the year.</li><li>Do not read the seasonal cycle of fixed-edge W as soil water without independent records.</li><li>For time series, use departures from each month's mean.</li></ol>`,
+    hint: "Open Layers to explore every product, or The paper for links and the citation.", view: "world" }
 ];
 
-let META, map, overlay, overlayB, current, month = 1, compare = false, step = 0, swipeX = null, playTimer = null, popupOpen = false;
+let map, site = "jazan", SM = {}, overlay, overlayB, current, month = 1, compare = false, step = 0, swipeX = null, playTimer = null, popupOpen = false;
+let aoiLayers = {}, ptsLayer, stationLayer, pinLayer;
+const stationVis = () => { if (!stationLayer) return; (site === "wg" && map.getZoom() >= 7) ? stationLayer.addTo(map) : map.removeLayer(stationLayer); };
 const cache = new Map();
 const $ = id => document.getElementById(id);
 const narrow = () => window.innerWidth <= 820;
+const META = () => SM[site];
 
 /* data: red and green hold a 16-bit code; 0 = nodata */
-function loadData(enc) {
-  if (cache.has(enc.file)) return cache.get(enc.file);
+function loadData(enc, s = site) {
+  const key = SITES[s].dir + enc.file;
+  if (cache.has(key)) return cache.get(key);
   const p = new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -323,29 +422,28 @@ function loadData(enc) {
       resolve(out);
     };
     img.onerror = reject;
-    img.src = "data/" + enc.file;
+    img.src = key;
   });
-  cache.set(enc.file, p);
+  cache.set(key, p);
   return p;
 }
-const layerById = id => META.layers.find(l => l.id === id);
+const layerById = id => META().layers.find(l => l.id === id);
 const encFor = (layer, m) => layer.bands ? layer.bands[(m || month) - 1] : layer;
 const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
-const masked = layer => $("lowSlope").checked && layer.group !== "Terrain";
+const masked = layer => $("lowSlope").checked && !NOMASK.has(layer.id) && !!layerById("slope");
 
 async function renderLayer(layer) {
-  const W = META.width, H = META.height;
-  const useSig = layer.id === "trend" && $("sigOnly").checked;
-  const [d, slope, sig] = await Promise.all([loadData(encFor(layer)), masked(layer) ? loadData(layerById("slope")) : null, useSig ? loadData(META.hidden.trend_sig) : null]);
+  const M = META(), W = M.width, H = M.height;
+  const useSig = layer.id === "trend" && $("sigOnly").checked && M.hidden.trend_sig;
+  const [d, slope, sig] = await Promise.all([loadData(encFor(layer)), masked(layer) ? loadData(layerById("slope")) : null, useSig ? loadData(M.hidden.trend_sig) : null]);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d"), im = ctx.createImageData(W, H), px = im.data;
-  const lut = META.colormaps[layer.cmap], [r0, r1] = layer.range, mcol = MONTH_COLORS.map(hex);
+  const lut = M.colormaps[layer.cmap], [r0, r1] = layer.range, mcol = MONTH_COLORS.map(hex);
   for (let i = 0, j = 0; i < d.length; i++, j += 4) {
     const v = d[i];
     if (Number.isNaN(v) || (slope && !(slope[i] <= LOW_SLOPE_DEG)) || (sig && !(sig[i] >= 0.5))) continue;
     let rgb;
     if (layer.kind === "month") rgb = mcol[Math.round(v) - 1];
-    else if (layer.kind === "flag") rgb = v >= 0.5 ? [232, 119, 34] : [196, 204, 210];
     else { let t = (v - r0) / (r1 - r0); t = t < 0 ? 0 : t > 1 ? 1 : t; rgb = lut[Math.round(t * 255)]; }
     if (!rgb) continue;
     px[j] = rgb[0]; px[j + 1] = rgb[1]; px[j + 2] = rgb[2]; px[j + 3] = 255;
@@ -360,8 +458,10 @@ async function redraw() {
   const my = ++seq;
   clearTimeout(loadTimer); loadTimer = setTimeout(() => { if (my === seq) $("loading").style.display = "block"; }, 250);
   try {
+    const b = L.latLngBounds(META().latlng_bounds); overlay.setBounds(b); overlayB.setBounds(b);
     if (compare) {
-      const [ua, ub] = await Promise.all([renderLayer(layerById("winter_excess_pooled")), renderLayer(layerById("winter_excess_seasonal"))]);
+      const P = SITES[site].pair;
+      const [ua, ub] = await Promise.all([renderLayer(layerById(P[0])), renderLayer(layerById(P[1]))]);
       if (my !== seq) return;
       setUrl(overlay, ua); setUrl(overlayB, ub); if (!map.hasLayer(overlayB)) overlayB.addTo(map);
     } else {
@@ -374,20 +474,20 @@ async function redraw() {
 
 /* legend */
 function fmt(v, dec) {
-  if (v === null || Number.isNaN(v)) return "no data";
+  if (v === null || v === undefined || Number.isNaN(v)) return "no data";
   const s = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? (0).toFixed(dec) : v.toFixed(dec);
   return s.replace("-", "−");
 }
 function chipGradient(layer) {
   if (layer.kind === "month") return `linear-gradient(90deg, ${MONTH_COLORS.join(",")})`;
-  if (layer.kind === "flag") return "linear-gradient(90deg,#c4ccd2 50%,#e87722 50%)";
-  const lut = META.colormaps[layer.cmap];
+  const lut = META().colormaps[layer.cmap];
   return `linear-gradient(90deg, ${[0, 64, 128, 192, 255].map(i => `rgb(${lut[i]})`).join(",")})`;
 }
 function drawLegend(layer, title, sub) {
-  $("lgTitle").textContent = title || layer.title;
+  $("lgTitle").textContent = (title || layer.title) + ", " + SITES[site].name;
   const subText = sub !== undefined ? sub : (layer.units || "");
-  $("lgSub").textContent = subText + (masked(layer) ? (subText ? ". " : "") + "Steep slopes over 8° are hidden" : "");
+  $("lgSub").textContent = subText + (masked(layer) ? (subText ? ". " : "") + "Slopes over 8° hidden" : "");
+  $("lgStation").style.display = site === "wg" ? "flex" : "none";
   const box = $("legend"); box.innerHTML = "";
   $("sigWrap").style.display = layer.id === "trend" && !compare ? "flex" : "none";
   if (layer.kind === "month") {
@@ -395,51 +495,60 @@ function drawLegend(layer, title, sub) {
     g.innerHTML = MONTHS.map((m, i) => `<span><i style="background:${MONTH_COLORS[i]}"></i>${m}</span>`).join("");
     box.appendChild(g); return;
   }
-  if (layer.kind === "flag") {
-    box.innerHTML = `<div class="swatches list"><span><i style="background:#e87722"></i>NDVI 0.30 or more: read winter values with caution</span><span><i style="background:#c4ccd2"></i>NDVI below 0.30</span></div>`;
-    return;
-  }
   const c = document.createElement("canvas"); c.width = 256; c.height = 1;
   const ctx = c.getContext("2d");
-  META.colormaps[layer.cmap].forEach((rgb, i) => { ctx.fillStyle = `rgb(${rgb})`; ctx.fillRect(i, 0, 1, 1); });
+  META().colormaps[layer.cmap].forEach((rgb, i) => { ctx.fillStyle = `rgb(${rgb})`; ctx.fillRect(i, 0, 1, 1); });
   box.appendChild(c);
   const [a, b] = layer.range, dec = layer.id === "trend" ? 3 : layer.decimals >= 3 ? 2 : layer.decimals;
   const t = document.createElement("div"); t.className = "ticks";
   t.innerHTML = `<span>${a < 0 ? "≤ " : ""}${fmt(a, dec)}</span><span>${fmt((a + b) / 2, dec)}</span><span>≥ ${fmt(b, dec)}</span>`;
   box.appendChild(t);
-  if (END_LABELS[layer.id]) {
-    const e = document.createElement("div"); e.className = "ends";
-    e.innerHTML = `<span>${END_LABELS[layer.id][0]}</span><span>${END_LABELS[layer.id][1]}</span>`;
-    box.appendChild(e);
-  }
+  const E = SITES[site].ends[layer.id];
+  if (E) { const e = document.createElement("div"); e.className = "ends"; e.innerHTML = `<span>${E[0]}</span><span>${E[1]}</span>`; box.appendChild(e); }
 }
 
-/* season ribbon */
+/* season ribbon: Jazan shows W itself; Walnut Gulch compares scaled shapes of W, ground soil moisture and sun angle */
+function sza(lat, m) {
+  const doy = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349][m];
+  const dec = 23.44 * Math.sin(2 * Math.PI / 365 * (doy - 81)) * Math.PI / 180, la = lat * Math.PI / 180;
+  return Math.acos(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(18.75 * Math.PI / 180)) * 180 / Math.PI;
+}
+const scale01 = a => { const lo = Math.min(...a), hi = Math.max(...a); return a.map(v => (v - lo) / (hi - lo)); };
+function ribbonSpec() {
+  const S = META().series;
+  if (site === "jazan") return { lo: 0.2, hi: 0.68, fmt: v => v.toFixed(2),
+    lines: [{ v: S.all_low_slope, c: "#6dcbc8", name: "All low-slope cells" }, { v: S.ndvi_ge_030, c: "#d4ad68", name: "Vegetated, NDVI 0.30 or more" }],
+    note: "Regional median W" };
+  const sun = MONTHS.map((_, i) => sza(31.7, i));
+  return { lo: -0.06, hi: 1.06, scaled: true,
+    lines: [{ v: scale01(S.all_low_slope), raw: S.all_low_slope, c: "#d4ad68", name: "W, low-slope median", u: "" },
+            { v: scale01(S.ground_sm), raw: S.ground_sm, c: "#6dcbc8", name: "Ground soil moisture, 5 cm", u: "%" },
+            { v: scale01(sun), raw: sun, c: "#98aab0", name: "Solar zenith angle", u: "°", dash: true }],
+    note: "Scaled, lowest to highest month" };
+}
 function drawRibbon() {
-  const svg = $("ribbonSvg"), W = 560, H = 66, top = 6, bot = 16, ih = H - top - bot, cw = W / 12;
-  const all = META.series.all_low_slope, veg = META.series.ndvi_ge_030;
-  const lo = 0.2, hi = 0.68, y = v => top + ih - (v - lo) / (hi - lo) * ih, x = i => (i + 0.5) * cw;
-  const line = (arr, col) => `<path d="${arr.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const svg = $("ribbonSvg"), W = 560, H = 66, top = 6, bot = 16, ih = H - top - bot, cw = W / 12, R = ribbonSpec();
+  const y = v => top + ih - (v - R.lo) / (R.hi - R.lo) * ih, x = i => (i + 0.5) * cw;
+  const line = L => `<path d="${L.v.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("")}" fill="none" stroke="${L.c}" stroke-width="${L.dash ? 1.4 : 2.2}" ${L.dash ? 'stroke-dasharray="4 3"' : ""} stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   let h = `<rect x="0" y="${top}" width="${cw}" height="${ih}" fill="rgba(109,203,200,0.10)"/><rect x="${11 * cw}" y="${top}" width="${cw}" height="${ih}" fill="rgba(109,203,200,0.10)"/>`;
   h += `<rect x="${4 * cw}" y="${top}" width="${2 * cw}" height="${ih}" fill="rgba(212,173,104,0.09)"/>`;
   h += `<rect id="ribMark" x="0" y="0" width="${cw}" height="${H}" rx="4" fill="rgba(236,230,216,0.12)" stroke="rgba(236,230,216,0.45)" vector-effect="non-scaling-stroke"/>`;
-  h += line(all, "#6dcbc8") + line(veg, "#d4ad68");
+  R.lines.slice().reverse().forEach(L => h += line(L));
   for (let i = 0; i < 12; i++) h += `<text x="${x(i)}" y="${H - 3}" text-anchor="middle" font-size="10.5" font-family="Schibsted Grotesk, sans-serif" fill="#98aab0" data-m="${i + 1}">${MONTHS[i]}</text>`;
-  for (let i = 0; i < 12; i++) h += `<rect x="${i * cw}" y="0" width="${cw}" height="${H}" fill="transparent" data-m="${i + 1}"><title>${MONTH_NAMES[i]}: all low-slope cells ${all[i].toFixed(2)}, vegetated ${veg[i].toFixed(2)}</title></rect>`;
+  for (let i = 0; i < 12; i++) {
+    const tip = R.lines.map(L => `${L.name} ${R.scaled ? L.raw[i].toFixed(L.u === "%" ? 1 : L.u === "°" ? 0 : 2) + L.u : L.v[i].toFixed(2)}`).join(", ");
+    h += `<rect x="${i * cw}" y="0" width="${cw}" height="${H}" fill="transparent" data-m="${i + 1}"><title>${MONTH_NAMES[i]}: ${tip}</title></rect>`;
+  }
   svg.innerHTML = h;
-  svg.addEventListener("click", e => { const m = +e.target.dataset.m; if (m) { stopPlay(); setMonth(m); } });
-  svg.addEventListener("keydown", e => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault(); e.stopPropagation(); stopPlay();
-    setMonth(e.key === "ArrowRight" ? month % 12 + 1 : (month + 10) % 12 + 1);
-  });
+  $("ribKey").innerHTML = R.lines.map(L => `<span><i class="${L.dash ? "dash" : ""}" style="background:${L.c}"></i>${L.name}</span>`).join("") + `<span style="margin-left:auto">${R.note}</span>`;
+  markRibbon();
 }
 function markRibbon() {
   const mk = $("ribMark"); if (mk) mk.setAttribute("x", (month - 1) * 560 / 12);
   document.querySelectorAll("#ribbonSvg text").forEach(t => t.setAttribute("fill", +t.dataset.m === month ? "#ece6d8" : "#98aab0"));
   $("ribbonSvg").setAttribute("aria-valuenow", month); $("ribbonSvg").setAttribute("aria-valuetext", MONTH_NAMES[month - 1]);
 }
-const climLegend = () => drawLegend(layerById("climatology"), "Wetness in " + MONTH_NAMES[month - 1], "Monthly mean, pooled trapezoid, 2019 to 2026");
+const climLegend = () => drawLegend(layerById("climatology"), "W in " + MONTH_NAMES[month - 1], SITES[site].climSub);
 function setMonth(m) {
   month = m; markRibbon();
   if (current && current.id === "climatology" && !compare) { climLegend(); redraw(); }
@@ -447,7 +556,7 @@ function setMonth(m) {
 function startPlay() {
   if (playTimer || !current || current.id !== "climatology") return;
   $("play").setAttribute("aria-pressed", "true"); $("playIcon").setAttribute("d", "M3 2 H6 V12 H3 Z M8 2 H11 V12 H8 Z");
-  current.bands.forEach(loadData);
+  current.bands.forEach(e => loadData(e));
   playTimer = setInterval(() => setMonth(month % 12 + 1), 1100);
 }
 function stopPlay() {
@@ -455,32 +564,56 @@ function stopPlay() {
   $("play").setAttribute("aria-pressed", "false"); $("playIcon").setAttribute("d", "M3 1.5 L12 7 L3 12.5 Z");
 }
 
-/* layer and comparison state */
+/* site, layer and comparison state */
+function buildLayerList() {
+  const box = $("layers"); box.innerHTML = ""; let grp = null, gdiv = null;
+  META().layers.forEach(l => {
+    if (l.group !== grp) { grp = l.group; gdiv = document.createElement("div"); gdiv.className = "group"; gdiv.innerHTML = `<h3>${grp}</h3>`; box.appendChild(gdiv); }
+    const b = document.createElement("button"); b.className = "layer"; b.dataset.id = l.id; b.setAttribute("aria-pressed", current && current.id === l.id && !compare ? "true" : "false");
+    b.innerHTML = `<span class="chip" style="background:${chipGradient(l)}"></span><span>${l.title}</span>`;
+    b.addEventListener("click", () => setLayer(l.id));
+    gdiv.appendChild(b);
+  });
+  $("compareBtn").textContent = SITES[site].pairLabel;
+  $("ptsWrap").style.display = site === "jazan" ? "flex" : "none";
+}
+function setSite(s, keepLayer) {
+  if (!SM[s]) return;
+  const changed = s !== site; site = s;
+  document.querySelectorAll(".site").forEach(b => b.setAttribute("aria-pressed", b.dataset.site === s ? "true" : "false"));
+  $("tagL").textContent = SITES[s].tags[0]; $("tagR").textContent = SITES[s].tags[1];
+  stationVis();
+  if (s === "jazan" && $("showPts").checked) ptsLayer.addTo(map); else map.removeLayer(ptsLayer);
+  if (changed) { drawRibbon(); if (compare) setCompare(false, true); if (!keepLayer) { current = null; } }
+  buildLayerList();
+  if (!keepLayer) setLayer(current && layerById(current.id) ? current.id : SITES[s].excess);
+}
 function setLayer(id) {
   if (compare) setCompare(false, true);
-  current = layerById(id);
-  document.querySelectorAll(".layer").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"));
-  $("layerDesc").textContent = current.desc + (current.group === "Terrain" ? " The low-slope filter is not applied to terrain layers." : "");
+  current = layerById(id) || layerById(SITES[site].excess);
+  document.querySelectorAll(".layer").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === current.id ? "true" : "false"));
+  $("layerDesc").textContent = current.desc + (NOMASK.has(current.id) ? " The low-slope filter is not applied to terrain layers." : "");
   const isClim = current.id === "climatology";
   $("ribbon").classList.toggle("on", isClim);
-  if (isClim) { climLegend(); current.bands.forEach(loadData); markRibbon(); } else { stopPlay(); drawLegend(current); }
+  if (isClim) { climLegend(); current.bands.forEach(e => loadData(e)); markRibbon(); } else { stopPlay(); drawLegend(current); }
   redraw();
 }
 function setCompare(on, silent) {
   compare = on;
   $("compareBtn").setAttribute("aria-pressed", on ? "true" : "false");
   ["swipe", "tagL", "tagR"].forEach(i => $(i).style.display = on ? "block" : "none");
+  const P = SITES[site].pair;
   if (on) {
     stopPlay(); $("ribbon").classList.remove("on");
     document.querySelectorAll(".layer").forEach(b => b.setAttribute("aria-pressed", "false"));
-    $("layerDesc").textContent = "December–January minus May–June wetness. Left of the divider: one pooled trapezoid. Right: separate winter and non-winter trapezoids.";
-    drawLegend(layerById("winter_excess_pooled"), "Winter excess", "December–January minus May–June, relative wetness");
-    if (swipeX === null) swipeX = narrow() ? window.innerWidth / 2 : (400 + window.innerWidth) / 2;
+    $("layerDesc").textContent = "December–January minus May–June W. Left of the divider: one pooled pair of edges. Right: separate winter and March-to-October edges, which rescale each season to its own envelope.";
+    drawLegend(layerById(P[0]), "Winter excess", "December–January minus May–June, relative wetness");
+    if (swipeX === null) swipeX = narrow() ? window.innerWidth / 2 : (420 + window.innerWidth) / 2;
     placeSwipe(); clipLoop();
     if (!silent) redraw();
   } else {
     const el = overlayB.getElement(); if (el) el.style.clipPath = "";
-    if (!silent) setLayer("winter_excess_pooled");
+    if (!silent) setLayer(P[0]);
   }
 }
 function placeSwipe() {
@@ -496,87 +629,118 @@ function clipLoop() {
 }
 
 /* tour */
-function fitOpts() { return narrow() ? { paddingTopLeft: [10, 120], paddingBottomRight: [10, 90] } : { paddingTopLeft: [410, 20], paddingBottomRight: [20, 110] }; }
+function padOpts() { return narrow() ? { paddingTopLeft: [10, 120], paddingBottomRight: [10, 90] } : { paddingTopLeft: [430, 20], paddingBottomRight: [20, 110] }; }
+function fly(view, s) {
+  const anim = REDUCED ? { animate: false } : { duration: 1.5 };
+  if (view === "world") {
+    const b = L.latLngBounds([SITES.jazan.label, SITES.wg.label]).pad(0.25);
+    return REDUCED ? map.fitBounds(b, padOpts()) : map.flyToBounds(b, Object.assign(padOpts(), { duration: 2.2 }));
+  }
+  if (view === "fit") {
+    const b = L.latLngBounds(SM[s].latlng_bounds);
+    const far = map.getCenter().distanceTo(b.getCenter()) > 3e6;
+    return REDUCED ? map.fitBounds(b, padOpts()) : map.flyToBounds(b, Object.assign(padOpts(), { duration: far ? 3.2 : 1.4 }));
+  }
+  const c = narrow() ? view.center : map.unproject(map.project(view.center, view.zoom).subtract([206, 0]), view.zoom);
+  REDUCED ? map.setView(c, view.zoom) : map.flyTo(c, view.zoom, anim);
+}
 function goStep(i) {
   step = Math.max(0, Math.min(STEPS.length - 1, i));
-  const s = STEPS[step];
-  $("stepCount").textContent = `Step ${step + 1} of ${STEPS.length}`;
+  const s = STEPS[step], target = s.site === "both" ? site : s.site;
+  const tag = s.site === "both" ? "Both sites" : SITES[s.site].name;
+  $("stepCount").innerHTML = `Step ${step + 1} of ${STEPS.length} <span class="where-tag ${s.site === "wg" ? "wg" : ""}">${tag}</span>`;
   $("stepTitle").textContent = s.title;
   $("stepBody").innerHTML = s.body + (s.hint ? `<div class="hint">${s.hint}</div>` : "");
   $("paneTour").scrollTop = 0;
   document.querySelectorAll("#dots button").forEach((d, k) => d.setAttribute("aria-current", k === step ? "step" : "false"));
   $("prevBtn").disabled = step === 0;
-  $("nextBtn").textContent = step === STEPS.length - 1 ? "Explore all layers" : "Next";
-  stopPlay();
+  $("nextBtn").textContent = step === STEPS.length - 1 ? "Explore the layers" : "Next";
+  stopPlay(); map.closePopup();
   if (s.month) month = s.month;
-  if (s.compare) setCompare(true); else setLayer(s.layer);
-  const anim = REDUCED ? { animate: false } : { duration: 1.4 };
-  if (s.view === "fit") map.flyToBounds(L.latLngBounds(META.latlng_bounds), Object.assign(fitOpts(), anim));
-  else {
-    const c = narrow() ? s.view.center : map.unproject(map.project(s.view.center, s.view.zoom).subtract([200, 0]), s.view.zoom);
-    REDUCED ? map.setView(c, s.view.zoom) : map.flyTo(c, s.view.zoom, anim);
-  }
-  if (s.play && !REDUCED) setTimeout(startPlay, 1000);
+  if (target !== site) setSite(target, true);
+  if (s.compare) setCompare(true); else if (s.layer) setLayer(s.layer); else if (!current || !layerById(current.id)) setLayer(SITES[site].excess);
+  if (s.site === "both") { setLayer(SITES[site].excess); }
+  pinLayer.eachLayer(m => m.getElement() && (m.getElement().style.opacity = s.view === "world" ? 1 : 0));
+  fly(s.view, target);
+  if (s.play && !REDUCED) setTimeout(startPlay, s.view === "fit" ? 3400 : 1000);
+  if (s.stations) setTimeout(() => { stationVis(); stationLayer.eachLayer(m => { if (m.options.sid === "crn53132") m.openPopup(); }); }, REDUCED ? 50 : 1800);
 }
 function selectTab(which) {
-  const tour = which === "tour";
-  $("tabTour").setAttribute("aria-selected", tour); $("tabLayers").setAttribute("aria-selected", !tour);
-  $("paneTour").hidden = !tour; $("tourNav").style.display = tour ? "flex" : "none"; $("paneLayers").hidden = tour;
+  ["Tour", "Layers", "About"].forEach(k => { const on = k.toLowerCase() === which; $("tab" + k).setAttribute("aria-selected", on); $("pane" + k).hidden = !on; });
+  $("tourNav").style.display = which === "tour" ? "flex" : "none";
 }
 
-/* popup and readout */
+/* cell popup and readout */
 function cellAt(latlng) {
-  const p = L.CRS.EPSG3857.project(latlng), b = META.merc_bounds;
-  const col = Math.floor((p.x - b[0]) / META.pixel_m), row = Math.floor((b[3] - p.y) / META.pixel_m);
-  return col < 0 || row < 0 || col >= META.width || row >= META.height ? -1 : row * META.width + col;
+  const M = META(), p = L.CRS.EPSG3857.project(latlng), b = M.merc_bounds;
+  const col = Math.floor((p.x - b[0]) / M.pixel_m), row = Math.floor((b[3] - p.y) / M.pixel_m);
+  return col < 0 || row < 0 || col >= M.width || row >= M.height ? -1 : row * M.width + col;
 }
-function sparkline(vals) {
-  const w = 278, h = 84, l = 28, r = 4, t = 6, bt = 18, iw = w - l - r, ih = h - t - bt;
-  const ok = vals.filter(v => !Number.isNaN(v));
-  let y0 = Math.floor(Math.min(...ok) * 10) / 10, y1 = Math.ceil(Math.max(...ok) * 10) / 10;
+function chart(series, opts = {}) {
+  const w = 278, h = 90, l = 28, r = 4, t = 6, bt = 18, iw = w - l - r, ih = h - t - bt;
+  const all = series.flatMap(s => s.v.filter(v => !Number.isNaN(v)));
+  let y0 = opts.y0 ?? Math.floor(Math.min(...all) * 10) / 10, y1 = opts.y1 ?? Math.ceil(Math.max(...all) * 10) / 10;
   if (y1 - y0 < 0.2) { y0 = Math.max(0, Math.round(((y0 + y1) / 2 - 0.1) * 10) / 10); y1 = y0 + 0.2; }
   const x = i => l + (i + 0.5) * iw / 12, y = v => t + ih - (v - y0) / (y1 - y0) * ih;
   const band = (i0, n, col) => `<rect x="${l + i0 * iw / 12}" y="${t}" width="${n * iw / 12}" height="${ih}" fill="${col}"/>`;
   let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;margin:4px 0">`;
   s += band(0, 1, "rgba(109,203,200,0.14)") + band(11, 1, "rgba(109,203,200,0.14)") + band(4, 2, "rgba(212,173,104,0.14)");
-  [y0, (y0 + y1) / 2, y1].forEach(v => { s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(236,230,216,0.1)"/><text x="${l - 5}" y="${y(v) + 3.5}" font-size="9.5" text-anchor="end" fill="#98aab0">${+v.toFixed(2)}</text>`; });
-  let d = "", pen = false;
-  vals.forEach((v, i) => { if (Number.isNaN(v)) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
-  s += `<path d="${d}" fill="none" stroke="#ece6d8" stroke-width="1.8"/>`;
-  vals.forEach((v, i) => { if (!Number.isNaN(v)) s += `<circle cx="${x(i)}" cy="${y(v)}" r="2.4" fill="${i === 11 || i === 0 ? "#6dcbc8" : i === 4 || i === 5 ? "#d4ad68" : "#ece6d8"}"/>`; });
+  (opts.ticks || [y0, (y0 + y1) / 2, y1]).forEach((v, k) => { s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(236,230,216,0.1)"/><text x="${l - 5}" y="${y(v) + 3.5}" font-size="9.5" text-anchor="end" fill="#98aab0">${opts.tickLabels ? opts.tickLabels[k] : +v.toFixed(2)}</text>`; });
+  series.forEach(S => {
+    let d = "", pen = false;
+    S.v.forEach((v, i) => { if (Number.isNaN(v)) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
+    s += `<path d="${d}" fill="none" stroke="${S.c}" stroke-width="${S.dash ? 1.3 : 1.9}" ${S.dash ? 'stroke-dasharray="4 3"' : ""}/>`;
+    if (!S.dash) S.v.forEach((v, i) => { if (!Number.isNaN(v)) s += `<circle cx="${x(i)}" cy="${y(v)}" r="2.3" fill="${S.c}"/>`; });
+  });
   MONTHS.forEach((m, i) => { s += `<text x="${x(i)}" y="${h - 4}" font-size="9.5" text-anchor="middle" fill="#98aab0">${m[0]}</text>`; });
   return s + "</svg>";
 }
 async function popupAt(latlng) {
+  if (map.getZoom() < 6) return;
   const i = cellAt(latlng); if (i < 0) return;
-  const pop = L.popup({ maxWidth: 330, autoPanPaddingTopLeft: narrow() ? [10, 10] : [410, 70] }).setLatLng(latlng).setContent("<div class='pop'>Reading values</div>").openOn(map);
-  const layers = META.layers.filter(l => !l.bands), clim = META.layers.find(l => l.bands);
-  const [vals, cv, sig, lag, nv] = await Promise.all([Promise.all(layers.map(loadData)), Promise.all(clim.bands.map(loadData)),
-    loadData(META.hidden.trend_sig), loadData(META.hidden.rain_lag), loadData(META.hidden.n_valid)]);
+  const M = META();
+  const pop = L.popup({ maxWidth: 330, autoPanPaddingTopLeft: narrow() ? [10, 10] : [430, 70] }).setLatLng(latlng).setContent("<div class='pop'>Reading values</div>").openOn(map);
+  const layers = M.layers.filter(l => !l.bands), clim = M.layers.find(l => l.bands);
+  const H = M.hidden || {};
+  const [vals, cv, sig, lag, nv] = await Promise.all([Promise.all(layers.map(l => loadData(l))), Promise.all(clim.bands.map(e => loadData(e))),
+    H.trend_sig ? loadData(H.trend_sig) : null, H.rain_lag ? loadData(H.rain_lag) : null, H.n_valid ? loadData(H.n_valid) : null]);
   const v = {}; layers.forEach((l, k) => v[l.id] = vals[k][i]);
   const monthly = cv.map(a => a[i]);
-  let html = `<div class="pop"><h4>${Number.isNaN(v.optram_mean) ? "Outside the wetness analysis" : "This 250 m cell"}</h4>`;
-  html += `<div class="where">${latlng.lat.toFixed(4)}° N, ${latlng.lng.toFixed(4)}° E, ${fmt(v.elevation, 0)} m above sea level, slope ${fmt(v.slope, 1)}°${v.slope <= LOW_SLOPE_DEG ? " (low-slope)" : ""}</div>`;
-  if (monthly.some(x => !Number.isNaN(x))) html += `<div style="font-weight:600;font-size:12px">Monthly wetness, pooled trapezoid</div>` + sparkline(monthly) + `<div class="where" style="margin:0 0 4px"><span style="color:#6dcbc8">Dec–Jan</span> minus <span style="color:#d4ad68">May–Jun</span> is the winter excess.</div>`;
+  const hasW = monthly.some(x => !Number.isNaN(x));
+  let html = `<div class="pop"><h4>${hasW ? "This cell, " + SITES[site].name : "Outside the wetness analysis"}</h4>`;
+  html += `<div class="where">${Math.abs(latlng.lat).toFixed(4)}° ${latlng.lat >= 0 ? "N" : "S"}, ${Math.abs(latlng.lng).toFixed(4)}° ${latlng.lng >= 0 ? "E" : "W"}, ${fmt(v.elevation, 0)} m above sea level, slope ${fmt(v.slope, 1)}°${v.slope <= LOW_SLOPE_DEG ? " (low-slope)" : ""}</div>`;
+  if (hasW) html += `<div style="font-weight:600;font-size:12px">Monthly W, ${site === "jazan" ? "pooled linear" : "exponential"} edges</div>` + chart([{ v: monthly, c: "#ece6d8" }]) + `<div class="where" style="margin:0 0 4px"><span style="color:#6dcbc8">Dec–Jan</span> minus <span style="color:#d4ad68">May–Jun</span> is the winter excess.</div>`;
   html += "<table>"; let g = null;
   layers.forEach(l => {
-    if (l.group === "Terrain") return;
+    if (NOMASK.has(l.id)) return;
     if (l.group !== g) { g = l.group; html += `<tr class="gh"><td colspan="2">${g}</td></tr>`; }
     const x = v[l.id]; let s;
     if (Number.isNaN(x)) s = "<span class='nodata'>no data</span>";
     else if (l.kind === "month") s = MONTH_NAMES[Math.round(x) - 1];
-    else if (l.kind === "flag") s = x >= 0.5 ? "Yes" : "No";
     else {
-      s = (x > 0 && (l.id.startsWith("winter_excess") || l.id === "trend") ? "+" : "") + fmt(x, l.decimals);
-      if (l.id === "trend") s += " per year" + (sig[i] >= 0.5 ? ", significant" : "");
-      if (l.id === "rain_r" && !Number.isNaN(lag[i])) s += `, lag ${Math.round(lag[i])} mo`;
+      s = (x > 0 && (l.id.includes("excess") || l.id.includes("change") || l.id === "trend") ? "+" : "") + fmt(x, l.decimals);
+      if (l.id === "trend") s += " per year" + (sig && sig[i] >= 0.5 ? ", significant" : "");
+      if (l.id === "rain_r" && lag && !Number.isNaN(lag[i])) s += `, lag ${Math.round(lag[i])} mo`;
       if (l.units === "months") s += " mo";
     }
     html += `<tr><td>${l.title}</td><td>${s}</td></tr>`;
   });
   html += "</table>";
-  if (!Number.isNaN(nv[i])) html += `<div class="where" style="margin:10px 0 0">Valid in ${Math.round(nv[i])} of 95 months. Significance uses false-discovery-rate control.</div>`;
+  if (nv && !Number.isNaN(nv[i])) html += `<div class="where" style="margin:10px 0 0">Valid in ${Math.round(nv[i])} of 95 months.</div>`;
   pop.setContent(html + "</div>");
+}
+function stationPopup(st) {
+  const sun = MONTHS.map((_, i) => sza(st.lat, i));
+  const sc = a => scale01(a);
+  let h = `<div class="pop"><h4>${st.name}</h4><div class="where">${st.lat.toFixed(3)}° N, ${Math.abs(st.lon).toFixed(3)}° W. Monthly means over ${st.months} months, 2019 to 2026; satellite values from the 3 by 3 block of 100 m cells.</div>`;
+  h += `<div style="font-weight:600;font-size:12px">Seasonal shapes, scaled lowest to highest month</div>`;
+  h += chart([{ v: sc(sun), c: "#98aab0", dash: true }, { v: sc(st.sm), c: "#6dcbc8" }, { v: sc(st.W), c: "#d4ad68" }], { y0: 0, y1: 1, ticks: [0, 0.5, 1], tickLabels: ["min", "", "max"] });
+  h += `<div class="key"><span><i style="background:#6dcbc8"></i>Soil moisture, 5 cm</span><span><i style="background:#d4ad68"></i>W</span><span><i style="background:#98aab0"></i>Sun angle</span></div>`;
+  h += `<table><tr><td>Soil moisture rise, winter / August</td><td>+${st.stats.sm_winter_change} / +${st.stats.sm_august_change} %</td></tr>`;
+  h += `<tr><td>W against soil moisture, single scenes</td><td>r = ${st.stats.r_single.toFixed(2)}</td></tr>`;
+  h += `<tr><td>Winter overstatement of W</td><td>${st.stats.winter_residual.toFixed(2)}</td></tr></table>`;
+  h += `<div class="where" style="margin:10px 0 0">Winter and August change from May–June. The overstatement is W beyond what same-day soil moisture predicts in December–January.</div></div>`;
+  return h;
 }
 let hoverEv = null;
 function hover(e) {
@@ -585,16 +749,18 @@ function hover(e) {
   requestAnimationFrame(async () => {
     const ev = hoverEv; hoverEv = null;
     const i = cellAt(ev.latlng), ro = $("readout");
-    if (i < 0 || popupOpen) { ro.style.display = "none"; return; }
+    if (i < 0 || popupOpen || map.getZoom() < 6) { ro.style.display = "none"; return; }
     const sgn = (x, d) => Number.isNaN(x) ? "no data" : (x > 0 ? "+" : "") + fmt(x, d);
     if (compare) {
-      const [a, b] = await Promise.all([loadData(layerById("winter_excess_pooled")), loadData(layerById("winter_excess_seasonal"))]);
+      const P = SITES[site].pair;
+      const [a, b] = await Promise.all([loadData(layerById(P[0])), loadData(layerById(P[1]))]);
       ro.textContent = `Pooled ${sgn(a[i], 3)}     Season-specific ${sgn(b[i], 3)}`;
     } else {
       const ly = current, x = (await loadData(encFor(ly)))[i];
-      const s = Number.isNaN(x) ? "no data" : ly.kind === "month" ? MONTH_NAMES[Math.round(x) - 1] : ly.kind === "flag" ? (x >= 0.5 ? "caution" : "no caution")
-        : (ly.id.startsWith("winter_excess") || ly.id === "trend" ? sgn(x, ly.decimals) : fmt(x, ly.decimals)) + (ly.units && !ly.units.startsWith("relative") && ly.units !== "r" && ly.units !== "NDVI" ? " " + ly.units : "");
-      ro.textContent = `${ly.bands ? MONTH_NAMES[month - 1] + " wetness" : ly.title}: ${s}`;
+      const signed = ly.id.includes("excess") || ly.id.includes("change") || ly.id === "trend";
+      const s = Number.isNaN(x) ? "no data" : ly.kind === "month" ? MONTH_NAMES[Math.round(x) - 1]
+        : (signed ? sgn(x, ly.decimals) : fmt(x, ly.decimals)) + (ly.units && !ly.units.startsWith("relative") && ly.units !== "r" && ly.units !== "NDVI" ? " " + ly.units : "");
+      ro.textContent = `${ly.bands ? "W in " + MONTH_NAMES[month - 1] : ly.title}: ${s}`;
     }
     if (!popupOpen) ro.style.display = "block";
   });
@@ -602,21 +768,21 @@ function hover(e) {
 
 /* boot */
 async function init() {
-  META = await (await fetch("data/meta.json")).json();
-  const bounds = L.latLngBounds(META.latlng_bounds);
-  map = L.map("map", { zoomControl: false, minZoom: 7, maxZoom: 15, maxBounds: bounds.pad(0.8), zoomSnap: 0.25 });
+  const [mj, mw] = await Promise.all([fetch("data/meta.json").then(r => r.json()), fetch("data/wg/meta.json").then(r => r.json())]);
+  SM = { jazan: mj, wg: mw };
+  const bJ = L.latLngBounds(mj.latlng_bounds);
+  map = L.map("map", { zoomControl: false, minZoom: 2, maxZoom: 15, zoomSnap: 0.25, worldCopyJump: true });
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  map.fitBounds(bounds, fitOpts());
+  map.fitBounds(bJ, padOpts());
   map.createPane("labels"); map.getPane("labels").style.zIndex = 420; map.getPane("labels").style.pointerEvents = "none";
   map.createPane("vec"); map.getPane("vec").style.zIndex = 430;
+  map.createPane("pins"); map.getPane("pins").style.zIndex = 650;
 
   const esri = p => `https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/{z}/{y}/{x}`;
   const ATTR = "Basemap © Esri, Maxar, Earthstar Geographics, HERE, Garmin, OpenStreetMap contributors";
-  const BASES = {
-    sat: [esri("World_Imagery"), esri("Reference/World_Boundaries_and_Places")],
-    dark: [esri("Canvas/World_Dark_Gray_Base"), esri("Canvas/World_Dark_Gray_Reference")],
-    light: [esri("Canvas/World_Light_Gray_Base"), esri("Canvas/World_Light_Gray_Reference")]
-  };
+  const BASES = { sat: [esri("World_Imagery"), esri("Reference/World_Boundaries_and_Places")],
+                  dark: [esri("Canvas/World_Dark_Gray_Base"), esri("Canvas/World_Dark_Gray_Reference")],
+                  light: [esri("Canvas/World_Light_Gray_Base"), esri("Canvas/World_Light_Gray_Reference")] };
   let baseL = null, labL = null;
   function setBase(k) {
     if (baseL) { map.removeLayer(baseL); map.removeLayer(labL); }
@@ -630,41 +796,63 @@ async function init() {
   document.querySelectorAll("#basemap button").forEach(b => b.addEventListener("click", () => setBase(b.dataset.b)));
 
   const blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-  overlay = L.imageOverlay(blank, bounds, { opacity: 0.88, className: "data", interactive: false }).addTo(map);
-  overlayB = L.imageOverlay(blank, bounds, { opacity: 0.88, className: "data", interactive: false });
+  overlay = L.imageOverlay(blank, bJ, { opacity: 0.88, className: "data", interactive: false }).addTo(map);
+  overlayB = L.imageOverlay(blank, bJ, { opacity: 0.88, className: "data", interactive: false });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   map.attributionControl.addAttribution("Products: Abutaleb (2026)");
 
-  const aoi = L.geoJSON(META.aoi, { pane: "vec", interactive: false, style: { color: "#ece6d8", weight: 1.3, opacity: 0.75, fill: false, dashArray: "3 4" } }).addTo(map);
-  const pts = L.layerGroup(META.points.map(([la, ln, st]) => L.circleMarker([la, ln], { pane: "vec", radius: 3.6, weight: 1, color: "#0f1e26", fillColor: STRATA[st][1], fillOpacity: 1 }).bindTooltip(STRATA[st][0])));
-  $("showAoi").addEventListener("change", e => e.target.checked ? aoi.addTo(map) : map.removeLayer(aoi));
-  $("showPts").addEventListener("change", e => e.target.checked ? pts.addTo(map) : map.removeLayer(pts));
+  const aoiStyle = col => ({ pane: "vec", interactive: false, style: { color: col, weight: 1.3, opacity: 0.8, fill: false, dashArray: "3 4" } });
+  aoiLayers = { jazan: L.geoJSON(mj.aoi, aoiStyle("#ece6d8")), wg: L.geoJSON(mw.aoi, aoiStyle("#ece6d8")) };
+  const showAoi = () => Object.values(aoiLayers).forEach(a => $("showAoi").checked ? a.addTo(map) : map.removeLayer(a));
+  showAoi();
+  ptsLayer = L.layerGroup(mj.points.map(([la, ln, st]) => L.circleMarker([la, ln], { pane: "vec", radius: 3.6, weight: 1, color: "#0f1e26", fillColor: STRATA[st][1], fillOpacity: 1 }).bindTooltip(STRATA[st][0])));
+  stationLayer = L.layerGroup(Object.entries(mw.stations).map(([sid, st]) => {
+    const m = L.marker([st.lat, st.lon], { pane: "pins", sid, keyboard: true, title: st.name, icon: L.divIcon({ className: "", html: '<div class="station"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) });
+    m.bindPopup(() => stationPopup(st), { maxWidth: 330, autoPanPaddingTopLeft: narrow() ? [10, 10] : [440, 20], autoPanPaddingBottomRight: narrow() ? [10, 10] : [330, 20] });
+    m.bindTooltip(`<span class="station-label">${st.name.split(",")[0]}</span>`, { permanent: true, direction: "right", offset: [12, 0], className: "plain" });
+    return m;
+  }));
+  pinLayer = L.layerGroup(Object.entries(SITES).map(([k, S]) => {
+    const sub = k === "jazan" ? "Saudi Arabia, 17° N" : "Arizona, USA, 32° N";
+    const m = L.marker(S.label, { pane: "pins", keyboard: false, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="site-pin" style="color:${S.color}"><i></i><span>${S.name}<small>${sub}</small></span></div>` }) });
+    m.on("click", () => { setSite(k); fly("fit", k); });
+    return m;
+  })).addTo(map);
+  const pinVis = () => pinLayer.eachLayer(m => { const el = m.getElement(); if (el) { el.style.transition = "opacity .4s"; el.style.opacity = map.getZoom() < 6 ? 1 : 0; el.style.pointerEvents = map.getZoom() < 6 ? "auto" : "none"; } });
+  map.on("zoomend", () => { pinVis(); stationVis(); }); pinVis();
+
+  $("showAoi").addEventListener("change", showAoi);
+  $("showPts").addEventListener("change", e => e.target.checked && site === "jazan" ? ptsLayer.addTo(map) : map.removeLayer(ptsLayer));
   $("opacity").addEventListener("input", e => { const o = e.target.value / 100; overlay.setOpacity(o); overlayB.setOpacity(o); $("opVal").textContent = e.target.value + "%"; });
-  $("lowSlope").addEventListener("change", () => { compare ? drawLegend(layerById("winter_excess_pooled"), "Winter excess", "December–January minus May–June, relative wetness") : current.id === "climatology" ? climLegend() : drawLegend(current); redraw(); });
+  $("lowSlope").addEventListener("change", () => { compare ? drawLegend(layerById(SITES[site].pair[0]), "Winter excess", "December–January minus May–June, relative wetness") : current.id === "climatology" ? climLegend() : drawLegend(current); redraw(); });
   $("sigOnly").addEventListener("change", redraw);
-
-  const box = $("layers"); let grp = null, gdiv = null;
-  META.layers.forEach(l => {
-    if (l.group !== grp) { grp = l.group; gdiv = document.createElement("div"); gdiv.className = "group"; gdiv.innerHTML = `<h3>${grp}</h3>`; box.appendChild(gdiv); }
-    const b = document.createElement("button"); b.className = "layer"; b.dataset.id = l.id; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<span class="chip" style="background:${chipGradient(l)}"></span><span>${l.title}</span>`;
-    b.addEventListener("click", () => setLayer(l.id));
-    gdiv.appendChild(b);
-  });
   $("compareBtn").addEventListener("click", () => setCompare(!compare));
+  document.querySelectorAll(".site").forEach(b => b.addEventListener("click", () => { setSite(b.dataset.site); fly("fit", b.dataset.site); }));
+  $("copyCite").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("citeText").textContent); $("copyCite").textContent = "Citation copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("citeText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copyCite").textContent = "Selected, press Ctrl+C"; }
+    setTimeout(() => $("copyCite").textContent = "Copy citation", 2200);
+  });
 
-  STEPS.forEach((s, k) => { const d = document.createElement("button"); d.setAttribute("aria-label", `Step ${k + 1}: ${s.title}`); d.addEventListener("click", () => goStep(k)); $("dots").appendChild(d); });
+  STEPS.forEach((s, k) => { const d = document.createElement("button"); if (s.site === "wg") d.className = "wg"; d.setAttribute("aria-label", `Step ${k + 1}: ${s.title}`); d.addEventListener("click", () => goStep(k)); $("dots").appendChild(d); });
   $("prevBtn").addEventListener("click", () => goStep(step - 1));
-  $("nextBtn").addEventListener("click", () => step === STEPS.length - 1 ? selectTab("layers") : goStep(step + 1));
+  $("nextBtn").addEventListener("click", () => step === STEPS.length - 1 ? (selectTab("layers"), fly("fit", site)) : goStep(step + 1));
   $("tabTour").addEventListener("click", () => { selectTab("tour"); goStep(step); });
   $("tabLayers").addEventListener("click", () => selectTab("layers"));
+  $("tabAbout").addEventListener("click", () => selectTab("about"));
   document.addEventListener("keydown", e => {
     if ($("paneTour").hidden || e.target.matches("input, #ribbonSvg, .knob")) return;
     if (e.key === "ArrowRight" && step < STEPS.length - 1) goStep(step + 1);
     if (e.key === "ArrowLeft" && step > 0) goStep(step - 1);
   });
 
-  drawRibbon();
+  const svg = $("ribbonSvg");
+  svg.addEventListener("click", e => { const m = +e.target.dataset.m; if (m) { stopPlay(); setMonth(m); } });
+  svg.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault(); e.stopPropagation(); stopPlay();
+    setMonth(e.key === "ArrowRight" ? month % 12 + 1 : (month + 10) % 12 + 1);
+  });
   $("play").addEventListener("click", () => playTimer ? stopPlay() : startPlay());
 
   const knob = document.querySelector("#swipe .knob");
@@ -691,8 +879,13 @@ async function init() {
   map.on("mousemove", hover);
   map.on("mouseout", () => $("readout").style.display = "none");
 
+  drawRibbon(); buildLayerList();
   goStep(0);
-  setTimeout(() => { META.layers.forEach(l => (l.bands || [l]).forEach(loadData)); Object.values(META.hidden).forEach(loadData); }, 2000);
+  setTimeout(() => {
+    mj.layers.forEach(l => (l.bands || [l]).forEach(e => loadData(e, "jazan")));
+    Object.values(mj.hidden).forEach(e => loadData(e, "jazan"));
+    mw.layers.forEach(l => (l.bands || [l]).forEach(e => loadData(e, "wg")));
+  }, 2500);
 }
 init();
 </script>

@@ -52,9 +52,6 @@ LAYERS = [
     ("ndvi_mean", PROD / "ndvi_record_mean.tif", 1, "Seasonal bias", "Mean NDVI", "NDVI",
      "Record-mean Sentinel-2 NDVI. The winter excess grows with NDVI.",
      "YlGn", (0, 0.5), 3, "continuous"),
-    ("winter_caution", PROD / "winter_caution_flag.tif", 1, "Seasonal bias", "Winter caution flag", "",
-     "Cells with record-mean NDVI of 0.30 or more, where winter OPTRAM values should not be read as soil wetness.",
-     "flag", (0, 1), 0, "flag"),
     ("wet_months", PROD / "wet_months_per_year.tif", 1, "Robust products", "Wet months per year", "months",
      "Average number of months per year with OPTRAM wetness of 0.5 or more.",
      "YlGnBu", (0, 12), 1, "continuous"),
@@ -160,6 +157,13 @@ def main():
         pts = json.load(f)
     meta["points"] = [[round(p["geometry"]["coordinates"][1], 5), round(p["geometry"]["coordinates"][0], 5),
                        p["properties"]["stratum"]] for p in pts["features"]]
+    # final wording, grouping and order of the layer panel (edited by hand, kept in params/)
+    with open(ROOT / "params" / "web_map_jazan_layer_text.json") as f:
+        txt = json.load(f)
+    for lay in meta["layers"]:
+        lay.update(txt["layers"].get(lay["id"], {}))
+    rank = {k: i for i, k in enumerate(txt["order"])}
+    meta["layers"].sort(key=lambda l: rank.get(l["id"], 999))
     with open(OUT / "meta.json", "w") as f:
         json.dump(meta, f, separators=(",", ":"))
     print("grid", dW, "x", dH, "pixel", round(dst_tf.a, 1), "m (Web Mercator)")

@@ -1,0 +1,111 @@
+{
+ "order": [
+  "optram_mean",
+  "climatology",
+  "peak_month",
+  "seasonal_amplitude",
+  "dry_season_baseline",
+  "winter_excess_pooled",
+  "winter_excess_seasonal",
+  "ndvi_mean",
+  "rain_r",
+  "smap_r",
+  "wet_months",
+  "wetgreen_months",
+  "trend",
+  "elevation",
+  "slope"
+ ],
+ "layers": {
+  "optram_mean": {
+   "group": "Wetness",
+   "title": "Mean wetness (W)",
+   "units": "relative (0 to 1)",
+   "desc": "Mean of all valid months, January 2019 to November 2026, with one pooled pair of linear edges. 0 = dry edge, 1 = wet edge: relative wetness, not volumetric soil moisture."
+  },
+  "climatology": {
+   "group": "Wetness",
+   "title": "Monthly wetness (W)",
+   "units": "relative (0 to 1)",
+   "desc": "Mean W for each calendar month with the pooled edges. Use the month ribbon, and compare December–January with May–June."
+  },
+  "peak_month": {
+   "group": "Wetness",
+   "title": "Peak month",
+   "units": "month",
+   "desc": "Calendar month of highest W. August peaks follow the summer rains. December and January peaks over vegetation coincide with the winter excess, which Sentinel-1, SMAP and ERA5-Land do not share."
+  },
+  "seasonal_amplitude": {
+   "group": "Wetness",
+   "title": "Seasonal amplitude",
+   "units": "relative",
+   "desc": "Range of the monthly climatology: wettest month minus driest month."
+  },
+  "dry_season_baseline": {
+   "group": "Wetness",
+   "title": "Dry-season baseline",
+   "units": "relative (0 to 1)",
+   "desc": "Median W over the four driest calendar months of each cell."
+  },
+  "winter_excess_pooled": {
+   "group": "Winter excess",
+   "title": "Winter excess, pooled edges",
+   "units": "relative wetness",
+   "desc": "December–January minus May–June W with one pooled pair of edges. It grows with vegetation cover; radar, SMAP and ERA5-Land show no matching winter rise (paper, Section 4.3)."
+  },
+  "winter_excess_seasonal": {
+   "group": "Winter excess",
+   "title": "Winter excess, season-specific edges",
+   "units": "relative wetness",
+   "desc": "The same difference with separate winter (November–February) and March-to-October edges. These remove the excess by construction and would also remove real seasonal wetting, so they are not a correction. Low-slope cells only."
+  },
+  "ndvi_mean": {
+   "group": "Winter excess",
+   "title": "Mean NDVI",
+   "units": "NDVI",
+   "desc": "Record-mean Sentinel-2 NDVI. The winter excess grows with NDVI."
+  },
+  "rain_r": {
+   "group": "Agreement with independent data",
+   "title": "Correlation with rainfall",
+   "units": "r",
+   "desc": "Best correlation between W and CHIRPS rainfall anomalies at a lag of 0 to 2 months."
+  },
+  "smap_r": {
+   "group": "Agreement with independent data",
+   "title": "Correlation with SMAP L4",
+   "units": "r",
+   "desc": "Correlation of W and SMAP L4 surface soil moisture anomalies over 11 km blocks."
+  },
+  "wet_months": {
+   "group": "Other products",
+   "title": "Wet months per year",
+   "units": "months",
+   "desc": "Average number of months per year with W of 0.5 or more, pooled edges. Read it with the winter excess in mind."
+  },
+  "wetgreen_months": {
+   "group": "Other products",
+   "title": "Wet-green months per year",
+   "units": "months",
+   "desc": "Average months per year that are both wet (W of 0.5 or more) and green (NDVI of 0.25 or more)."
+  },
+  "trend": {
+   "group": "Other products",
+   "title": "Wetness trend (Sen slope)",
+   "units": "per year",
+   "desc": "Sen slope of monthly W anomalies, 2019 to 2026. SMAP and rainfall show no matching trend, so the paper does not interpret it. Tick the box to show only cells significant after false-discovery-rate control."
+  },
+  "elevation": {
+   "group": "Terrain",
+   "title": "Elevation",
+   "units": "m",
+   "desc": "Copernicus DEM elevation on the 250 m grid."
+  },
+  "slope": {
+   "group": "Terrain",
+   "title": "Slope",
+   "units": "degrees",
+   "desc": "Slope from the DEM. The paper's statistics use low-slope cells (8 degrees or less)."
+  }
+ }
+}
